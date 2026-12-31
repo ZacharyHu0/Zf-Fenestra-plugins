@@ -1,0 +1,4 @@
+mem alloc bytes=61439 handle=101 addr=80000000
+mem alloc bytes=96 handle=102 addr=80010000
+steps=325 prepares=61 retry_sleeps=60 sleep_ticks=50 mapped_pages=42 allocs=2 declares=1 error=11 observation=0
+RESULT PASS_BOUNDED_FAIL

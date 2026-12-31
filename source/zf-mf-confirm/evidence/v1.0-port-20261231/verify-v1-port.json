@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "checks": {
+    "identity_is_zf_c301": true,
+    "body_sha256_ok": true,
+    "package_version_3": true,
+    "header_bytes_128": true,
+    "el0_service_entry_abi": true,
+    "required_mask_v0x_same": true,
+    "resident_lifecycle": true,
+    "native_stack_64k": true,
+    "user_stack_64k": true,
+    "blob_header_hash_matches_v0x_stocklike_source": true,
+    "blob_size_54416": true,
+    "blob_equals_v0x_native_bin": true,
+    "all_four_stocklike_patch_words_match": true,
+    "no_v1_hook_inside_cloned_stock_ranges": true,
+    "no_direct_branch_into_v1_hooks": true,
+    "no_veneer_target_is_v1_hook": true,
+    "gui_profile_constants_used_by_graphical_switch": true,
+    "menu_text_hook_site_is_profile_text_getter": true
+  },
+  "failed": [],
+  "info": {
+    "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\tmp\\Zf-Fenestra-plugins-repo-20270101\\dist\\zf-mf-confirm\\mf-conf.wlm",
+    "wlm_bytes": 66242,
+    "wlm_sha256": "b80ac4a977bea79781505d61e1f97ff39672895ed0249eb1d22e8c74962affed",
+    "preflight": {
+      "package_bytes": 66242,
+      "image_bytes": 79148,
+      "entry_offset": 59464,
+      "segments": 4,
+      "relocations": 0,
+      "required": 3866624,
+      "optional": 0,
+      "header_bytes": 128,
+      "header_flags": 0,
+      "entry_abi": 1,
+      "native_stack_bytes": 65536,
+      "user_stack_bytes": 65536,
+      "period_ms": 33,
+      "budget_ms": 100,
+      "init_array_offset": 0,
+      "init_array_count": 0,
+      "lifecycle_tier": 0,
+      "lifecycle_tier_name": "resident",
+      "trigger_mask": 0
+    },
+    "target_profile_sha256": "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08",
+    "v0x_patch_audit": [
+      {
+        "site": "0xc00006bcc",
+        "word_matches_after": true,
+        "target_matches": true
+      },
+      {
+        "site": "0xc00009288",
+        "word_matches_after": true,
+        "target_matches": true
+      },
+      {
+        "site": "0xc00009290",
+        "word_matches_after": true,
+        "target_matches": true
+      },
+      {
+        "site": "0xc00009550",
+        "word_matches_after": true,
+        "target_matches": true
+      }
+    ],
+    "v1_core_hook_count": 37,
+    "v1_core_hook_overlap_with_clones": [],
+    "direct_branches_to_v1_hooks": [],
+    "veneer_targets": 161,
+    "veneer_targets_that_are_v1_hooks": [],
+    "clone_ranges": [
+      {
+        "name": "task",
+        "start": "0x40e25370",
+        "size": 580
+      },
+      {
+        "name": "postprocess",
+        "start": "0x40e26408",
+        "size": 10140
+      },
+      {
+        "name": "classifier",
+        "start": "0x40e10ac0",
+        "size": 4300
+      },
+      {
+        "name": "display",
+        "start": "0x40db0b18",
+        "size": 5288
+      },
+      {
+        "name": "indicator",
+        "start": "0x40db2080",
+        "size": 264
+      }
+    ],
+    "gui_profile_checks": {
+      "GUI_VALUE_CHILD_ID": {
+        "profile": "0x4917",
+        "expected": "0x4917",
+        "match": true
+      },
+      "GUI_MUTEX": {
+        "profile": "0xa03408b68",
+        "expected": "0xa03408b68",
+        "match": true
+      },
+      "GUI_LOCK_FN": {
+        "profile": "0x40d31444",
+        "expected": "0x40d31444",
+        "match": true
+      },
+      "GUI_UNLOCK_FN": {
+        "profile": "0x40d313f0",
+        "expected": "0x40d313f0",
+        "match": true
+      },
+      "GUI_CURRENT_PAGE": {
+        "profile": "0x403e49d4",
+        "expected": "0x403e49d4",
+        "match": true
+      },
+      "GUI_MARK_DIRTY": {
+        "profile": "0x403fb644",
+        "expected": "0x403fb644",
+        "match": true
+      }
+    },
+    "notes": [
+      "v1.0 hooks 0x40338ee8 to fx_zf_menu_text -> fx_port_menu_text; stock IDs (<stock_text_count) fall through to the original text tables and module UI text IDs are resolved by fx_port_module_text/fx_native_ui_text.",
+      "v1.0 leaves the mf-confirm pointer slots 0xa03a0b378 / 0xa036841c8 untouched (not present in zf-c301 profile or Core hook table).",
+      "Runtime behavior (early-boot slot registration timing, v1.0 UI switch row draw path, real camera MF behavior) is NOT verified by this static audit."
+    ]
+  }
+}
