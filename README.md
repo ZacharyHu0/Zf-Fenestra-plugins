@@ -14,6 +14,7 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 
 | 插件 | 版本 | 功能 | 成品（dist） | 文档（doc） | 源码（source） | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
+| `zf-battery-num` | v2（2026-12-31；v1 真机可用） | 电量数字显示（原电池图标旁叠加百分比数字；Display 开关 / Refresh 五档并持久化） | [`dist/zf-battery-num/`](dist/zf-battery-num/)：`zf-battery-num.wlm`（19532 B，SHA-256 `e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904`） | [`doc/zf-battery-num/`](doc/zf-battery-num/README.md)（[RUNBOOK](doc/zf-battery-num/RUNBOOK.md) / [移植报告](doc/zf-battery-num/01-port-report.md)） | [`source/zf-battery-num/`](source/zf-battery-num/README.md) | 离线验证 PASS；**v1 逻辑已真机确认可用（2026-12-31 用户回报）；v2 改名版未单独上机** |
 | `zf-dx-fx` | v1（2026-12-31） | FX Area with DX Lens（装 DX 镜头时允许 FX 画幅） | [`dist/zf-dx-fx/`](dist/zf-dx-fx/)：`dxfx.wlm`（8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`） | [`doc/zf-dx-fx/`](doc/zf-dx-fx/README.md)（[RUNBOOK](doc/zf-dx-fx/RUNBOOK.md) / [移植报告](doc/zf-dx-fx/01-port-report.md)） | [`source/zf-dx-fx/`](source/zf-dx-fx/README.md) | 离线验证 PASS；**真机未验证**；默认 Off |
 
 ## 目录结构

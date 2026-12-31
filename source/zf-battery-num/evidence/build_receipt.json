@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "module_id": "zf-battery-num",
+  "module_file": "zf-battery-num.wlm",
+  "plugin_version": "v2 (renamed from show-bat-num-zf; v1 logic user-confirmed on camera 2026-12-31)",
+  "target": "zf-c301",
+  "fenestra_version": "1.0.0 (GitHub tag v1.0.0-zf-c301, commit be60ed0cbd80f2053021be73543f084c648e437e)",
+  "wlm": {
+    "file": "dist/zf-battery-num/zf-battery-num.wlm",
+    "bytes": 19532,
+    "sha256": "e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904"
+  },
+  "preflight": {
+    "package_bytes": 19532,
+    "image_bytes": 33404,
+    "entry_offset": 12412,
+    "segments": 4,
+    "relocations": 5,
+    "required": 3866624,
+    "optional": 0,
+    "header_bytes": 128,
+    "header_flags": 0,
+    "entry_abi": 1,
+    "native_stack_bytes": 32768,
+    "user_stack_bytes": 65536,
+    "period_ms": 33,
+    "budget_ms": 100,
+    "init_array_offset": 0,
+    "init_array_count": 0,
+    "lifecycle_tier": 0,
+    "lifecycle_tier_name": "resident",
+    "trigger_mask": 0
+  },
+  "sources": {
+    "module.c": "f2c9fa69f06512fe28a2a2856c9b1460507c27efe5409e60908da6fc12858916",
+    "native_blob.h": "ecdb1c94a72cdda60d5abc94a5a8a08497d368e33c12640b20157ddb9ba78f6b",
+    "native_payload.c": "8dce6e3f98a118e270a6f50012fdd192cdb129f7a609be21736f72d3bfbd0213",
+    "native_policy.h": "0c6d7707b60d0496cb62549662737aa342c24a7f3d5b93f12e4d4ce6a136b424",
+    "native_preferences.h": "c608bda16be173791a5289712cf5485f3b9512a21dea2f50331539f4527425be",
+    "native_sdk.c": "e2210d17d84baa8ba6f780a02a33eb7c045ec2a8760b491dd57547eacf48d351",
+    "native_sdk.h": "2e659f3a6cec1e4308e7c157c94dd2d434bc57e366b5fae9425a051e50e198a3",
+    "status_text.h": "855f733e1ccfc23443944ae0077f34373763fe6b34057738669374c1d4c334ae",
+    "test_loader.c": "fcbcb7136ac9b61df686bedc9e00683061d0b38fbd1d74181d5cc02976c184a5",
+    "test_native.c": "6039246a1a7ddf7bfc4fd62a27fdc81e4fdc8ce538862604c1dfc0139a62b6e5",
+    "test_preferences.c": "966cb163fd2f36991445649bb030eb46e8ba19832a37baa99bd356cfa3b3233d",
+    "test_status.c": "0c49bbed753cca9079fab993599d543cf1c4ce86d68f2a3f772f59cc11c7ff42",
+    "test_ui.c": "649ea7f2d94c69744786ede63997e1699a33229a6070ff3283a6fe03ab408ab9"
+  },
+  "compiled_sources_matched_in_module_json": 6,
+  "native_companion": {
+    "bytes": 6960,
+    "sha256": "652da5409c69638553f2554c3d27b68b8324605a75cc16db531e7df26c0723a0",
+    "offsets": {
+      "fm_control": 4708,
+      "fm_dispatch": 4624,
+      "fm_state_pointer": 6952
+    },
+    "relocations": 0,
+    "byte_identical_to_r10_v0x_companion": true
+  },
+  "host_tests": [
+    {
+      "test": "native",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "PASS: actual companion compiled for host; 96 stock redraws, 78 native text passes, 8 snapshot reads"
+    },
+    {
+      "test": "loader",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "PASS: 30s first-use default; restore five saved choices; save failures keep live refresh; five exact timing boundaries in both roots; six gates and visibility/identity guards"
+    },
+    {
+      "test": "ui",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "PASS: default 30s, five exact labels, 50 refresh changes, invalid/cancel events ignored, 100 dialog cycles and 100 visibility toggles"
+    },
+    {
+      "test": "status",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "PASS: status fields, every 0-100 number, complete error hex, diagnostic bounds"
+    },
+    {
+      "test": "preferences",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "PASS: five choices survive reboot; 50 alternating saves; no-op dedup; short I/O, corruption and interrupted-save recovery; file errors; uncertain-close guard; fixed card paths only"
+    }
+  ],
+  "eg_binding_checks": {
+    "status": "PASS",
+    "checks_total": 159,
+    "file": "evidence/eg-bindings-verification.json"
+  },
+  "package_validation": {
+    "verdict": "PASS",
+    "file": "evidence/package-verify.json",
+    "validate_package": "OK"
+  },
+  "source_provenance": {
+    "status": "PASS",
+    "ref": "v1.0.0-zf-c301",
+    "commit": "be60ed0cbd80f2053021be73543f084c648e437e",
+    "tracked_files": 900,
+    "differing_files": 0,
+    "file": "evidence/source-provenance.json"
+  },
+  "v1_to_v2_rename": {
+    "from_module_id": "show-bat-num-zf",
+    "to_module_id": "zf-battery-num",
+    "from_wlm": "show-bat-num-zf.wlm",
+    "to_wlm": "zf-battery-num.wlm",
+    "from_wlm_sha256": "f74a586d383e81930f980e395944bf81e1382eefc5de08b0608c5fa592664fec",
+    "settings_files_unchanged": [
+      "FENESTRA/bat-num-pref0.bin",
+      "FENESTRA/bat-num-pref1.bin"
+    ],
+    "source_diff": "root page label text only (+ test_ui assertion and tool constants)"
+  },
+  "device_status": {
+    "v1_show_bat_num_zf": "user-reported working on real camera 2026-12-31",
+    "v2_renamed_zf_battery_num": "not separately device-tested (rename-only change)"
+  },
+  "id_collision_check": {
+    "status": "PASS_NO_COLLISION",
+    "note": "zf-battery-num (14 chars <= 15) found only in this plugin; no other module id uses this name"
+  }
+}

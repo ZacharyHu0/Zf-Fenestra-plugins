@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "remote": "https://github.com/ZacharyHu0/Fenestra.git",
+  "ref": "v1.0.0-zf-c301",
+  "commit": "be60ed0cbd80f2053021be73543f084c648e437e",
+  "method": "git clone --depth 1 --branch v1.0.0-zf-c301 --single-branch; SHA-256 of every git ls-files entry compared byte-for-byte with the local v1.0 snapshot",
+  "tracked_files": 900,
+  "missing_in_local": 0,
+  "differing_files": 0,
+  "key_files": {
+    "PUBLICATION.json": "497af1c4ec64ffe2fc46a26d073fadca2d726a5bac606304af4591b1f9bfa0d0",
+    "include/fenestra_version.h": "19845948dfc63d95ee233f1841504fc5abefab0e1c6f18e77917d37d154a3227",
+    "targets/zf-c301.json": "77bd89c849544f305aa4ec9058974fce6327a9ae5ff84778fcc44b0d44c62f24",
+    "host/build_sdk_module.py": "f2a168ffa4ac0b72de5510a50d34d029ba33da62cb6a50be7df76cfaade8e095",
+    "include/fenestra_platform.h": "f70698d2fca2203eb316d238d8d5272fc53b1ae98bebbe2c0d0c2b9b2604af23",
+    "src/platform_ui_store.c": "99204c80db1ce39e6d4a19d4a096a5e8774cc0441d744f0507ee95792ea0f0f2",
+    "src/hooks.c": "2002502c3ff30068263267027ddae1c1e4479ab180b18d2778d78dfae0680d8a",
+    "src/platform_bindings.c": "d7be7ba0294a8e1568dfad9504020c168c3f9e60efd407b02216bc420a10ae03",
+    "src/native_res_mapping.c": "b460fa59073492eab54b8941d019e7354ec1898ef01ee912b3d88a0ef7a3a77b",
+    "src/platform_native.c": "c2d5d95716fc0b414a77b2100b6819194b0651cbf7b304c0ddd1e031fdc000ed",
+    "src/machine.c": "2f5093a5e91fff305118a2eddcbbf65ed46c4f8728a79975ca686caceb8cede3",
+    "src/native_resources.c": "da939ce5f1549eb4b882b3935a0fef460c8f5fc623772964912957837baa2b92",
+    "include/fenestra_module_lifecycle.h": "10e2c95e019733edaf9acd160d0eded299993ba4e77f25b5021325389e9a608d",
+    "include/fenestra_services.h": "4d41b8841495411ffcd28bf85e01ef21f1e30b73429803514d0f8b6df05a561c",
+    "src/memory.c": "8d711e234d3fd665987c25d174197bd00d4062d5715af0fe5a768d30aeb6aff7"
+  }
+}

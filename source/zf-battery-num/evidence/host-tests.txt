@@ -1,0 +1,14 @@
+native: compile_exit=0 run_exit=0
+PASS: actual companion compiled for host; 96 stock redraws, 78 native text passes, 8 snapshot reads
+
+loader: compile_exit=0 run_exit=0
+PASS: 30s first-use default; restore five saved choices; save failures keep live refresh; five exact timing boundaries in both roots; six gates and visibility/identity guards
+
+ui: compile_exit=0 run_exit=0
+PASS: default 30s, five exact labels, 50 refresh changes, invalid/cancel events ignored, 100 dialog cycles and 100 visibility toggles
+
+status: compile_exit=0 run_exit=0
+PASS: status fields, every 0-100 number, complete error hex, diagnostic bounds
+
+preferences: compile_exit=0 run_exit=0
+PASS: five choices survive reboot; 50 alternating saves; no-op dedup; short I/O, corruption and interrupted-save recovery; file errors; uncertain-close guard; fixed card paths only

@@ -1,0 +1,65 @@
+{
+  "verdict": "PASS",
+  "module_id": "zf-battery-num",
+  "module_file": "zf-battery-num.wlm",
+  "wlm_bytes": 19532,
+  "wlm_sha256": "e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904",
+  "target": "zf-c301",
+  "module_identity": "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08",
+  "validate_package": "OK",
+  "preflight": {
+    "package_bytes": 19532,
+    "image_bytes": 33404,
+    "entry_offset": 12412,
+    "segments": 4,
+    "relocations": 5,
+    "required": 3866624,
+    "optional": 0,
+    "header_bytes": 128,
+    "header_flags": 0,
+    "entry_abi": 1,
+    "native_stack_bytes": 32768,
+    "user_stack_bytes": 65536,
+    "period_ms": 33,
+    "budget_ms": 100,
+    "init_array_offset": 0,
+    "init_array_count": 0,
+    "lifecycle_tier": 0,
+    "lifecycle_tier_name": "resident",
+    "trigger_mask": 0
+  },
+  "native_companion": {
+    "bytes": 6960,
+    "sha256": "652da5409c69638553f2554c3d27b68b8324605a75cc16db531e7df26c0723a0",
+    "offsets": {
+      "fm_control": 4708,
+      "fm_dispatch": 4624,
+      "fm_state_pointer": 6952
+    },
+    "in_package_count": 1
+  },
+  "module_json_match": {
+    "module_id": "zf-battery-num",
+    "file": "zf-battery-num.wlm",
+    "sha256": "e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904",
+    "bytes": 19532,
+    "compiled_source_hashes_matched": 6
+  },
+  "checks": {
+    "magic_fenestra": true,
+    "identity_matches_zf_c301": true,
+    "required_caps_0x3b0000": true,
+    "entry_abi_services": true,
+    "package_bytes_match": true,
+    "contains_zf_battery_num": true,
+    "no_old_module_names": true,
+    "blob_sha256": true,
+    "blob_offsets": true,
+    "blob_in_package_once": true,
+    "module_json_sha256_matches": true,
+    "module_json_bytes_match": true,
+    "module_json_id_file": true,
+    "validate_package_equals_module_json": true,
+    "module_json_compiled_sources_present": true
+  }
+}

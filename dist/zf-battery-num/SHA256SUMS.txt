@@ -1,0 +1,2 @@
+e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904 *zf-battery-num.wlm
+746f81e75d1dc488627e1e5f3747c7b7dce37d1ac64b3bdef537f28ea7a0b4e4 *VERSION.txt
