@@ -1,0 +1,14 @@
+zf-batt-num v2 (2027-01-01)
+plugin_id: zf-batt-num
+dist_path: dist/zf-batt-num/zf-batt-num.wlm
+doc_path: doc/zf-batt-num/README.md
+source_path: source/zf-batt-num
+card_path_on_camera: A:\FENESTRA\zf-batt-num.wlm
+root_page_title: zf battery percent num
+wlm_bytes: 11492
+wlm_sha256: 2dd1a7c42403c6d889ad8a2999df48da55d90ef26176fdecaf2e24e63c0a2f92
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e (tarball sha256 bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b)
+status: QEMU VERIFIED (renamed native v4 rebuild: load + task + 6/6 hooks + list zf-batt-num + page title zf battery percent num + Display toggle + Refresh picker/save); logic matches user-confirmed v4 build on camera 2027-01-01; renamed WLM not separately device-tested
+device_tested_logic: zf-batnum-v4.wlm (sha256 d21b6efce2749ad53881d7cff503eee9e4219be8f6a029d80b555d80065602f5, 11492 B) user-confirmed on Nikon Zf C3.01 2027-01-01
+supersedes: zf-battery-num.wlm v2 (sha256 e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904); zf-batnum-v4.wlm v1 (sha256 d21b6efce2749ad53881d7cff503eee9e4219be8f6a029d80b555d80065602f5)

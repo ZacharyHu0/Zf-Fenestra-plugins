@@ -1,0 +1,301 @@
+{
+  "status": "PASS_QEMU",
+  "date": "2027-01-01",
+  "candidate": {
+    "module_id": "zf-batt-num",
+    "file": "zf-batt-num.wlm",
+    "root_page_title": "zf battery percent num",
+    "bytes": 11492,
+    "sha256": "2dd1a7c42403c6d889ad8a2999df48da55d90ef26176fdecaf2e24e63c0a2f92",
+    "preflight": {
+      "package_bytes": 11492,
+      "image_bytes": 24640,
+      "entry_offset": 5264,
+      "segments": 4,
+      "relocations": 0,
+      "required": 4128768,
+      "optional": 0,
+      "header_bytes": 128,
+      "header_flags": 0,
+      "entry_abi": 2,
+      "native_stack_bytes": 0,
+      "user_stack_bytes": 0,
+      "period_ms": 33,
+      "budget_ms": 100,
+      "init_array_offset": 0,
+      "init_array_count": 0,
+      "lifecycle_tier": 0,
+      "lifecycle_tier_name": "resident",
+      "trigger_mask": 0
+    },
+    "size_vs_v2": {
+      "v2_bytes": 19532,
+      "v4_bytes": 11492,
+      "reduction_percent": 41.2
+    },
+    "pre_rename_device_tested_build": {
+      "module_id": "zf-batnum-v4",
+      "file": "zf-batnum-v4.wlm",
+      "sha256": "d21b6efce2749ad53881d7cff503eee9e4219be8f6a029d80b555d80065602f5",
+      "bytes": 11492,
+      "status": "User confirmed working on Nikon Zf C3.01 (2027-01-01). Rename-only source edits: comment, root page title string, module id/filename."
+    }
+  },
+  "qemu": {
+    "version": "10.2.4 (v10.2.4-dirty)",
+    "binary_sha256": "3f83284f8a97e3755b3b3cb633f61bfabb51fe31bb14836d58f725e7449cf5c2",
+    "machine": "nikon-zf"
+  },
+  "inputs": {
+    "bios.eg.bin": "08ff02279150b0e864a180af99a06181cd7555b979ebe96a810152ebfc22ff09",
+    "BOOT.BIN": "7be81ff055c0ba41dc7362a5cf422750b2d689ae84a74832b9465875501e3540",
+    "P_6891ED.BIN": "6d0f912165dca3d98ad333a53fca1b95256f22c2e03ac8e05dc4c323aaea2377"
+  },
+  "verified": [
+    "Fenestra v1.0 Core loaded the renamed zf-batt-num native module (module_base=0xa1728c000) from card file zf-batt-num.wlm; one owned RTOS task ran; settings load succeeded (settings_error=0).",
+    "All 6 OSD callback slots changed from stock originals to gate_0..gate_5 and installed bitmask=63; render hooks called 172 times in the 25s window (142-178 across runs).",
+    "Battery snapshot initially invalid -> task retried every 1s until valid=1 (polls=5 within 25s QEMU window; 6 polls in the menu run).",
+    "All UI controls published (ui_error=0); Setup menu showed Fenestra and WonderLantern rows; WonderLantern listed zf-batt-num; module page title rendered fully as zf battery percent num (not truncated) with Display ON / Refresh 30s / Battery overlay / v4 native diagnostics.",
+    "Display OK toggle handled: enabled=0, UI text changed to OFF and Battery overlay: off; second OK restored ON/enabled=1.",
+    "Refresh picker listed 10s/30s/1min/5min/10min; selecting 10s set refresh_index=0, settings_dirty=0, settings_error=0 (preference_save verified), and the countdown reset.",
+    "With valid=1 and percentage=0 (QEMU battery standin), overlay ran to the battery-icon visibility gate (reason=6); no fatal/UI/settings errors in any run."
+  ],
+  "qemu_limits": [
+    "QEMU battery-standin delivers zero percentage and all stock battery icon objects have visibility flag (obj+0x28)==0, so overlay stops at reason=6; digit glyph rendering and VG capture path were not exercised in QEMU.",
+    "Overlay/drawing code is carried over from the device-confirmed v1/v2 implementation; physical device test of the renamed WLM is still required for actual digits and reboot persistence.",
+    "QEMU harness lives in the private research workspace and is not shipped in this repository."
+  ],
+  "runs": {
+    "load_task_hooks": {
+      "run": "v4n-t1",
+      "module_state": {
+        "module_base": "0xa1728c000",
+        "gate_index": 0,
+        "slot_value": "0xa1728eb24",
+        "enabled": 1,
+        "valid": 1,
+        "polls": 5,
+        "installed": 63,
+        "percentage": [
+          0,
+          0,
+          0
+        ],
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "callbacks": [
+          172,
+          0,
+          0
+        ],
+        "reason": [
+          6,
+          0,
+          0
+        ],
+        "capture_error": "0x0",
+        "error": "0x0",
+        "ui_error": "0x0",
+        "global_g_refresh_index": 1,
+        "global_g_refresh_countdown": 2284,
+        "global_g_retry_countdown": 0,
+        "global_g_settings_dirty": 0,
+        "global_g_settings_error": 0,
+        "global_g_ui_pending": 0
+      },
+      "shots": null
+    },
+    "setup_menu": {
+      "run": "v4n-fen",
+      "module_state": {
+        "module_base": "0xa1728c000",
+        "gate_index": 0,
+        "slot_value": "0xa1728eb24",
+        "enabled": 1,
+        "valid": 1,
+        "polls": 5,
+        "installed": 63,
+        "percentage": [
+          0,
+          0,
+          0
+        ],
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "callbacks": [
+          178,
+          0,
+          0
+        ],
+        "reason": [
+          6,
+          0,
+          0
+        ],
+        "capture_error": "0x0",
+        "error": "0x0",
+        "ui_error": "0x0",
+        "global_g_refresh_index": 1,
+        "global_g_refresh_countdown": 1368,
+        "global_g_retry_countdown": 0,
+        "global_g_settings_dirty": 0,
+        "global_g_settings_error": 0,
+        "global_g_ui_pending": 0
+      },
+      "shots": [
+        "fen"
+      ]
+    },
+    "fenestra_enable_menu": {
+      "run": "v4n-fen2",
+      "module_state": {
+        "module_base": "0xa1728c000",
+        "gate_index": 0,
+        "slot_value": "0xa1728eb24",
+        "enabled": 1,
+        "valid": 1,
+        "polls": 5,
+        "installed": 63,
+        "percentage": [
+          0,
+          0,
+          0
+        ],
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "callbacks": [
+          172,
+          0,
+          0
+        ],
+        "reason": [
+          6,
+          0,
+          0
+        ],
+        "capture_error": "0x0",
+        "error": "0x0",
+        "ui_error": "0x0",
+        "global_g_refresh_index": 1,
+        "global_g_refresh_countdown": 1195,
+        "global_g_retry_countdown": 0,
+        "global_g_settings_dirty": 0,
+        "global_g_settings_error": 0,
+        "global_g_ui_pending": 0
+      },
+      "shots": [
+        "fen"
+      ]
+    },
+    "wonderlantern_list": {
+      "run": "v4n-wl",
+      "module_state": {
+        "module_base": "0xa1728c000",
+        "gate_index": 0,
+        "slot_value": "0xa1728eb24",
+        "enabled": 1,
+        "valid": 1,
+        "polls": 5,
+        "installed": 63,
+        "percentage": [
+          0,
+          0,
+          0
+        ],
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "callbacks": [
+          172,
+          0,
+          0
+        ],
+        "reason": [
+          6,
+          0,
+          0
+        ],
+        "capture_error": "0x0",
+        "error": "0x0",
+        "ui_error": "0x0",
+        "global_g_refresh_index": 1,
+        "global_g_refresh_countdown": 1054,
+        "global_g_retry_countdown": 0,
+        "global_g_settings_dirty": 0,
+        "global_g_settings_error": 0,
+        "global_g_ui_pending": 0
+      },
+      "shots": [
+        "wl"
+      ]
+    },
+    "module_page_toggle_refresh": {
+      "run": "v4n-page",
+      "module_state": {
+        "module_base": "0xa1728c000",
+        "gate_index": 0,
+        "slot_value": "0xa1728eb24",
+        "enabled": 1,
+        "valid": 1,
+        "polls": 6,
+        "installed": 63,
+        "percentage": [
+          0,
+          0,
+          0
+        ],
+        "frames": [
+          0,
+          0,
+          0
+        ],
+        "callbacks": [
+          172,
+          0,
+          0
+        ],
+        "reason": [
+          6,
+          0,
+          0
+        ],
+        "capture_error": "0x0",
+        "error": "0x0",
+        "ui_error": "0x0",
+        "global_g_refresh_index": 0,
+        "global_g_refresh_countdown": 596,
+        "global_g_retry_countdown": 0,
+        "global_g_settings_dirty": 0,
+        "global_g_settings_error": 0,
+        "global_g_ui_pending": 0
+      },
+      "shots": [
+        "page",
+        "off",
+        "on",
+        "pick",
+        "after"
+      ]
+    }
+  },
+  "screenshots": [
+    "00_setup_menu.png",
+    "01_fenestra_enable_on.png",
+    "02_wonderlantern_list.png",
+    "03_module_page.png",
+    "04_display_off.png",
+    "05_refresh_picker.png",
+    "06_refresh_10s.png"
+  ]
+}
