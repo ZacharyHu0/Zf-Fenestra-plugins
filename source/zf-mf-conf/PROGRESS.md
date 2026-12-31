@@ -2,7 +2,7 @@
 
 ## 状态
 
-Fenestra v1.0 Zf C3.01 插件，**v1.0 lite** 实现（无 54,416 B 克隆 companion）；QEMU 通过，功能行为经用户 2027-01-01 真机实测正常（改名前 `mf-lite.wlm` 构建）。已替换 GitHub 仓库原 `zf-mf-confirm`。
+Fenestra v1.0 Zf C3.01 插件，**v1.0 lite** 实现（无 54,416 B 克隆 companion）；**已实测可用**（2027-01-01 用户确认；Status：AF 镜头 `Pass-through`、MF 镜头 `Active`）；QEMU 通过（exFAT 路径）。已替换 GitHub 仓库原 `zf-mf-confirm`。
 
 ## 当前迭代
 
@@ -20,16 +20,15 @@ Fenestra v1.0 Zf C3.01 插件，**v1.0 lite** 实现（无 54,416 B 克隆 compa
 
 ## 未完成
 
-- 改名版 `zf-mf-conf.wlm` 尚未单独上机复测（逻辑与真机通过的 `mf-lite.wlm` 相同，只差 id/文件名/页面标题）。
 - 正常停止模块时 4 个 span 的 RESTORE 未在 QEMU 驱动验证（推断平台 detach→restore；重启即恢复原厂字节）。
 - 长时间录像/回放/USB 稳定性未在此轮收据内。
 
 ## 下一步
 
-1. 按 [`doc/zf-mf-conf/RUNBOOK.md`](../../doc/zf-mf-conf/RUNBOOK.md) 在 exFAT 卡复测改名版（注意移出旧 `mf-conf*`/`mf-lite*`）。
+1. 如需复测，按 [`doc/zf-mf-conf/RUNBOOK.md`](../../doc/zf-mf-conf/RUNBOOK.md) 在 exFAT 卡确认（注意移出旧 `mf-conf*`/`mf-lite*`）。
 2. 确认原厂 MF subject detection 的 all/large/small/off 配合无异常。
 
 ## 上机状态
 
-- 功能逻辑：**用户 2027-01-01 真机反馈正常**（对应构建 `mf-lite.wlm`，14,172 B，sha256 `dcbf8e95…`；Status：AF 镜头 `Pass-through`，MF 镜头 `Active`）。
-- 当前改名版 `zf-mf-conf.wlm`：仅 QEMU 验证通过，待真机复测。
+- **已实测可用**（2027-01-01 用户确认；Status 行：AF 镜头 `Pass-through`，MF 镜头 `Active`）。
+- QEMU 只验证过 exFAT 路径（卡必须 exFAT）。

@@ -1,7 +1,7 @@
 # zf-mf-conf v1（2027-01-01，lite）— 重设计报告
 
 - 成品：[`dist/zf-mf-conf/zf-mf-conf.wlm`](../../dist/zf-mf-conf/zf-mf-conf.wlm)（id `zf-mf-conf`，14,180 B，SHA-256 `40753807e8118d83fb82688a2233f8825f3c6511dded1aff2cf9685758bef841`）
-- 状态：Fenestra v1.0 Zf 全系统 QEMU 验证通过；功能行为已由用户 2027-01-01 真机反馈确认（改名前 `mf-lite.wlm` 构建，同一逻辑）。
+- 状态：**已实测可用**（2027-01-01 用户确认；Status：AF 镜头 `Pass-through`、MF 镜头 `Active`）；Fenestra v1.0 Zf 全系统 QEMU 验证通过（exFAT 路径）。
 
 ## 1. 背景与替换关系
 
@@ -40,11 +40,11 @@
 - 页面标题：`MF confirm for non-CPU lens`（原 `MF confirm Zf (v1 lite)`）。
 - 模块 id / 卡文件名 / WonderLantern 菜单名：`zf-mf-conf` / `zf-mf-conf.wlm`。
 - **exFAT 要求**：Fenestra v1.0 `docs/getting-started.md` 与 `host/module_manifest.py`（`FAT32_LONG_STEM`）说明 `.wlm` stem ≤8 是 FAT32 要求，FAT32 上被 SFN 改写带 `~` 的名字会被跳过；`zf-mf-conf` 为 10 字符 → 必须 exFAT 卡。
-- **用户真机反馈（2027-01-01，改名前 `mf-lite.wlm`）**：实测一切正常工作；启用后 Status 行 AF 镜头显示 `Pass-through`，MF 镜头显示 `Active`（[`USER_DEVICE_FEEDBACK.md`](../../source/zf-mf-conf/evidence/rename-20270101/USER_DEVICE_FEEDBACK.md)）。
+- **用户确认（2027-01-01）**：测试状态为**已实测可用**；启用后 Status 行 AF 镜头显示 `Pass-through`，MF 镜头显示 `Active`（[`USER_DEVICE_FEEDBACK.md`](../../source/zf-mf-conf/evidence/rename-20270101/USER_DEVICE_FEEDBACK.md)）。
 - **兼容说明（用户提供）**：兼容 photo shooting menu 中原厂自带的 MF subject detection 功能，可设置为 all / large / small / off；两者配合可以自动抓取对焦目标，并根据对焦框颜色和左下角的对焦提示，高效地手动合焦。
 
 ## 5. 未验证 / 边界
 
-- 改名版 `zf-mf-conf.wlm` 未单独上机（用户实测的是改名前 `mf-lite.wlm`，逻辑相同，只差 id/文件名/页面标题）；QEMU 已复验。
+- 已实测可用（2027-01-01 用户确认）；QEMU 只验证过 exFAT 路径（卡必须 exFAT）。
 - 正常停止模块时 4 个 span 的 RESTORE 未在 QEMU 驱动验证（推断平台 detach→restore；重启即恢复原厂字节）。
 - 长时间录像/回放/USB 不在此轮收据内。

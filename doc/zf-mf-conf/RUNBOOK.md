@@ -2,7 +2,7 @@
 
 > 文档目录：[`doc/zf-mf-conf/`](README.md) · 功能说明：[`README.md`](README.md) · 设计报告：[`01-port-report.md`](01-port-report.md)
 > 成品：`dist/zf-mf-conf/zf-mf-conf.wlm`（14,180 B，SHA-256 `40753807e8118d83fb82688a2233f8825f3c6511dded1aff2cf9685758bef841`）
-> 状态：QEMU 通过；功能行为经用户 2027-01-01 真机反馈确认（改名前 `mf-lite.wlm`，同逻辑）；改名版待真机复测。
+> 状态：**已实测可用**（2027-01-01 用户确认；Status 行：AF 镜头 `Pass-through`、MF 镜头 `Active`）；QEMU 通过（只验证过 exFAT 路径，卡必须 exFAT）。
 > 插件行为一句话：开启后允许非 CPU（dummy）镜头 MF 对焦确认，与 photo shooting menu 原厂 MF subject detection（all/large/small/off）配合使用。
 
 ## 1. 需要哪些文件
@@ -30,7 +30,7 @@
 
 ## 3. 需要回填什么
 
-**必填：**
+**必填（如需复测）：**
 1. WonderLantern 列表是否显示 `zf-mf-conf`；页面标题是否为 `MF confirm for non-CPU lens`（附页面照片）。
 2. AF 镜头 / MF 镜头下 `Status` 是否分别为 `Pass-through` / `Active`；开关切 Off 是否显示 `Off`（附照片或明确描述）。
 3. 原厂 MF subject detection 设 all / large / small / off 时是否均正常配合；有无异常。

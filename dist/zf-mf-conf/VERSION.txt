@@ -9,5 +9,5 @@ wlm_sha256: 40753807e8118d83fb82688a2233f8825f3c6511dded1aff2cf9685758bef841
 page_title: MF confirm for non-CPU lens
 target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
 fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e tarball sha256 bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b
-status: QEMU VERIFIED (Fenestra v1.0 Zf full-system, 2027-01-01 renamed build); functional behavior real-device confirmed by user 2027-01-01 on prior mf-lite.wlm build (same logic; only id/filename/page title changed)
+status: 已实测可用 (REAL-DEVICE VERIFIED; 2027-01-01 user confirmation: AF lens Status=Pass-through, MF lens Status=Active); QEMU VERIFIED (Fenestra v1.0 Zf full-system; exFAT card path only)
 compat: 兼容 photo shooting menu 中原厂自带的 MF subject detection 功能（all / large / small / off）；两者配合可以自动抓取对焦目标，并根据对焦框颜色和左下角的对焦提示，高效地手动合焦

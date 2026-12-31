@@ -2,9 +2,9 @@
 
 **卡文件**：`zf-mf-conf.wlm`（14,180 B，SHA-256 `40753807e8118d83fb82688a2233f8825f3c6511dded1aff2cf9685758bef841`，目标 **Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01**）  
 成品位置：[`../../dist/zf-mf-conf/zf-mf-conf.wlm`](../../dist/zf-mf-conf/zf-mf-conf.wlm) → 复制到卡 `A:\FENESTRA\zf-mf-conf.wlm`（不要改名；模块 id `zf-mf-conf` 由文件名派生）  
-**状态**：Fenestra v1.0 Zf 全系统 QEMU 验证通过（改名版）；功能行为已由用户 2027-01-01 真机实测确认（改名前 `mf-lite.wlm` 构建，同一逻辑）。
+**状态**：**已实测可用**（2027-01-01 用户确认；Status 行：AF 镜头 `Pass-through`，MF 镜头 `Active`）；Fenestra v1.0 Zf 全系统 QEMU 验证通过（exFAT 卡路径）。
 
-> **真机反馈（用户 2027-01-01，对应改名前构建 `mf-lite.wlm`）**：实测一切正常工作；选择启用插件后，在 `Status` 行，**AF 镜头显示 `Pass-through`，MF 镜头显示 `Active`**。
+> **用户确认（2027-01-01）**：测试状态为**已实测可用**；选择启用插件后，在 `Status` 行，**AF 镜头显示 `Pass-through`，MF 镜头显示 `Active`**。
 
 ## 它做什么
 
@@ -41,7 +41,7 @@
 
 ## 已知边界
 
-- 改名版 `zf-mf-conf.wlm` 只做了 QEMU 复验；真机实测的是改名前同一逻辑的 `mf-lite.wlm`（只差 id/文件名/页面标题），改名后待再次上机复测。
+- 已实测可用（2027-01-01 用户确认）；QEMU 只验证过 exFAT 路径（卡必须 exFAT）。
 - 正常停止模块时 4 个 `camera.nor.redirect` span 的 RESTORE 未在 QEMU 驱动验证（推断平台 detach→restore；重启即恢复原厂字节）。
 - 长时间录像/回放/USB 不在此轮收据内。
 

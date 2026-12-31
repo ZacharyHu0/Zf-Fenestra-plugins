@@ -10,6 +10,8 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 
 本仓库只放插件本体、源码、文档、构建/验证脚本与证据；**不包含** Nikon 固件、密钥或任何受保护归档。所有插件都是卡上加载的 `.wlm`，不刷写固件。
 
+> **卡格式提示**：卡必须是 **exFAT**——QEMU 只验证过 exFAT 路径；许多插件名称超过 Fenestra v1.0 的 FAT32 ≤8 字符短名规则（如 `zf-mf-conf.wlm`、`zf-batt-num.wlm` 等，FAT32 下长名会被 SFN 改写成带 `~` 的名字并被跳过）。
+
 ## 插件列表
 
 | 插件 | 版本 | 功能 | 成品（dist） | 文档（doc） | 源码（source） | 状态 |
@@ -17,7 +19,7 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-demo` | v1.0 upstream | 字符雨 / `wonderlantern` 动画演示（WonderLantern demo 页；卡文件 `zf-demo.wlm`） | [`zf-demo.wlm`](dist/zf-demo/zf-demo.wlm) | [README](doc/zf-demo/README.md) | [upstream](source/zf-demo/README.md) |  **真机确认可用（2026-12-30 用户回报）** |
 | `zf-batt-num` | v2（2027-01-01；native v4 改名版） | 电量数字显示（原电池图标旁叠加百分比数字；设置页标题 `zf battery percent num`，Display 开关 / Refresh 五档并持久化；启用后在 `Setup → WonderLantern → zf-batt-num` 切换，插件启用/禁用需重启才生效） | [`zf-batt-num.wlm`](dist/zf-batt-num/zf-batt-num.wlm) | [README](doc/zf-batt-num/README.md) · [RUNBOOK](doc/zf-batt-num/RUNBOOK.md) · [报告](doc/zf-batt-num/01-port-report.md) | [source](source/zf-batt-num/README.md) | **QEMU 复核 PASS（改名重编版）；逻辑同用户 2027-01-01 真机实测通过的 v4 构建；改名后新包未单独上机** |
 | `zf-dx-fx` | v1（2026-12-31） | FX Area with DX Lens（装 DX 镜头时允许 FX 画幅） | [`dxfx.wlm`](dist/zf-dx-fx/dxfx.wlm) | [README](doc/zf-dx-fx/README.md) · [RUNBOOK](doc/zf-dx-fx/RUNBOOK.md) · [报告](doc/zf-dx-fx/01-port-report.md) | [source](source/zf-dx-fx/README.md) | **真机确认可用；因缺乏DX镜头，仅在QEMU确认功能有效性** |
-| `zf-mf-conf` | v1（2027-01-01，lite） | MF confirmation for non-CPU lenses（页面 `MF confirm for non-CPU lens`，卡文件 `zf-mf-conf.wlm`，需 exFAT 卡；兼容 photo shooting menu 原厂 MF subject detection：all/large/small/off，两者配合可自动抓取对焦目标并根据对焦框颜色与左下角对焦提示高效手动合焦） | [`zf-mf-conf.wlm`](dist/zf-mf-conf/zf-mf-conf.wlm) | [README](doc/zf-mf-conf/README.md) · [RUNBOOK](doc/zf-mf-conf/RUNBOOK.md) · [报告](doc/zf-mf-conf/01-port-report.md) | [source](source/zf-mf-conf/README.md) | **功能真机确认（2027-01-01 用户回报：AF 镜头 Status=Pass-through、MF 镜头 Status=Active）；改名版 QEMU 复验** |
+| `zf-mf-conf` | v1（2027-01-01，lite） | MF confirmation for non-CPU lenses（页面 `MF confirm for non-CPU lens`，卡文件 `zf-mf-conf.wlm`，需 exFAT 卡；兼容 photo shooting menu 原厂 MF subject detection：all/large/small/off，两者配合可自动抓取对焦目标并根据对焦框颜色与左下角对焦提示高效手动合焦） | [`zf-mf-conf.wlm`](dist/zf-mf-conf/zf-mf-conf.wlm) | [README](doc/zf-mf-conf/README.md) · [RUNBOOK](doc/zf-mf-conf/RUNBOOK.md) · [报告](doc/zf-mf-conf/01-port-report.md) | [source](source/zf-mf-conf/README.md) | **已实测可用**（2027-01-01 用户确认；AF 镜头 Status=Pass-through、MF 镜头 Status=Active） |
 
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
 
