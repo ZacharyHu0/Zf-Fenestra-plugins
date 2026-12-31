@@ -59,9 +59,9 @@ Zf-Fenestra-plugins/
 
 ## 上游与溯源
 
-- Fenestra v1.0 Zf 基线：tag `v1.0.0-zf-c301`，commit `be60ed0cbd80f2053021be73543f084c648e437e`，tarball SHA-256 `bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b`。
-- `zf-dx-fx` 的功能语义参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/dx-fx`（main commit `6cd9846e…`，GPL-3.0-only）；详见 `source/zf-dx-fx/evidence/upstream-provenance-20261231.json` 与 `doc/zf-dx-fx/01-port-report.md`。
-- `zf-mf-confirm` 沿用原 v0.x `mf-confirm-zf` 的 54,416 B 原生 companion blob（`native_blob.h`，SHA-256 `7c095bdc…`，与 v0.x stocklike 包逐字节一致）；v1.0 重编并新增 Phase A 有界重试；详见 `doc/zf-mf-confirm/01-port-report.md`。
+- Fenestra v1.0 Zf 基线：tag `v1.0.0-zf-c301`。
+- `zf-dx-fx` 的功能语义参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/dx-fx`（main commit `6cd9846e…`，GPL-3.0-only）。
+
 
 ## 许可
 
