@@ -14,9 +14,15 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 
 | 插件 | 版本 | 功能 | 成品（dist） | 文档（doc） | 源码（source） | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `zf-battery-num` | v2（2026-12-31；v1 真机可用） | 电量数字显示（原电池图标旁叠加百分比数字；Display 开关 / Refresh 五档并持久化） | [`dist/zf-battery-num/`](dist/zf-battery-num/)：`zf-battery-num.wlm`（19532 B，SHA-256 `e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904`） | [`doc/zf-battery-num/`](doc/zf-battery-num/README.md)（[RUNBOOK](doc/zf-battery-num/RUNBOOK.md) / [移植报告](doc/zf-battery-num/01-port-report.md)） | [`source/zf-battery-num/`](source/zf-battery-num/README.md) | 离线验证 PASS；**v1 逻辑已真机确认可用（2026-12-31 用户回报）；v2 改名版未单独上机** |
-| `zf-dx-fx` | v1（2026-12-31） | FX Area with DX Lens（装 DX 镜头时允许 FX 画幅） | [`dist/zf-dx-fx/`](dist/zf-dx-fx/)：`dxfx.wlm`（8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`） | [`doc/zf-dx-fx/`](doc/zf-dx-fx/README.md)（[RUNBOOK](doc/zf-dx-fx/RUNBOOK.md) / [移植报告](doc/zf-dx-fx/01-port-report.md)） | [`source/zf-dx-fx/`](source/zf-dx-fx/README.md) | 离线验证 PASS；**真机未验证**；默认 Off |
-| `zf-mf-confirm` | v1（2026-12-31） | MF confirmation（dummy / 非 CPU 镜头 MF 对焦确认检测；页面 `MF confirmation Zf (research)`，卡文件 `mf-conf.wlm`） | [`dist/zf-mf-confirm/`](dist/zf-mf-confirm/)：`mf-conf.wlm`（66242 B，SHA-256 `b80ac4a977bea79781505d61e1f97ff39672895ed0249eb1d22e8c74962affed`） | [`doc/zf-mf-confirm/`](doc/zf-mf-confirm/README.md)（[RUNBOOK](doc/zf-mf-confirm/RUNBOOK.md) / [移植报告](doc/zf-mf-confirm/01-port-report.md)） | [`source/zf-mf-confirm/`](source/zf-mf-confirm/README.md) | 离线验证 PASS；**真机未验证**；未跑 v1.0 QEMU |
+| `zf-battery-num` | v2（2026-12-31；v1 真机可用） | 电量数字显示（原电池图标旁叠加百分比数字；Display 开关 / Refresh 五档并持久化） | [`zf-battery-num.wlm`](dist/zf-battery-num/zf-battery-num.wlm) | [README](doc/zf-battery-num/README.md) · [RUNBOOK](doc/zf-battery-num/RUNBOOK.md) · [报告](doc/zf-battery-num/01-port-report.md) | [source](source/zf-battery-num/README.md) | 离线验证 PASS；**v1 逻辑已真机确认可用（2026-12-31 用户回报）；v2 改名版未单独上机** |
+| `zf-dx-fx` | v1（2026-12-31） | FX Area with DX Lens（装 DX 镜头时允许 FX 画幅） | [`dxfx.wlm`](dist/zf-dx-fx/dxfx.wlm) | [README](doc/zf-dx-fx/README.md) · [RUNBOOK](doc/zf-dx-fx/RUNBOOK.md) · [报告](doc/zf-dx-fx/01-port-report.md) | [source](source/zf-dx-fx/README.md) | 离线验证 PASS；**真机未验证**；默认 Off |
+| `zf-mf-confirm` | v1（2026-12-31） | MF confirmation（dummy / 非 CPU 镜头 MF 对焦确认检测；页面 `MF confirmation Zf (research)`，卡文件 `mf-conf.wlm`） | [`mf-conf.wlm`](dist/zf-mf-confirm/mf-conf.wlm) | [README](doc/zf-mf-confirm/README.md) · [RUNBOOK](doc/zf-mf-confirm/RUNBOOK.md) · [报告](doc/zf-mf-confirm/01-port-report.md) | [source](source/zf-mf-confirm/README.md) | 离线验证 PASS；**真机未验证**；未跑 v1.0 QEMU |
+
+**成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
+
+- `zf-battery-num`：`dist/zf-battery-num/zf-battery-num.wlm`（19,532 B，SHA-256 `e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904`）
+- `zf-dx-fx`：`dist/zf-dx-fx/dxfx.wlm`（8,387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`）
+- `zf-mf-confirm`：`dist/zf-mf-confirm/mf-conf.wlm`（66,242 B，SHA-256 `b80ac4a977bea79781505d61e1f97ff39672895ed0249eb1d22e8c74962affed`）
 
 ## 目录结构
 

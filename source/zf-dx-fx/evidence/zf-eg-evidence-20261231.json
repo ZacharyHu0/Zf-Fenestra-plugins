@@ -1,5 +1,5 @@
 {
-  "elf": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\tmp\\zf-dx-fx-v1-port-20261231\\zfeg\\zf-eg.analysis.elf",
+  "elf": "Zf-C3.01-EG.analysis.elf (Ghidra shared export Zf-C3.01-EG/2026-11-01/run02)",
   "elf_sha256": "0fe9c9f8865b322700fe6a7e4ebff4daf7ab91d0b940d2b3b1381bdbf082be7e",
   "checks": {
     "target_identity": true,

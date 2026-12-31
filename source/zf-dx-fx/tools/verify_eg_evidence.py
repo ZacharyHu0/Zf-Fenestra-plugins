@@ -74,7 +74,7 @@ def main() -> int:
     args = ap.parse_args()
 
     img = ElfImage(args.elf)
-    result = {"elf": str(args.elf.resolve()), "elf_sha256": img.sha256, "checks": {}, "facts": {}}
+    result = {"elf": args.elf.name, "elf_sha256": img.sha256, "checks": {}, "facts": {}}
     checks = result["checks"]
 
     target = json.loads(args.target_json.read_text(encoding="utf-8"))

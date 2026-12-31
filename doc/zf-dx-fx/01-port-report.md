@@ -16,13 +16,13 @@
 - [核对] 上游 `modules/dx-fx-sim/src/dx_fx_sim_hooks.S` 写明其依赖的两条相机属性：
   - `0x4002D0C` **DX lens attribute**（1/2/3 表示 DX 镜头，0 非 DX）；
   - `0x4002D13` **FX-area exemption flag**（FX 镜头原厂为 1；模拟 DX 镜头时写成 0，使原厂 guards 表现得像真 DX 镜头）。
-  - 其 DX predicate `0x403A3AC4` 的实现正是 `(get(0x4002D0C) != 0) ? (get(0x4002D0C+7)==0) : 0`（[核对] Z8 3.11 stock 反汇编，`tmp/.../z8extract`）。
+  - 其 DX predicate `0x403A3AC4` 的实现正是 `(get(0x4002D0C) != 0) ? (get(0x4002D0C+7)==0) : 0`（[核对] Z8 3.11 stock 反汇编）。
 
 Z8 的地址全部是 Z8 专属，不能用于 Zf；本插件只移植"语义"，不使用任何 Z8 代码/地址。
 
 ## 2. Zf C3.01 上的对应物（静态证据）
 
-Zf C3.01 EG 来源：Ghidra 共享导出 `X:\Nikon-Firmware\Data\Shared\Ghidra\Zf-C3.01-EG\2026-11-01\run02`（本轮只读复制到本地临时目录供脚本检查）；EG SHA-256 `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`，analysis ELF SHA-256 `0fe9c9f8865b322700fe6a7e4ebff4daf7ab91d0b940d2b3b1381bdbf082be7e`。
+Zf C3.01 EG 来源：Ghidra 共享导出（Zf-C3.01-EG / 2026-11-01 / run02，本地只读副本供脚本检查）；EG SHA-256 `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`，analysis ELF SHA-256 `0fe9c9f8865b322700fe6a7e4ebff4daf7ab91d0b940d2b3b1381bdbf082be7e`。
 
 ### 2.1 属性对：0x04002b0c / 0x04002b13（与 Z8 同构，差值同为 +7）
 
@@ -115,7 +115,7 @@ Zf C3.01 EG 来源：Ghidra 共享导出 `X:\Nikon-Firmware\Data\Shared\Ghidra\Z
 
 ## 6. 与上游/旧交付的关系
 
-- 上游参考：`YCX81/z8-extended` main commit `6cd9846e854aca7760653dfca06279d20bd9af1d` 的 `modules/dx-fx`（本地 `tmp/fp-src/z8-extended/modules/dx-fx`；`module.json`/`dx_fx.c`/`dx_fx_hooks.S`/`dx_fx_sim_hooks.S` 的 sha256 已与 GitHub main raw 逐文件核对相同，见 `../../source/zf-dx-fx/evidence/upstream-provenance-20261231.json`；GPL-3.0-only；仅作行为/键语义参考，未复制其汇编或 Z8 地址；包内附 GPL-3.0 文本）；
+- 上游参考：`YCX81/z8-extended` main commit `6cd9846e854aca7760653dfca06279d20bd9af1d` 的 `modules/dx-fx`（上游仓库 `modules/dx-fx`；`module.json`/`dx_fx.c`/`dx_fx_hooks.S`/`dx_fx_sim_hooks.S` 的 sha256 已与 GitHub main raw 逐文件核对相同，见 `../../source/zf-dx-fx/evidence/upstream-provenance-20261231.json`；GPL-3.0-only；仅作行为/键语义参考，未复制其汇编或 Z8 地址；包内附 GPL-3.0 文本）；
 - Fenestra 基线：用户给的 `https://github.com/ZacharyHu0/Fenestra/tree/v1.0.0-zf-c301` 在 GitHub API 中是 **tag**（branches 只有 `main`、`release/v1.0`），tag 指向 commit `be60ed0cbd80f2053021be73543f084c648e437e`；本轮实际使用的 tarball 与 `https://codeload.github.com/ZacharyHu0/Fenestra/tar.gz/refs/tags/v1.0.0-zf-c301` 的 sha256 相同（`bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b`）。
 - 旧 v0.x 参考（原项目内线，只读参考，未修改）：`deliverables/fenestra-zf/override-dx-zf-20261119a/`；
 - 本仓库布局：`dist/zf-dx-fx/`（成品 `dxfx.wlm`）、`doc/zf-dx-fx/`（本文档与 README/RUNBOOK）、`source/zf-dx-fx/`（源码、工具、evidence）；不改动其它插件目录或项目既有文件。

@@ -2,7 +2,7 @@
   "schema": "zf-dx-fx-build/v1",
   "module_id": "dxfx",
   "target": "zf-c301",
-  "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\tmp\\zf-dx-fx-v1-port-20261231\\build\\dxfx\\dxfx.wlm",
+  "wlm": "dxfx.wlm",
   "wlm_bytes": 8387,
   "wlm_sha256": "2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f",
   "source_hashes": {
@@ -16,9 +16,9 @@
     "tarball_sha256": "bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b"
   },
   "command": [
-    "C:\\Users\\Hao\\AppData\\Roaming\\uv\\python\\cpython-3.12.13-windows-x86_64-none\\python.exe",
-    "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\tmp\\zf-dx-fx-v1-port-20261231\\fen\\Fenestra-1.0.0-zf-c301\\host\\build_sdk_module.py",
-    "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\plugin\\zf-dx-fx\\src\\dxfx.c",
+    "python",
+    "host/build_sdk_module.py",
+    "<source>/src/dxfx.c",
     "--native",
     "--id",
     "dxfx",
@@ -28,9 +28,9 @@
     "--optimize",
     "2",
     "--include-dir",
-    "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\plugin\\zf-dx-fx\\src",
+    "<source>/src",
     "--output-dir",
-    "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\tmp\\zf-dx-fx-v1-port-20261231\\build\\dxfx",
+    "<build>/dxfx",
     "--overwrite"
   ],
   "module_json": {
@@ -125,5 +125,6 @@
       "host/profile_registry.py": "5ec2e46575798748ce01ca2f28fa2332830149d26217653374dfd5c0eb432815",
       "host/platform_profiles.py": "7e817c2e041e5bc497dbba7e9be025bae7ca00f3b92d4978491faa866cc5bcce"
     }
-  }
+  },
+  "command_note": "Placeholders: <source> = source/zf-dx-fx, <build> = temporary build directory; local machine paths removed."
 }
