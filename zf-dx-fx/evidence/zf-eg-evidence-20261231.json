@@ -1,0 +1,47 @@
+{
+  "elf": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\tmp\\zf-dx-fx-v1-port-20261231\\zfeg\\zf-eg.analysis.elf",
+  "elf_sha256": "0fe9c9f8865b322700fe6a7e4ebff4daf7ab91d0b940d2b3b1381bdbf082be7e",
+  "checks": {
+    "target_identity": true,
+    "getter_preimage": true,
+    "setter_preimage": true,
+    "group_present": true,
+    "group_count_covers_keys": true,
+    "dx_attr_0x04002b0c_type_is_u32": true,
+    "dx_attr_0x04002b0c_cell": true,
+    "dx_exempt_0x04002b13_type_is_u32": true,
+    "dx_exempt_0x04002b13_cell": true,
+    "key_pair_delta_7": true
+  },
+  "facts": {
+    "target_identity": "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08",
+    "getter_0x410a1d54_16b": "f37bbfa9f303002aecffff9720010036",
+    "setter_0x410a205c_16b": "f60f1df8f55301a9f37b02a9165998d2",
+    "group_0x2b": {
+      "flag": 364,
+      "base_index": 3177,
+      "count": 59
+    },
+    "descriptor_entries": {
+      "dx_attr_0x04002b0c": {
+        "key": "0x04002b0c",
+        "group": 43,
+        "idx": 12,
+        "table_index": 3189,
+        "type": 9,
+        "cell": "0xa03e5cf88",
+        "expected_cell": "0xa03e5cf88"
+      },
+      "dx_exempt_0x04002b13": {
+        "key": "0x04002b13",
+        "group": 43,
+        "idx": 19,
+        "table_index": 3196,
+        "type": 9,
+        "cell": "0xa03e5cfa8",
+        "expected_cell": "0xa03e5cfa8"
+      }
+    }
+  },
+  "verdict": "PASS"
+}

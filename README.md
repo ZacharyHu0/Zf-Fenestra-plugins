@@ -1,0 +1,47 @@
+# Zf-Fenestra-plugins
+
+Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/tree/v1.0.0-zf-c301)（tag `v1.0.0-zf-c301`，commit `be60ed0c`）卡上插件集合。
+
+本仓库只放插件本体、源码、构建/验证脚本、证据与上机说明；**不包含** Nikon 固件、密钥或任何受保护归档。所有插件都是卡上加载的 `.wlm`，不刷写固件。
+
+## 插件列表
+
+| 插件 | 版本 | 目标 | 功能 | 卡文件 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| [`zf-dx-fx`](zf-dx-fx/README.md) | v1（2026-12-31） | Fenestra v1.0 / Zf C3.01 | FX Area with DX Lens（装 DX 镜头时允许 FX 画幅） | `card/dxfx.wlm`（8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`） | 离线验证 PASS；**真机未验证**；默认 Off |
+
+## 目录约定
+
+每个插件一个顶层目录（如 `zf-dx-fx/`），内部沿用统一结构：
+
+```
+<plugin>/
+  README.md          # 插件说明、机制、边界
+  RUNBOOK.md         # 上机步骤、判定标准、回填项
+  VERSION.txt        # 版本/卡文件名/SHA-256/目标
+  SHA256SUMS.txt     # 包内文件校验
+  PROGRESS.md        # 进度
+  card/*.wlm         # 需要复制到卡 A:\FENESTRA\ 的文件
+  docs/              # 移植/设计报告
+  source/src/        # 可复跑源码
+  source/tools/      # 构建与验证脚本
+  evidence/          # 构建/校验/静态证据收据
+```
+
+## 安装（通用）
+
+1. 确认相机与卡上的 Fenestra v1.0 Zf C3.01 环境可正常启动。
+2. 把目标插件的 `card/<id>.wlm` 复制到卡 slot 0 的 `A:\FENESTRA/<id>.wlm`（不要改文件名，模块 id 由文件名派生）。
+3. 按 Fenestra 常规方式启用模块并在 WonderLantern 模块列表进入插件页。
+4. 逐插件按各自 `RUNBOOK.md` 操作并回填结果。
+
+回滚：关机 → 取卡 → 删除对应 `.wlm`（必要时删除配套 `.CFG`）→ 重启。
+
+## 上游与溯源
+
+- Fenestra v1.0 Zf 基线：tag `v1.0.0-zf-c301`，commit `be60ed0cbd80f2053021be73543f084c648e437e`，tarball SHA-256 `bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b`。
+- `zf-dx-fx` 的功能语义参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/dx-fx`（main commit `6cd9846e…`，GPL-3.0-only）；详见该插件 `evidence/upstream-provenance-20261231.json` 与 `docs/01-port-report.md`。
+
+## 许可
+
+插件源码默认 GPL-3.0-only（各插件目录内附许可证/声明；见根目录 `LICENSE`）。

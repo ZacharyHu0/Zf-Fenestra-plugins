@@ -1,0 +1,37 @@
+{
+  "schema": "zf-dx-fx.upstream-provenance/v1",
+  "date": "2026-12-31",
+  "fenestra": {
+    "repo": "https://github.com/ZacharyHu0/Fenestra",
+    "user_ref": "https://github.com/ZacharyHu0/Fenestra/tree/v1.0.0-zf-c301",
+    "ref_kind": "tag",
+    "ref_name": "v1.0.0-zf-c301",
+    "commit": "be60ed0cbd80f2053021be73543f084c648e437e",
+    "github_api_evidence": "GET /repos/ZacharyHu0/Fenestra/tags -> v1.0.0-zf-c301 = be60ed0cbd80; GET /repos/ZacharyHu0/Fenestra/branches -> ['main','release/v1.0'] (no branch v1.0.0-zf-c301)",
+    "tarball_url": "https://codeload.github.com/ZacharyHu0/Fenestra/tar.gz/refs/tags/v1.0.0-zf-c301",
+    "tarball_sha256": "bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b",
+    "tarball_matches_local": true,
+    "local_tarball_used": "tmp/fenestra-v1-src/fenestra-v1.0.0-zf-c301.tar.gz (same sha256 as fresh codeload download tmp/zf-dx-fx-v1-port-20261231/fenestra-github-v1.0.0-zf-c301.tar.gz)",
+    "extracted_tree": "tmp/zf-dx-fx-v1-port-20261231/fen/Fenestra-1.0.0-zf-c301",
+    "source_inventory_check": {
+      "script": "verify_source.py",
+      "passed": true,
+      "files": 899
+    }
+  },
+  "z8_extended": {
+    "repo": "https://github.com/YCX81/z8-extended",
+    "ref_kind": "branch",
+    "ref_name": "main",
+    "commit": "6cd9846e854aca7760653dfca06279d20bd9af1d",
+    "commit_date": "2026-12-30T08:44:21Z",
+    "github_api_evidence": "GET /repos/YCX81/z8-extended/commits/main",
+    "local_tree_used": "tmp/fp-src/z8-extended",
+    "file_sha256_local_equals_main_raw": {
+      "modules/dx-fx/module.json": "6459ace636bb28d461b216c6e647ab74cad1033a6a2b0a36d2263448197bcf2e",
+      "modules/dx-fx/src/dx_fx.c": "500e2b3ce1e85353aa35dd6f754f06cc06809bb87d727d4cb6af3826e6deab2b",
+      "modules/dx-fx/src/dx_fx_hooks.S": "45a2f22b7b5ee7926f92165541d43876dde1328fb15a2997eeb0ed2601acf782",
+      "modules/dx-fx-sim/src/dx_fx_sim_hooks.S": "1e881b683adbcd343298585d8dadea281465c9f57f1faceed0e57c59420eb7c7"
+    }
+  }
+}

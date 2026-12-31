@@ -1,0 +1,10 @@
+# build / staging outputs
+tmp/
+build/
+*.o
+*.d
+*.elf
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
