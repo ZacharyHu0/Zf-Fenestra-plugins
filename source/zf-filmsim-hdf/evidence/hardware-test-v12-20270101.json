@@ -1,0 +1,47 @@
+{
+  "schema": "zf-filmsim-hdf-hardware-test/v1",
+  "date": "2027-01-01",
+  "tested_build": {
+    "version": "v12 preview-at-main-gate + preview-gate snapshot/catch-up (2.1.0)",
+    "module_id": "zf-filmsim-hdf",
+    "card_file": "zf-filmsim-hdf.wlm",
+    "bytes": 186316,
+    "sha256": "bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c",
+    "deliverable": "dist/zf-filmsim-hdf/",
+    "status": "device confirmed usable (2027-01-01 user report); authorized for public plugin repo push"
+  },
+  "device": "Nikon Zf C3.01, Fenestra v1.0.0-zf-c301; exact HDF/Grain settings and test JPGs were not returned",
+  "user_confirmation": "实测没有问题（预览与主图颗粒/观感一致）；用户批准推送插件到远端仓库。",
+  "user_reported_diagnostics": {
+    "raw": "in80 m20 app7 pv3 e0 ne…（用户原文，屏幕末尾截断）",
+    "parsed_inference": {
+      "In": 80,
+      "M": 20,
+      "App": 7,
+      "PV": 3,
+      "E": 0,
+      "isa": "NEON（截断，推断）",
+      "note": "按用户输入的小写行解析；若按 v6/v8 每次快门 M=2，则约 10 次快门中 App=7 表示约 7 张被处理、约 3 张被跳过——与用户所述快连拍隔若干张才应用效果一致。实际快门数/连拍模式未回报，未插桩证实。"
+    }
+  },
+  "user_observations": [
+    "拍摄后需要额外时间处理图像，处理期间无法打开图库。",
+    "连拍速度较快时可能漏处理部分图像，导致隔若干张才被应用效果的情况。"
+  ],
+  "interpretation": {
+    "facts_from_user": [
+      "v12 真机实测核心目标（预览与主图颗粒/观感一致）没有问题。",
+      "存在两项已知限制：拍后额外处理时间（处理期间无法打开图库）；快连拍可能漏处理部分图像（隔若干张才应用效果）。",
+      "用户回报的 Diagnostics 行为 in80 m20 app7 pv3 e0 ne…（截断）。"
+    ],
+    "inference_not_instrumented": [
+      "额外处理时间与 v12 在主图门同步执行三次面积平均缩放（约 146M 字节标量读取）一致；主图门同步写三预览并清 cache，处理期间相机可能无法响应图库/回看。",
+      "快连拍漏处理与预览/主图处理占用 g_busy、每快门单个 g_pv_pending 令牌及连续快门覆盖快照等设计路径一致（具体哪条未取证）；被跳过的帧保持 stock，随后帧恢复处理，因此呈隔若干张才应用效果。"
+    ],
+    "unknown": [
+      "未回传 v12 样张 JPG、HDF/Grain 设置或逐帧诊断计数。",
+      "漏处理机制未插桩验证，以上均为设计推断。"
+    ]
+  },
+  "outcome": "v12 confirmed usable on device by user (2027-01-01); two limitations recorded for documentation: post-shot processing delay blocks gallery access, and fast burst may skip frames. v12 pushed to Zf-Fenestra-plugins as the plugin's current release."
+}

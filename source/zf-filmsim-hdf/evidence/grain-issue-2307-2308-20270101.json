@@ -1,0 +1,439 @@
+{
+  "schema": "zf-filmsim-hdf-grain-issue/v1",
+  "date": "2027-01-01",
+  "tested_build": {
+    "version": "v8 preview processing (1.7.0)",
+    "module_id": "filmhdf",
+    "card_file": "filmhdf.wlm",
+    "bytes": 180072,
+    "sha256": "65674672d362a43c7ec1c24862042584caf7c1d54b320873abc6d88e3d55c8aa"
+  },
+  "user_report": "缩略图和主图明显颗粒情况不一样（用户澄清）；最初描述：grain 只对缩略图生效，放大后没有 grain 效果；Grain Zf Exact",
+  "user_readings": {
+    "after_one_shot": {
+      "In": 8,
+      "M": 2,
+      "App": 1,
+      "PV": 3,
+      "E": 0,
+      "isa": "NEON"
+    }
+  },
+  "metric": {
+    "flat_block_std": "YCbCr Y plane, 16x16 blocks, blocks within 3x3 block-mean local variation <0.8 and mean Y in [32,223]; mean/median of block std",
+    "hp_rms_mid": "Y - BoxBlur(1) RMS over midtone pixels Y in [32,223]",
+    "rmse_pct_vs_downscaled_main": "RGB PIL LANCZOS resize main to preview size; sqrt(mean(diff^2))/255*100"
+  },
+  "grain_off_reference_2304_2306": {
+    "DSC_2304": {
+      "main_flat_std_mean": 1.174,
+      "main_flat_std_median": 0.955,
+      "mpf2_flat_std_mean": 1.542,
+      "mpf2_flat_std_median": 1.188,
+      "bytes": 6122451
+    },
+    "DSC_2305": {
+      "main_flat_std_mean": 1.102,
+      "main_flat_std_median": 0.92,
+      "mpf2_flat_std_mean": 1.496,
+      "mpf2_flat_std_median": 1.078,
+      "bytes": 6125816
+    },
+    "DSC_2306": {
+      "main_flat_std_mean": 1.107,
+      "main_flat_std_median": 0.935,
+      "mpf2_flat_std_mean": 1.695,
+      "mpf2_flat_std_median": 1.265,
+      "bytes": 5969351
+    },
+    "note": "Grain Off (HDF Medium Standard) reference; values from same Y-plane flat-block metric."
+  },
+  "files": {
+    "DSC_2307.JPG": {
+      "bytes": 9024044,
+      "sha256": "d8f4617c1b7469776a92994915c3ba5776279fbb491b8d1e207197cd33a249a4",
+      "main_dims": [
+        6048,
+        4032,
+        3
+      ],
+      "main_dqt": [
+        {
+          "tq": 0,
+          "min": 1,
+          "max": 3,
+          "sum": 116
+        },
+        {
+          "tq": 1,
+          "min": 1,
+          "max": 3,
+          "sum": 169
+        }
+      ],
+      "exif": {
+        "Make": "NIKON CORPORATION",
+        "Model": "NIKON Z f",
+        "Orientation": 1,
+        "Software": "Ver.03.01",
+        "DateTime": "2027:01:01 04:11:45",
+        "ExposureTime": "10/800",
+        "FNumber": "140/100",
+        "ISO": 100,
+        "DateTimeOriginal": "2027:01:01 04:11:45",
+        "PixelX": 6048,
+        "PixelY": 4032
+      },
+      "mpf": [
+        {
+          "k": 0,
+          "attr": "0xa0030000",
+          "size": 8159064
+        },
+        {
+          "k": 1,
+          "attr": "0x40010001",
+          "size": 172397,
+          "dims": [
+            640,
+            424,
+            3
+          ],
+          "soi": true,
+          "eoi": true,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ],
+          "sha256": "cf0cea49242ae7504cef834c4633b514e649cf72e86346158b437c882f946de1",
+          "saved": "2307_mpf1_010001.jpg"
+        },
+        {
+          "k": 2,
+          "attr": "0x40010002",
+          "size": 692268,
+          "dims": [
+            1620,
+            1080,
+            3
+          ],
+          "soi": true,
+          "eoi": true,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ],
+          "sha256": "a8ad1bff50a6b3ecbb928935b36d6ecd6a515a58a5ed277acdc4556553ccb183",
+          "saved": "2307_mpf2_010002.jpg"
+        }
+      ],
+      "ifd1": {
+        "len": 8011,
+        "dims": [
+          160,
+          120,
+          3
+        ],
+        "sha256": "ea3561ca815e6bf39eb342febd6953e51047372885095bac58b31940b899813d",
+        "dqt": [
+          {
+            "tq": 0,
+            "min": 1,
+            "max": 8,
+            "sum": 241
+          },
+          {
+            "tq": 1,
+            "min": 1,
+            "max": 6,
+            "sum": 336
+          }
+        ]
+      },
+      "noise": {
+        "main": {
+          "w": 6048,
+          "h": 4032,
+          "hp_rms_mid": 1.46,
+          "hp_mae_mid": 1.077,
+          "hp_p99_mid": 4.0,
+          "mean_mid": 88.19
+        },
+        "mpf1": {
+          "w": 640,
+          "h": 424,
+          "hp_rms_mid": 2.211,
+          "hp_mae_mid": 1.486,
+          "hp_p99_mid": 8.0,
+          "mean_mid": 88.61
+        },
+        "mpf2": {
+          "w": 1620,
+          "h": 1080,
+          "hp_rms_mid": 1.669,
+          "hp_mae_mid": 1.184,
+          "hp_p99_mid": 5.0,
+          "mean_mid": 88.1
+        },
+        "ifd1": {
+          "w": 160,
+          "h": 120,
+          "hp_rms_mid": 3.64,
+          "hp_mae_mid": 2.539,
+          "hp_p99_mid": 11.0,
+          "mean_mid": 87.17
+        }
+      },
+      "rmse_pct_vs_downscaled_main": {
+        "mpf1": 2.111,
+        "mpf2": 1.866,
+        "ifd1": 5.59
+      }
+    },
+    "DSC_2308.JPG": {
+      "bytes": 9400400,
+      "sha256": "e7038796fc989d8688c795b0b43a6e8fd9e4c5c738f0b34f97d06ff69acf4718",
+      "main_dims": [
+        6048,
+        4032,
+        3
+      ],
+      "main_dqt": [
+        {
+          "tq": 0,
+          "min": 1,
+          "max": 3,
+          "sum": 116
+        },
+        {
+          "tq": 1,
+          "min": 1,
+          "max": 3,
+          "sum": 169
+        }
+      ],
+      "exif": {
+        "Make": "NIKON CORPORATION",
+        "Model": "NIKON Z f",
+        "Orientation": 1,
+        "Software": "Ver.03.01",
+        "DateTime": "2027:01:01 04:13:30",
+        "ExposureTime": "10/400",
+        "FNumber": "140/100",
+        "ISO": 220,
+        "DateTimeOriginal": "2027:01:01 04:13:30",
+        "PixelX": 6048,
+        "PixelY": 4032
+      },
+      "mpf": [
+        {
+          "k": 0,
+          "attr": "0xa0030000",
+          "size": 8565334
+        },
+        {
+          "k": 1,
+          "attr": "0x40010001",
+          "size": 161225,
+          "dims": [
+            640,
+            424,
+            3
+          ],
+          "soi": true,
+          "eoi": true,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ],
+          "sha256": "d05d06108acf178b8577d1a89fe376fc76b5fa0410a75eecdb63a79743833929",
+          "saved": "2308_mpf1_010001.jpg"
+        },
+        {
+          "k": 2,
+          "attr": "0x40010002",
+          "size": 673360,
+          "dims": [
+            1620,
+            1080,
+            3
+          ],
+          "soi": true,
+          "eoi": true,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ],
+          "sha256": "007bcdea013f3190b5fe57e57700c15c40d179ad307fad0a8d086ea8e740f63d",
+          "saved": "2308_mpf2_010002.jpg"
+        }
+      ],
+      "ifd1": {
+        "len": 7975,
+        "dims": [
+          160,
+          120,
+          3
+        ],
+        "sha256": "486a0352281080f3da3698d7098a7544ef6b53a7961d564de7d78928d31b9549",
+        "dqt": [
+          {
+            "tq": 0,
+            "min": 1,
+            "max": 6,
+            "sum": 180
+          },
+          {
+            "tq": 1,
+            "min": 1,
+            "max": 5,
+            "sum": 276
+          }
+        ]
+      },
+      "noise": {
+        "main": {
+          "w": 6048,
+          "h": 4032,
+          "hp_rms_mid": 1.348,
+          "hp_mae_mid": 1.027,
+          "hp_p99_mid": 3.0,
+          "mean_mid": 132.07
+        },
+        "mpf1": {
+          "w": 640,
+          "h": 424,
+          "hp_rms_mid": 1.356,
+          "hp_mae_mid": 1.033,
+          "hp_p99_mid": 3.0,
+          "mean_mid": 132.35
+        },
+        "mpf2": {
+          "w": 1620,
+          "h": 1080,
+          "hp_rms_mid": 1.346,
+          "hp_mae_mid": 1.025,
+          "hp_p99_mid": 3.0,
+          "mean_mid": 131.59
+        },
+        "ifd1": {
+          "w": 160,
+          "h": 120,
+          "hp_rms_mid": 2.134,
+          "hp_mae_mid": 1.458,
+          "hp_p99_mid": 7.0,
+          "mean_mid": 128.97
+        }
+      },
+      "rmse_pct_vs_downscaled_main": {
+        "mpf1": 1.406,
+        "mpf2": 1.643,
+        "ifd1": 4.321
+      }
+    }
+  },
+  "host_canary_20270101": {
+    "flat_128_Y_rms_delta_full_vs_reduced": [
+      {
+        "w": 640,
+        "h": 424,
+        "gi": 3,
+        "gs": 2,
+        "gb": 0,
+        "is_full_res": 1,
+        "rms": 8.221
+      },
+      {
+        "w": 1620,
+        "h": 1080,
+        "gi": 3,
+        "gs": 2,
+        "gb": 0,
+        "is_full_res": 1,
+        "rms": 8.247
+      },
+      {
+        "w": 6048,
+        "h": 4032,
+        "gi": 3,
+        "gs": 2,
+        "gb": 0,
+        "is_full_res": 1,
+        "rms": 8.254
+      },
+      {
+        "w": 1620,
+        "h": 1080,
+        "gi": 3,
+        "gs": 2,
+        "gb": 0,
+        "is_full_res": 0,
+        "rms": 4.612
+      },
+      {
+        "w": 6048,
+        "h": 4032,
+        "gi": 3,
+        "gs": 2,
+        "gb": 0,
+        "is_full_res": 0,
+        "rms": 4.613
+      }
+    ],
+    "intensity2_full_1620_rms": 3.575,
+    "note": "Host scalar canary flat gray 128; v8 hardcoded is_full_res=1 for both main and previews. Actual 2307/2308 flat-region luma std ~3.6 on main (vs ~1.1 Grain Off), so main JPG does contain grain; preview profile was full-res instead of reduced-res."
+  },
+  "notes": [
+    "2307/2308 main JPEG already contains grain: flat 16x16 Y-block std mean 3.80/3.63 (median 3.57) vs 1.10-1.17 (median 0.92-0.96) on Grain-Off 2304-2306; 1:1 main crops show grain.",
+    "2307/2308 preview MPF2 flat-block std mean 5.20/4.04 (median 3.79/3.73); previews appear coarser/stronger because v8 used the full-res profile on small planes; upstream Z8 uses reduced-res for previews/thumbnails.",
+    "v9 aligns previews to the upstream reduced-res profile as a candidate; it does not change main grain and does not prove the user observation is solved. If the difference persists on v9, collect settings and viewing/zoom evidence to distinguish display scaling/playback buffer vs grain parameters.",
+    "v9 reduced-res preview LUT (weights/blur3) was insufficient per user camera feedback; v10 removes grain from preview planes entirely (HDF-only) while main grain is untouched. If thumbnail grain absence is undesired, next step is a resolution-scaled preview grain approximation."
+  ],
+  "finding_preview_profile_deviation": "v8 wrappers filmhdf_apply_nv16 and filmhdf_apply_nv16_neon hardcoded job.planes[0].is_full_res = 1u for all planes. Upstream Z8 sets main_idx->1 and previews/thumbnails->0 (reduced-res LUT; z8_native_filmsim_photo.c lines 1110/1197/1594/1766, z8_hdf_async.c line 2642). Previews S+0x20/+0x48/+0x70 therefore used full-res weights/blur instead of reduced-res. This is a confirmed port deviation but NOT proven to be the root cause of the user thumbnail-vs-main grain observation.",
+  "v9_candidate_change": "Adds is_full_res parameter to scalar/NEON wrappers: main process_image passes 1u, process_preview_bundle passes 0u for all three preview descriptors. Host tests assert full-vs-reduced profiles differ; ALL HOST TESTS PASSED. v9 build: 180148 B, sha256 498cde7b2f80c4dc8f05fbfd3d3736af6148db6d8deee16cd1289309adf7e361 (renamed module zf-filmsim-hdf); not separately hardware-tested.",
+  "unresolved_user_report": "User requires preview and main to look identical including grain; v9 reduced-res and v10 HDF-only rejected; v11 derives previews by downscaling processed main; effect not yet confirmed on camera.",
+  "v9_camera_feedback": "User tested v9 on camera: thumbnail/preview grain still too strong, thumbnail contrast feels too high, main grain too fine; toggling HDF on/off does not change it; HDF-only (grain off) has no problem.",
+  "v10_candidate_change": "Preview/thumbnail planes (is_full_res=0) now apply HDF only: wrappers override config to film_style=OFF, zf_intensity=0, re-finalize cfg (grain stage suppressed); main still plane unchanged (HDF + full-res Zf Exact grain). Preview with HDF Off + Grain On returns Z8_FS_BYPASS (PV=0 E=0, planes untouched). Host tests assert preview HDF-only differs from main HDF+Grain and preview HDF-off bypass leaves planes untouched; ALL HOST TESTS PASSED. v10 build 180160 B sha256 205663282a6ff39173c87ffa7c29f4b8ec83eed8979ae05ea13652826aa97cbf; not separately device-tested.",
+  "v10_user_rejection": "User rejected v10 preview HDF-only: '不对 我要预览图和主图一模一样' and suggested '你可以从主图做尺寸压缩'.",
+  "v11_candidate_change": "Preview bundle now resamples the processed main (HDF + full-res Zf Exact grain) via integer area-average NV16 downscale filmhdf_resample_nv16 into 640x424/1620x1080/160x120 (IFD1 content 160x106 at y=7 with 7-row neutral bars Y=0/C=128). Main snapshot descriptor + 8x8 sample fingerprint required (E63 PV=0 no writes on mismatch). Main path unchanged. Host test test_resample PASS (area average, CbCr separate average, letterbox fill, invalid window). v11 build 182412 B sha256 2db65d1c67db7238130989415073c9366f1d3f6ee7593e9288bd3b455c932766; not separately device-tested."
+}

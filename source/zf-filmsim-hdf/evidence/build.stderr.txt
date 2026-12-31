@@ -1,0 +1,13 @@
+z8core_neon\zf_grain\z8_zf_grain_kernels.c:357:23: warning: declaration shadows a local variable [-Wshadow]
+  357 |             int16x8_t d0, d1;
+      |                       ^
+z8core_neon\zf_grain\z8_zf_grain_kernels.c:315:18: note: previous declaration is here
+  315 |     uint8x16x2_t d0 = vld2q_u8(gp + 0U);
+      |                  ^
+z8core_neon\zf_grain\z8_zf_grain_kernels.c:357:27: warning: declaration shadows a local variable [-Wshadow]
+  357 |             int16x8_t d0, d1;
+      |                           ^
+z8core_neon\zf_grain\z8_zf_grain_kernels.c:316:18: note: previous declaration is here
+  316 |     uint8x16x2_t d1 = vld2q_u8(gp + 32U);
+      |                  ^
+2 warnings generated.

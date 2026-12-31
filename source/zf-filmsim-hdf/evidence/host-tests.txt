@@ -1,0 +1,7 @@
+PASS config: defaults/ranges/CRC32 roundtrip/corruption rejection
+PASS maps: deterministic 27,588 B ZFG1 synthesis + validation
+PASS HDF: 512x256 Strong Standard changed Y=124350 C=106565 bytes, 0.007 s host
+PASS pipeline: HDF+Zf Grain stages applied on NV16
+PASS error paths: missing maps / small workspace / bad width leave frame untouched
+PASS resample: NV16 area average + 160x106/letterbox neutral fill
+ALL HOST TESTS PASSED

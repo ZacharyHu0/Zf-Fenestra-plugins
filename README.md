@@ -20,6 +20,8 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-batt-num` | v2（2027-01-01；native v4 改名版） | 电量数字显示（原电池图标旁叠加百分比数字；设置页标题 `zf battery percent num`，Display 开关 / Refresh 五档并持久化；启用后在 `Setup → WonderLantern → zf-batt-num` 切换，插件启用/禁用需重启才生效） | [`zf-batt-num.wlm`](dist/zf-batt-num/zf-batt-num.wlm) | [README](doc/zf-batt-num/README.md) · [RUNBOOK](doc/zf-batt-num/RUNBOOK.md) · [报告](doc/zf-batt-num/01-port-report.md) | [source](source/zf-batt-num/README.md) | **QEMU 复核 PASS（改名重编版）；逻辑同用户 2027-01-01 真机实测通过的 v4 构建；改名后新包未单独上机** |
 | `zf-dx-fx` | v1（2026-12-31） | FX Area with DX Lens（装 DX 镜头时允许 FX 画幅） | [`dxfx.wlm`](dist/zf-dx-fx/dxfx.wlm) | [README](doc/zf-dx-fx/README.md) · [RUNBOOK](doc/zf-dx-fx/RUNBOOK.md) · [报告](doc/zf-dx-fx/01-port-report.md) | [source](source/zf-dx-fx/README.md) | **真机确认可用；因缺乏DX镜头，仅在QEMU确认功能有效性** |
 | `zf-mf-conf` | v1（2027-01-01，lite） | MF confirmation for non-CPU lenses（页面 `MF confirm for non-CPU lens`，卡文件 `zf-mf-conf.wlm`，需 exFAT 卡；兼容 photo shooting menu 原厂 MF subject detection：all/large/small/off，两者配合可自动抓取对焦目标并根据对焦框颜色与左下角对焦提示高效手动合焦） | [`zf-mf-conf.wlm`](dist/zf-mf-conf/zf-mf-conf.wlm) | [README](doc/zf-mf-conf/README.md) · [RUNBOOK](doc/zf-mf-conf/RUNBOOK.md) · [报告](doc/zf-mf-conf/01-port-report.md) | [source](source/zf-mf-conf/README.md) | **已实测可用**（2027-01-01 用户确认；AF 镜头 Status=Pass-through、MF 镜头 Status=Active） |
+| `zf-filmsim-hdf` | v12（2027-01-01；native v4） | FilmSim HDF / Nikon Zf 胶片颗粒（3 风格光学 HDF Weak/Medium/Strong × Standard/Black Mist/White Mist；Grain 强度 1–6 × Size Small/Medium/Large × Zf Exact/Sharp；处理主图与嵌入预览，三预览由处理后主图面积平均下采样生成；菜单根标题 `zf-filmsim-hdf`，配置 `FILMHDF.CFG`/`ZF_GRAIN.BIN`） | [`zf-filmsim-hdf.wlm`](dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm) | [README](doc/zf-filmsim-hdf/README.md) · [RUNBOOK](doc/zf-filmsim-hdf/RUNBOOK.md) · [报告](doc/zf-filmsim-hdf/01-port-report.md) · [v12 报告](doc/zf-filmsim-hdf/06-v12-preview-at-main-gate.md) | [source](source/zf-filmsim-hdf/README.md) | **真机确认可用（2027-01-01 用户回报：预览与主图颗粒/观感一致）；已知限制：拍后处理期间无法打开图库、快连拍可能漏处理部分图像** |
+| `zf-filmsim-hdf` | v12（2027-01-01；native v4） | FilmSim HDF / Nikon Zf 胶片颗粒（3 风格光学 HDF Weak/Medium/Strong × Standard/Black Mist/White Mist；Grain 强度 1–6 × Size Small/Medium/Large × Zf Exact/Sharp；处理主图与嵌入预览，三预览由处理后主图面积平均下采样生成；菜单根标题 `zf-filmsim-hdf`，配置 `FILMHDF.CFG`/`ZF_GRAIN.BIN`） | [`zf-filmsim-hdf.wlm`](dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm) | [README](doc/zf-filmsim-hdf/README.md) · [RUNBOOK](doc/zf-filmsim-hdf/RUNBOOK.md) · [报告](doc/zf-filmsim-hdf/01-port-report.md) · [v12 报告](doc/zf-filmsim-hdf/06-v12-preview-at-main-gate.md) | [source](source/zf-filmsim-hdf/README.md) | **真机确认可用（2027-01-01 用户回报：预览与主图颗粒/观感一致）；已知限制：拍后处理期间无法打开图库、快连拍可能漏处理部分图像** |
 
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
 
@@ -27,6 +29,8 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 - `zf-batt-num`：`dist/zf-batt-num/zf-batt-num.wlm`（11,492 B，SHA-256 `2dd1a7c42403c6d889ad8a2999df48da55d90ef26176fdecaf2e24e63c0a2f92`；native v4 单模块精简版，替代旧 19,532 B EL0+blob 版）
 - `zf-dx-fx`：`dist/zf-dx-fx/dxfx.wlm`（8,387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`）
 - `zf-mf-conf`：`dist/zf-mf-conf/zf-mf-conf.wlm`（14,180 B，SHA-256 `40753807e8118d83fb82688a2233f8825f3c6511dded1aff2cf9685758bef841`；lite 重做版，替代旧 66,242 B clone 版）
+- `zf-filmsim-hdf`：`dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm`（186,316 B，SHA-256 `bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c`；native v4；主图 HDF + full-res Zf Exact Grain，三嵌入预览由处理后主图面积平均缩小生成（v12：主图门即写预览+预览门快照/补齐）；真机确认可用，已知限制见 `doc/zf-filmsim-hdf/README.md`）
+- `zf-filmsim-hdf`：`dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm`（186,316 B，SHA-256 `bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c`；native v4；主图 HDF + full-res Zf Exact Grain，三嵌入预览由处理后主图面积平均缩小生成（v12：主图门即写预览+预览门快照/补齐）；真机确认可用，已知限制见 `doc/zf-filmsim-hdf/README.md`）
 
 ## 目录结构
 
@@ -65,6 +69,8 @@ Zf-Fenestra-plugins/
 
 - Fenestra v1.0 Zf 基线：tag `v1.0.0-zf-c301`。
 - `zf-dx-fx` 的功能语义参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/dx-fx`（main commit `6cd9846e…`，GPL-3.0-only）。
+- `zf-filmsim-hdf` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/filmsim-hdf`（main commit `6cd9846e…`，GPL-3.0-only）。
+- `zf-filmsim-hdf` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/filmsim-hdf`（main commit `6cd9846e…`，GPL-3.0-only）。
 
 
 ## 许可

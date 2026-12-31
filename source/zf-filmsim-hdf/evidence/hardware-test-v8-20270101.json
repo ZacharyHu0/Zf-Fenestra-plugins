@@ -1,0 +1,684 @@
+{
+  "schema": "zf-filmsim-hdf-hardware-test/v1",
+  "date": "2027-01-01",
+  "tested_build": {
+    "version": "v8 preview processing (1.7.0)",
+    "module_id": "filmhdf",
+    "card_file": "filmhdf.wlm",
+    "bytes": 180072,
+    "sha256": "65674672d362a43c7ec1c24862042584caf7c1d54b320873abc6d88e3d55c8aa",
+    "deliverable": "zf-filmhdf-v8-20270101 (historical local deliverable, not bundled)"
+  },
+  "device": "Nikon Zf C3.01, Fenestra v1.0.0-zf-c301, FX L 6048x4032 JPEG Fine, Enable On; user followed RUNBOOK (HDF non-Off; exact HDF level/style not reported; 2304-2306 grain amplitude matches Grain Off baseline)",
+  "user_readings": {
+    "before_shots": {
+      "In": 0,
+      "M": 0,
+      "App": 0,
+      "PV": 0,
+      "E": 0,
+      "isa": "NEON"
+    },
+    "after_three_shots": {
+      "In": 24,
+      "M": 6,
+      "App": 3,
+      "PV": 3,
+      "E": 0,
+      "isa": "NEON"
+    },
+    "per_shot": {
+      "In": 8,
+      "M": 2,
+      "App": 1
+    },
+    "note": "PV/E are last-executed-bundle values (PV=3, E=0). Per-file evidence below shows all three shots' embedded previews match the HDF'd main."
+  },
+  "user_observation": "机内放大和不放大应该都有HDF效果（用户回报；文件本身不证明机内回看使用哪份缓冲）",
+  "metric": {
+    "global_rmse_pct": "PIL Image.resize(preview.size, LANCZOS) on RGB main; sqrt(mean((main-preview)^2))/255*100",
+    "hi10_rmse_pct": "same RMSE restricted to top 10% luminance pixels of resized main",
+    "bias": "mean(preview - main) in 8-bit levels",
+    "ifd1_reference": "main resized to 160x107 LANCZOS, pasted at y=6 on 160x120 black canvas (letterbox)"
+  },
+  "baselines": {
+    "DSC_2293.JPG": {
+      "role": "disabled baseline (stock; HDF off)",
+      "mpf1": {
+        "global_rmse_pct": 0.361,
+        "hi10_rmse_pct": 0.391,
+        "bias": 0.135
+      },
+      "mpf2": {
+        "global_rmse_pct": 0.38,
+        "hi10_rmse_pct": 0.367,
+        "bias": 0.105
+      },
+      "ifd1": {
+        "global_rmse_pct": 4.211,
+        "hi10_rmse_pct": 5.643,
+        "bias": -0.595
+      },
+      "sha256": "fc33c457cff8d895cce7962dd9e5359dfc4376b8c18d38326ad1bc1a5ba49098"
+    },
+    "DSC_2302.JPG": {
+      "role": "v6 build; main HDF'd, embedded previews stale/unprocessed",
+      "sha256": "11a2c3589400eb6d5c24de629e7440f946e03df01d739067435ec7e840a29bfe",
+      "mpf1": {
+        "global_rmse_pct": 1.853,
+        "hi10_rmse_pct": 1.491,
+        "bias": -1.912
+      },
+      "mpf2": {
+        "global_rmse_pct": 1.88,
+        "hi10_rmse_pct": 1.481,
+        "bias": -1.951
+      },
+      "ifd1": {
+        "global_rmse_pct": 5.459,
+        "hi10_rmse_pct": 7.308,
+        "bias": -2.268
+      }
+    }
+  },
+  "files": {
+    "DSC_2304.JPG": {
+      "bytes": 6122451,
+      "sha256": "3b5cd394778f471b1394ed117dd3473cb21274302e006ae968ce5e71a1769c54",
+      "main_dims": [
+        6048,
+        4032,
+        3
+      ],
+      "main_dqt": [
+        {
+          "tq": 0,
+          "min": 1,
+          "max": 3,
+          "sum": 116
+        },
+        {
+          "tq": 1,
+          "min": 1,
+          "max": 3,
+          "sum": 169
+        }
+      ],
+      "exif": {
+        "Make": "NIKON CORPORATION",
+        "Model": "NIKON Z f",
+        "Orientation": 1,
+        "Software": "Ver.03.01",
+        "DateTime": "2027:01:01 03:55:39",
+        "ExposureTime": "10/400",
+        "FNumber": "140/100",
+        "ISO": 140,
+        "DateTimeOriginal": "2027:01:01 03:55:39",
+        "PixelX": 6048,
+        "PixelY": 4032
+      },
+      "mpf": [
+        {
+          "k": 0,
+          "attr": "0xa0030000",
+          "size": 5568609,
+          "abs": 99338
+        },
+        {
+          "k": 1,
+          "attr": "0x40010001",
+          "size": 124156,
+          "abs": 5569024,
+          "soi": true,
+          "eoi": true,
+          "dims": [
+            640,
+            424,
+            3
+          ],
+          "sha256": "6aecc86b8d7b8e6eef1939ae987ea0d8bd4e60b9ef168c911de5083b47461b19",
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "attr": "0x40010002",
+          "size": 429011,
+          "abs": 5693440,
+          "soi": true,
+          "eoi": true,
+          "dims": [
+            1620,
+            1080,
+            3
+          ],
+          "sha256": "e22d5df796cf83f866ad44a9212ea7563f8439cb5f149dcafe3bd37a60cfd7ba",
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        }
+      ],
+      "ifd1": {
+        "len": 7708,
+        "dims": [
+          160,
+          120,
+          3
+        ],
+        "soi": true,
+        "eoi": true,
+        "dqt": [
+          {
+            "tq": 0,
+            "min": 1,
+            "max": 5,
+            "sum": 159
+          },
+          {
+            "tq": 1,
+            "min": 1,
+            "max": 4,
+            "sum": 224
+          }
+        ],
+        "sha256": "d84ffae7afb7df2b225efb5a74a1d7162b5b44dbb4d7d485f641bac9c55b3411"
+      },
+      "metrics": {
+        "mpf1": {
+          "size": [
+            640,
+            424
+          ],
+          "global_rmse_pct": 0.408,
+          "hi10_rmse_pct": 0.37,
+          "bias": 0.1,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        "mpf2": {
+          "size": [
+            1620,
+            1080
+          ],
+          "global_rmse_pct": 0.492,
+          "hi10_rmse_pct": 0.415,
+          "bias": 0.261,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        "ifd1": {
+          "size": [
+            160,
+            120
+          ],
+          "global_rmse_pct": 2.75,
+          "hi10_rmse_pct": 3.112,
+          "bias": 0.311,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 5,
+              "sum": 159
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 4,
+              "sum": 224
+            }
+          ]
+        }
+      },
+      "trailing_bytes": 553842
+    },
+    "DSC_2305.JPG": {
+      "bytes": 6125816,
+      "sha256": "a13ca4f9499b560d97e0d87ee61e81417cec840abca4c860b82c42f80693c563",
+      "main_dims": [
+        6048,
+        4032,
+        3
+      ],
+      "main_dqt": [
+        {
+          "tq": 0,
+          "min": 1,
+          "max": 3,
+          "sum": 116
+        },
+        {
+          "tq": 1,
+          "min": 1,
+          "max": 3,
+          "sum": 169
+        }
+      ],
+      "exif": {
+        "Make": "NIKON CORPORATION",
+        "Model": "NIKON Z f",
+        "Orientation": 1,
+        "Software": "Ver.03.01",
+        "DateTime": "2027:01:01 03:55:40",
+        "ExposureTime": "10/400",
+        "FNumber": "140/100",
+        "ISO": 140,
+        "DateTimeOriginal": "2027:01:01 03:55:40",
+        "PixelX": 6048,
+        "PixelY": 4032
+      },
+      "mpf": [
+        {
+          "k": 0,
+          "attr": "0xa0030000",
+          "size": 5571278,
+          "abs": 99338
+        },
+        {
+          "k": 1,
+          "attr": "0x40010001",
+          "size": 126305,
+          "abs": 5571584,
+          "soi": true,
+          "eoi": true,
+          "dims": [
+            640,
+            424,
+            3
+          ],
+          "sha256": "683f019ad39fad3b10d4dc5b99af415c0d338aad8f9af5d626c9c05c52447c38",
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "attr": "0x40010002",
+          "size": 427768,
+          "abs": 5698048,
+          "soi": true,
+          "eoi": true,
+          "dims": [
+            1620,
+            1080,
+            3
+          ],
+          "sha256": "39d3a37f0ca767f01d75f040ce60c72c86f0d732a225985e173bc4829ca0733e",
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        }
+      ],
+      "ifd1": {
+        "len": 7933,
+        "dims": [
+          160,
+          120,
+          3
+        ],
+        "soi": true,
+        "eoi": true,
+        "dqt": [
+          {
+            "tq": 0,
+            "min": 1,
+            "max": 5,
+            "sum": 160
+          },
+          {
+            "tq": 1,
+            "min": 1,
+            "max": 4,
+            "sum": 224
+          }
+        ],
+        "sha256": "42c75cc55a3e38fffbe7846a58662f875f283ebf85dc4b778a0193546cce58f9"
+      },
+      "metrics": {
+        "mpf1": {
+          "size": [
+            640,
+            424
+          ],
+          "global_rmse_pct": 0.411,
+          "hi10_rmse_pct": 0.388,
+          "bias": 0.096,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        "mpf2": {
+          "size": [
+            1620,
+            1080
+          ],
+          "global_rmse_pct": 0.497,
+          "hi10_rmse_pct": 0.426,
+          "bias": 0.274,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        "ifd1": {
+          "size": [
+            160,
+            120
+          ],
+          "global_rmse_pct": 3.168,
+          "hi10_rmse_pct": 5.855,
+          "bias": 0.345,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 5,
+              "sum": 160
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 4,
+              "sum": 224
+            }
+          ]
+        }
+      },
+      "trailing_bytes": 554538
+    },
+    "DSC_2306.JPG": {
+      "bytes": 5969351,
+      "sha256": "632ef02db998e160dda52dc5c05ffb5297084e88908559310dd327a706cfd380",
+      "main_dims": [
+        6048,
+        4032,
+        3
+      ],
+      "main_dqt": [
+        {
+          "tq": 0,
+          "min": 1,
+          "max": 3,
+          "sum": 116
+        },
+        {
+          "tq": 1,
+          "min": 1,
+          "max": 3,
+          "sum": 169
+        }
+      ],
+      "exif": {
+        "Make": "NIKON CORPORATION",
+        "Model": "NIKON Z f",
+        "Orientation": 1,
+        "Software": "Ver.03.01",
+        "DateTime": "2027:01:01 03:55:42",
+        "ExposureTime": "10/400",
+        "FNumber": "140/100",
+        "ISO": 140,
+        "DateTimeOriginal": "2027:01:01 03:55:42",
+        "PixelX": 6048,
+        "PixelY": 4032
+      },
+      "mpf": [
+        {
+          "k": 0,
+          "attr": "0xa0030000",
+          "size": 5445638,
+          "abs": 99338
+        },
+        {
+          "k": 1,
+          "attr": "0x40010001",
+          "size": 118845,
+          "abs": 5446144,
+          "soi": true,
+          "eoi": true,
+          "dims": [
+            640,
+            424,
+            3
+          ],
+          "sha256": "ce9c5ed0adba5d61e9d27533c51b12008757a68f3ea744a0221b8c68b42b006c",
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "attr": "0x40010002",
+          "size": 403911,
+          "abs": 5565440,
+          "soi": true,
+          "eoi": true,
+          "dims": [
+            1620,
+            1080,
+            3
+          ],
+          "sha256": "452fab53590455aea13f7d236d950ce1414c358fc98b52eab24b80e69ba7e2ec",
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        }
+      ],
+      "ifd1": {
+        "len": 7557,
+        "dims": [
+          160,
+          120,
+          3
+        ],
+        "soi": true,
+        "eoi": true,
+        "dqt": [
+          {
+            "tq": 0,
+            "min": 1,
+            "max": 3,
+            "sum": 116
+          },
+          {
+            "tq": 1,
+            "min": 1,
+            "max": 3,
+            "sum": 169
+          }
+        ],
+        "sha256": "08d3cade56100999ccd0132d9cbfeb2523d6aace17bfdf164c623026aa7e2003"
+      },
+      "metrics": {
+        "mpf1": {
+          "size": [
+            640,
+            424
+          ],
+          "global_rmse_pct": 0.375,
+          "hi10_rmse_pct": 0.344,
+          "bias": 0.117,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        "mpf2": {
+          "size": [
+            1620,
+            1080
+          ],
+          "global_rmse_pct": 0.476,
+          "hi10_rmse_pct": 0.4,
+          "bias": 0.261,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        },
+        "ifd1": {
+          "size": [
+            160,
+            120
+          ],
+          "global_rmse_pct": 2.778,
+          "hi10_rmse_pct": 4.75,
+          "bias": 0.332,
+          "dqt": [
+            {
+              "tq": 0,
+              "min": 1,
+              "max": 3,
+              "sum": 116
+            },
+            {
+              "tq": 1,
+              "min": 1,
+              "max": 3,
+              "sum": 169
+            }
+          ]
+        }
+      },
+      "trailing_bytes": 523713
+    }
+  },
+  "notes": [
+    "MPF[1]/MPF[2] global RMSE of all three v8 shots is 0.375-0.497%, near the disabled baseline 0.361/0.380% and far below stale 1.853/1.880%; bias changed from -1.9 to +0.1/+0.27.",
+    "IFD1 is directional only: 5.459% -> 2.750/3.168/2.778%, bias -2.268 -> +0.311/+0.345/+0.332; the 160x120 letterbox reference itself has a 4.211% baseline on stock.",
+    "DSC_2306 IFD1 quantization table equals the main table (sums 116/169), while DSC_2304/2305 IFD1 match the stock DSC_2293 thumbnail table (sums 159-160/224); reason unexplained, no impact on conclusion.",
+    "Main DQT on all three shots: table 0 sum 116 (min1 max3), table 1 sum 169 (min1 max3), no DSC_2298-style anomaly.",
+    "No evidence of double application: previews match single-pass HDF'd main at baseline-level residual; not a proof that double application is impossible."
+  ]
+}

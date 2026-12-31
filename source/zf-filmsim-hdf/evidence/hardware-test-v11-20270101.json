@@ -1,0 +1,110 @@
+{
+  "schema": "zf-filmsim-hdf-hardware-test/v1",
+  "date": "2027-01-01",
+  "tested_build": {
+    "version": "v11 preview resampled-from-main candidate (2.0.0)",
+    "module_id": "zf-filmsim-hdf",
+    "card_file": "zf-filmsim-hdf.wlm",
+    "bytes": 182412,
+    "sha256": "2db65d1c67db7238130989415073c9366f1d3f6ee7593e9288bd3b455c932766",
+    "deliverable": "zf-filmhdf-v11-20270101 (historical local deliverable, not bundled)",
+    "status": "hardware FAILED: preview bundle rejected with E63; superseded by v12"
+  },
+  "device": "Nikon Zf C3.01, Fenestra v1.0.0-zf-c301, FX L 6048x4032 JPEG; exact HDF/Grain settings for the sample not reported",
+  "user_reported_readings": {
+    "diagnostics": "pv0 E63",
+    "observation": "缩略图完全没有颗粒效果 (thumbnail has no grain at all)",
+    "note": "User typed 'pv0 E63'; Diagnostics PV=0 E=63 means process_preview_bundle failed the main-source guard, wrote no preview bytes, and stock encoded the original previews. Other counters (In/M/App) were not reported for v11."
+  },
+  "sample": {
+    "path": "DSC_2315.JPG (user-provided sample; local path omitted)",
+    "bytes": 15994170,
+    "sha256": "efa0beff0df975fedcd8cd76c9860a572e447de0e01fb0088d3a146a2306c6a5",
+    "exif": {
+      "Model": "NIKON Z f",
+      "Software": "Ver.03.01",
+      "DateTimeOriginal": "2027:01:01 05:23:09",
+      "ExposureTime": "10/500",
+      "FNumber": "200/100",
+      "ISO": 250,
+      "PixelX": 6048,
+      "PixelY": 4032
+    },
+    "main_dims": [
+      6048,
+      4032,
+      3
+    ],
+    "main_dqt": [
+      {
+        "tq": 0,
+        "min": 1,
+        "max": 3,
+        "sum": 116
+      },
+      {
+        "tq": 1,
+        "min": 1,
+        "max": 3,
+        "sum": 169
+      }
+    ],
+    "embedded_previews": {
+      "mpf1_640x424": {
+        "size": 120763,
+        "sha256": "9a937ef477439391463e95a9614e00a0ba020779191be6a53bdf10e4dcf6f6e2",
+        "dims": [
+          640,
+          424,
+          3
+        ]
+      },
+      "mpf2_1620x1080": {
+        "size": 430394,
+        "sha256": "7ff575afa720c3090fc760f65cff0eb50faf4297f890825aff7068fa0dfdaf59",
+        "dims": [
+          1620,
+          1080,
+          3
+        ]
+      },
+      "ifd1_160x120": {
+        "len": 7881,
+        "sha256": "fa1717ced30ce4acd3a6fb6b11ab3985f20cb2a5c982e100c5a5a7c375bdcb6c",
+        "dims": [
+          160,
+          120,
+          3
+        ]
+      }
+    },
+    "metrics": {
+      "metric_note": "hp_rms_mid = std-dev of midtone (Y 32..223) high-pass residual (Y - boxblur); global RMSE % = PIL LANCZOS downscale of main RGB to preview size vs embedded preview; IFD1 reference is 160x107@y6 (old metric before 160x106@y7 correction)",
+      "main_hp_rms_mid": 7.973,
+      "mpf1_hp_rms_mid": 1.109,
+      "mpf2_hp_rms_mid": 0.613,
+      "ifd1_hp_rms_mid": 6.609,
+      "rmse_pct": {
+        "mpf1": 4.38,
+        "mpf2": 6.442,
+        "ifd1": 4.915
+      }
+    },
+    "interpretation": {
+      "facts": [
+        "Main 6048x4032 file is 15.99 MB and visually shows very strong HDF+Grain (hp_rms_mid 7.97; grain clearly visible in 1:1 crop and overview).",
+        "MPF1 640x424 and MPF2 1620x1080 previews are smooth with no visible grain (hp_rms_mid 1.11 / 0.61) and differ strongly from the downscaled main (RMSE 4.38% / 6.44%).",
+        "IFD1 160x120 is also stock-like (RMSE 4.92%)."
+      ],
+      "inference": [
+        "Consistent with v11 Diagnostics PV0 E63: the main image was processed (HDF+Grain) but process_preview_bundle returned before writing any preview byte, so stock previews encoded untouched.",
+        "The file alone cannot discriminate whether E63 came from (a) frame+0x600 -> image descriptor already cleared by stock main action 40e734c4 (decompiled branch clears frame+0x600 after main JPEG submission when frame+0x608!=0 and mode+0x13f==0), or (b) preview gate running before main processing so g_main_done_valid==0 / stale snapshot."
+      ],
+      "unknown": [
+        "v11 Diagnostics In/M/App values and the exact HDF/Grain settings used for DSC_2315 were not reported.",
+        "Exact runtime hook order (main vs preview) was not directly observed; v12 is designed to handle both and to report distinguishing E codes (63/64/65/66)."
+      ]
+    }
+  },
+  "outcome": "v11 rejected on device; v12 candidate adds main-gate preview preparation (main buffer guaranteed alive), snapshot-based preview-gate fallback, preview-before-main catch-up with duplicate skip, and split error codes 63/64/65/66."
+}

@@ -1,0 +1,16 @@
+zf-filmsim-hdf v12 (2027-01-01)
+plugin_id: zf-filmsim-hdf
+dist_path: dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm
+doc_path: doc/zf-filmsim-hdf/README.md
+source_path: source/zf-filmsim-hdf
+card_path_on_camera: A:\FENESTRA\zf-filmsim-hdf.wlm
+root_page_title: zf-filmsim-hdf
+wlm_bytes: 186316
+wlm_sha256: bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
+status: DEVICE CONFIRMED USABLE (2027-01-01 user report: 实测没有问题; preview and main grain/look consistent); offline validate_package + host tests PASS; user-reported diagnostics in80 m20 app7 pv3 e0 ne… (screen truncated)
+device_tested: zf-filmsim-hdf.wlm (sha256 bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c, 186316 B) user-confirmed on Nikon Zf C3.01 2027-01-01; evidence=source/zf-filmsim-hdf/evidence/hardware-test-v12-20270101.json; report=doc/zf-filmsim-hdf/06-v12-preview-at-main-gate.md
+known_limitations: (1) extra image processing time after shooting; gallery cannot be opened during processing; (2) at fast burst rates some frames may be skipped, effect applied every few frames (user observation; mechanism not instrumented)
+preview_from_main: main still gets HDF + full-res Zf Exact Grain; preview/thumbnail planes S+0x20/+0x48/+0x70 are area-average downscales of the processed main NV16 planes (IFD1 160x106 content at y=7 with neutral bars), prepared at the main gate right after process_image; preview gate confirms via duplicate guard or snapshot (fields+spans+alias map+8x8 Y/C fingerprint), with preview-before-main catch-up and split error codes 63-66
+supersedes: v8 filmhdf.wlm (sha256 65674672d362a43c7ec1c24862042584caf7c1d54b320873abc6d88e3d55c8aa, 180072 B) renamed; v11 zf-filmsim-hdf.wlm (sha256 2db65d1c67db7238130989415073c9366f1d3f6ee7593e9288bd3b455c932766, 182412 B) failed E63 on device; v10 (20566328…, 180160 B) and v9 (498cde7b…, 180148 B) rejected

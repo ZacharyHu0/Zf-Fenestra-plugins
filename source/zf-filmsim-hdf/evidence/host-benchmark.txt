@@ -1,0 +1,2 @@
+HDF Strong 2048x1024 rc=0 0.100 s -> 47.68 ns/px
+Grain 6 Large Sharp 2048x1024 rc=0 0.062 s -> 29.56 ns/px

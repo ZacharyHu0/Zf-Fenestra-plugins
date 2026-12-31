@@ -1,0 +1,63 @@
+{
+  "wlm": "dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm",
+  "module_header": {
+    "id": "zf-filmsim-hdf",
+    "file": "zf-filmsim-hdf.wlm",
+    "sha256": "bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c",
+    "bytes": 186316
+  },
+  "menu_root_label": "zf-filmsim-hdf",
+  "wlm_sha256": "bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c",
+  "wlm_bytes": 186316,
+  "validate_package": {
+    "package_bytes": 186316,
+    "image_bytes": 286744,
+    "entry_offset": 9996,
+    "segments": 4,
+    "relocations": 7,
+    "required": 4128768,
+    "optional": 4194304,
+    "header_bytes": 144,
+    "header_flags": 0,
+    "entry_abi": 2,
+    "native_stack_bytes": 0,
+    "user_stack_bytes": 0,
+    "period_ms": 33,
+    "budget_ms": 100,
+    "init_array_offset": 0,
+    "init_array_count": 0,
+    "lifecycle_tier": 0,
+    "lifecycle_tier_name": "resident",
+    "trigger_mask": 0
+  },
+  "undefined_symbols": "",
+  "defined_neon_prefixed_symbols": 58,
+  "disassembly": {
+    "neon_code_start_address": "0x18a9c",
+    "scalar_functions_with_vector_or_fp_instructions": [],
+    "neon_functions_with_vector_instructions": 67,
+    "civac_instruction_count": 0
+  },
+  "hook_slots": {
+    "gates": 58,
+    "main_slots": 20,
+    "distinct_targets": 12,
+    "preview_complement_slots": 7,
+    "source": "first 51: zf-spectral-filmsim slots.h (external reference, not bundled); +7 preview-complement 0x40e74e84 slots: date-stamp E4r slots.h (external reference, not bundled)",
+    "source_sha256": "bb443e112f2bb8e2460ec81020c3637146eae7f1afa093690d87f677da167670",
+    "secondary_source_sha256": "15d3d3a24d4b4ce7a7562e02cd3bbd34556e52327fe9ab2ea18a936164ad218b"
+  },
+  "hook_installation": "v12 preview-from-main build (module id/file/menu root zf-filmsim-hdf) on v9 rename code; v8 tested as filmhdf.wlm + 58 slots (51 original + 7 preview-complement 0x40e74e84 slots). Enable=On installs 58 slots via bare CAS (no cache maintenance), rescanned every 100 ms. Preview target gates (0x40e74e60/0x40e74e84/0x40e7461c, after conditional skip; 0x40e74e84 skipped when !conditional) call process_preview_bundle(ctx) before chaining to orig; the active main gate arms g_pv_pending=1 before process_image; preview bundle consumes it once per shot. v12 adds: (a) after a successful main process_image the main gate immediately resamples the three preview descriptors from the processed main while frame+0x600 and both planes are guaranteed alive, then records the v8 duplicate guard and sets PV/E; (b) the preview gate first validates/duplicate-guards, and if the guard does not match it verifies the stored processed-main snapshot (fields + spans + CPU alias read mapping + 8x8 Y/C sampled fingerprint) and resamples from that snapshot; (c) if the snapshot is absent/stale and frame+0x600->+0x30 is valid with job+0x18==0 (preview-before-main order), the preview gate processes the main still image once itself and the later main gate detects the matching snapshot+fingerprint and skips reprocessing; (d) split error codes 63=no snapshot and no usable current main descriptor, 64=snapshot fields/planes/alias invalid, 65=snapshot fingerprint mismatch and cannot re-acquire, 66=preview-gate catch-up main processing failed/refused; (e) Diagnostics truthfulness: g_pv_prepped is set after a successful main-gate preview write, and preview-gate failures then keep PV=3 and only update E (pv_gate_fail->preview_fail_after_prep) instead of zeroing PV, so PV0 E# means no preview bytes were written while PV3 E# means main-gate previews exist but the preview gate could not confirm/refresh them; (f) a main-gate failure records the attempted descriptor + pre-processing fingerprint (g_main_attempt_*), and preview-gate catch-up refuses (E66) when that descriptor's buffer changed since the missed attempt, preventing double application of HDF/Grain on partially processed pixels.",
+  "v8_processing": "Validates frame/S=frame+0x618 (ram 0x98) and all three descriptors S+0x20/0x48/0x70 BEFORE any pixel write: descriptor 40B mapped readable (no descriptor-write requirement); f0==1,f1==0,w>=16,h>=16,w<=bw,h<=bh,bw/bh<=8192,pitch>=bw,pitch%64==0,w%4==0,h%2==0; x==0,y==0; dma nonzero/16-aligned, dma readable span=(bh-1)*pitch+bw <=0x40000000; alias via 0x41146ec4 mapped writable; plane spans non-overlapping (within each descriptor). Cross-descriptor check compares all 15 half-open pairs among the six preview planes (including Y-vs-C across descriptors) BEFORE any write; any overlap fails entire bundle E=61 PV=0. Best-effort main-descriptor overlap check reads frame+0x600 -> +0x30 only when image pointer is mapped readable 0x58 and f0/f1 valid; unreadable/invalid main chain is skipped (never a hard gate), readable overlapping main plane fails E=62 PV=0. Same-shot duplicate guard keys on S + six dma + settings signature + sparse 4x4-per-plane pixel fingerprint; identical means a re-entered gate on already-processed bytes and is skipped leaving PV/E unchanged, while new rendered pixels on reused buffers still process. Any failure sets E=reason*10+index(1..3) (20s desc unmapped, 30s fields, 40s offset x/y, 50s planes) or bundle code 11/60/61/62/70/80/90/100, PV=0 and returns WITHOUT writing any preview byte. All valid -> settings/config/maps/workspace/busy checks (60/70/80/100; no writes) -> apply filmhdf_apply_nv16(_neon) to each descriptor + mark_workspace_dirty cache clean; PV=last bundle applied count 0..3, E=0 on success; pipeline failure (90) may leave earlier descriptors applied and now also flushes cache for the failed descriptor (matching main path). UI restored to 9 rows: Diagnostics 'In# M# App# PV# E# NEON|Scalar', Hooks 'main 20/20 act 58/58 map D|C', Slot scan 'rd 58/58 wr 58/58 mt 58/58'; each row built in 128B scratch and >30 chars renders 'ovf'.",
+  "v11_preview_resampled_from_main": "Preview/thumbnail planes S+0x20 (640x424), S+0x48 (1620x1080), S+0x70 (160x120) are no longer passed through HDF/Grain individually. After the main still plane has been processed (HDF + full-res Zf Exact Grain), the preview bundle validates the processed-main snapshot stored by process_image (descriptor match + 64-sample plane fingerprint), then area-average downscales the processed main NV16 Y and CbCr planes into each preview buffer via filmhdf_resample_nv16 and flushes cache. 640x424 and 1620x1080 map whole main; IFD1 160x120 uses stock 160x106 content at y=7 with 7-row neutral bars (Y=0, C=128), verified from DSC_2293/2302 thumbnails. Preview pixels are therefore derived from the same processed main image (HDF+Grain) instead of receiving a separate resolution-mismatched grain pass. Main source missing/stale/invalid fails E63 with PV=0 and no preview writes. Preview config dormant (both HDF/Grain off) keeps E100. Host tests cover resample area-average/CbCr/letterbox and all previous core tests; ALL HOST TESTS PASSED.",
+  "v10_superseded_note": "v10 (preview HDF-only, no grain) was prepared locally but rejected by user: they require preview and main to look identical including grain; superseded by v11 main-derived preview resampling.",
+  "v10_preview_hdf_only": "Preview/thumbnail planes (is_full_res=0) now apply HDF only: filmhdf_apply_nv16 and filmhdf_apply_nv16_neon override the built config to film_style=OFF and zf_intensity=0 and re-finalize cfg, suppressing the Zf grain stage; main still plane (is_full_res=1) keeps HDF + full-res Zf Exact grain unchanged. Rationale: user tested v9 (reduced-res preview grain) on camera and still saw thumbnail grain too strong, thumbnail contrast too high, main grain too fine; toggling HDF did not matter and HDF-only looked fine. v10 removes grain from preview/thumbnail planes so previews match the approved HDF-only appearance; grain remains on the main still plane. With HDF Off + Grain On, preview returns Z8_FS_BYPASS (PV=0 E=0, planes untouched). Host tests assert preview HDF-only differs from main HDF+Grain and preview HDF-off bypass leaves planes untouched.",
+  "v9_superseded_note": "v9 (renamed + preview reduced-res grain LUT candidate) was tested by user on camera; still thumbnail grain too strong / contrast too high and main too fine; superseded by v10 preview HDF-only.",
+  "v9_preview_grain_profile_alignment": "Candidate change only: filmhdf_apply_nv16 and filmhdf_apply_nv16_neon now take is_full_res: main still path passes 1u (full-res Zf grain LUT), preview bundle (S+0x20/+0x48/+0x70) passes 0u (reduced-res LUT), matching upstream Z8 z8_native_filmsim_photo.c (is_full_res = (j == main_idx) ? 1u : 0u) and z8_hdf_async.c (reduced_res = (p == 0u) ? 0u : 1u). v8 hardcoded is_full_res=1u in both wrappers, so previews/thumbnails used full-res weights/blur at 640/1620/160. Host tests add a full-vs-reduced profile distinction assertion. v9 does NOT change main path/amplitude and does NOT prove the user thumbnail-vs-main grain observation is resolved.",
+  "v8_hardware": "v8 hardware (filmhdf.wlm SHAs 65674672...): 3 shots Diagnostics pre In0 M0 App0 PV0 E0 NEON -> post In24 M6 App3 PV3 E0 NEON; DSC_2304/2305/2306 embedded MPF1/MPF2 RMSE vs downscaled main 0.375-0.497% (baseline 0.361/0.380, stale 1.853/1.880), IFD1 2.75-3.17% (stale 5.459, stock 4.211); hardware report reports/02-v8-hardware-test.md. Grain finding: DSC_2307/2308 show grain applied to BOTH main and previews (flat-region luma std ~3.6 vs 1.0 grain-off; files 9.02/9.40 MB vs 5.97-6.13 MB grain-off), previews had full-res profile (confirmed upstream deviation); v9 aligns preview/thumbnail profile to upstream reduced-res as a candidate; main path unchanged; user thumbnail-vs-main grain observation not proven resolved.",
+  "v7_hardware": "v7 probe hardware (IMG_3306 pre / IMG_3307 post): pre Pv -- / 84 s7 h0 t-- / In0 M0 App0 R0 NEON; post Pv20 '640x424 1/0 11 640/640', Pv48 '1620x1080 1/0 11 1664/1664', Pv70 '160x120 1/0 11 192/192', Probe '84 s7 h1 t84', Main 'In8 M2 App1 R0 NEON'. All 7 new 0x40e74e84 slots installed (s7), 0x40e74e84 hit once (h1), snapshot source t84 (conditional-true branch); dw/pw translation probes = 1; f0/f1 are raw header fields (not proven pixel format).",
+  "v6_hardware": "v6 hardware: In7 M2 App1 R0 P0 604... / C0 X0 K1 J0 F0 N1 D0 V... / t 0 1 1 0 1 1 1 1 0 1 0; DSC_2302 main normal, previews stale.",
+  "v4_hardware": "v4 hardware: DSC_2300/2301/2302 main 6048x4032 DQT normal with HDF; embedded previews stale (RMSE ~1.8-2.5% MPF, baseline 0.37-0.38%).",
+  "v8_notes": "pixel format NV16 for preview descriptors is an inference from same 40B descriptor ABI/f0-f1=1/0/pitches; v8 hardware run passed validation with x=0,y=0 on the FX L 6048x4032 JPEG path (PV3 E0); other formats unprobed. Host scalar canary HDF Medium passed for 640x424 p640/640, 1620x1080 p1664/1664, 160x120 p192/192 (rc=0, guards OK). Host grain canary: flat 128 Y, gi=2 gs=2 exact full vs reduced differ; main 6048x4032 full == preview 1620 full in v8; v9 preview reduced.",
+  "v12_preview_snapshot_and_main_gate_prep": "v11 hardware feedback: PV0 E63, thumbnail no grain; DSC_2315.JPG (6048x4032, 15994170 B, sha256 efa0beff0df975fedcd8cd76c9860a572e447de0e01fb0088d3a146a2306c6a5, EXIF 2027:01:01 05:23:09) main shows strong HDF+Grain while MPF1 640x424 / MPF2 1620x1080 / IFD1 160x120 are stock smooth (RMSE vs downscaled main 4.38/6.44/4.92% with old IFD1 reference). Root-cause hypothesis (inference from stock decomp): main action 40e734c4 may clear frame+0x600 after submitting main JPEG (if R+608!=0 and mode+0x13f==0), so v11 preview-gate re-read of frame+0x600->+0x30 failed E63 even though the main snapshot was valid; main buffer lifetime/order not runtime-verified. v12 therefore prepares previews at the main gate right after process_image (main buffer alive) and only falls back to preview-gate snapshot/catch-up paths. Host tests unchanged core PASS; gate state machine not host-executed. Expected on-device: PV3 E0, count averages 0.4-0.6% MPF; diagnostics If PV0 then E code identifies which path failed (63/64/65/66)."
+}

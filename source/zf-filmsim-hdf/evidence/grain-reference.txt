@@ -1,0 +1,5 @@
+PASS grain 0-diff: intensity=3 size=2 blur=ZfExact (1/4 cases)
+PASS grain 0-diff: intensity=6 size=2 blur=ZfExact (2/4 cases)
+PASS grain 0-diff: intensity=3 size=2 blur=Sharp (3/4 cases)
+PASS grain 0-diff: intensity=6 size=2 blur=Sharp (4/4 cases)
+ALL GRAIN REFERENCE CHECKS PASSED
