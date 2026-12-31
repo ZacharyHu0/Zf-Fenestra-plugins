@@ -116,5 +116,6 @@ native companion 未重编：`native_blob.h` 仍是 r10 的 6960 B（sha256 `652
 - v1.0 上游 `physical_qualified` 仍为 false（上游文档自述）；本插件上机按 `doc/zf-battery-num/RUNBOOK.md` 回填。
 - 设置持久化的物理卡断电耐久、早期 Phase A 卡 I/O 详细时序、多插件并存影响未单独验证。
 - 本仓库不包含 Nikon 固件、密钥或受保护归档；`native_blob.h` 为自有 `native_payload.c` 编译产物（无固件字节）。
-  构建依赖 Fenestra v1.0 SDK（头文件与 `src/memory.c` 不随本仓库分发，遵循其上游许可）。源码按本仓库根
-  `LICENSE` 的 GPL-3.0-only 发布（见 `source/zf-battery-num/README.md`）。
+  构建依赖 Fenestra v1.0 SDK（头文件与 `src/memory.c` 不随本仓库分发，遵循其上游许可 `PolyForm-Noncommercial-1.0.0` + `EXCEPTIONS.md`）。
+  本目录源码沿用本仓库根 `LICENSE` 的默认声明（GPL-3.0-only，见 `source/zf-battery-num/README.md`）；
+  内嵌 companion blob 由 `native_payload.c` 与 SDK 的 `src/memory.c` 等一起编译生成，再分发/使用前请自行确认与 Fenestra 上游许可的兼容性。

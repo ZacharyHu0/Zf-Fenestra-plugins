@@ -83,5 +83,7 @@ python tools/verify_eg_bindings.py \
 - v1（旧名 `show-bat-num-zf` / `show-battery-num-zf`，sha `f74a586d…4fec`）由用户 2026-12-31 真机确认可用；
   v2 仅改模块 id / 卡内文件名 / 根页面标题为 `zf-battery-num`。旧名产物不随本仓库分发。
 - v0.x（link81 / r10）电池插件是适配基线；r10 与新包不通用（UI ABI 从 384 B 变为 672 B）。
-- 本仓库不包含 Fenestra SDK 源文件或 Nikon 固件。源码按仓库根 [`LICENSE`](../../LICENSE)（GPL-3.0-only）发布；
-  构建时依赖的 Fenestra v1.0 SDK 遵循其上游许可。
+- 本仓库不包含 Fenestra SDK 源文件或 Nikon 固件。源码沿用仓库根 [`LICENSE`](../../LICENSE) 的默认声明（GPL-3.0-only）；
+  构建时依赖的 Fenestra v1.0 SDK 不随本仓库分发，遵循其上游许可（`PolyForm-Noncommercial-1.0.0` + `EXCEPTIONS.md`）。
+- 内嵌 companion blob（`native_blob.h` 及 `.wlm` 内的 6960 B）由自有 `native_payload.c` 与 SDK 的 `src/memory.c` 等一起编译生成；
+  再分发/使用前请自行确认与 Fenestra 上游许可的兼容性。
