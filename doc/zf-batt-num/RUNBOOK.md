@@ -1,6 +1,6 @@
 # zf-batt-num v2（2027-01-01）RUNBOOK
 
-> 文档目录：[`doc/zf-batt-num/`](README.md) · 功能说明：[`README.md`](README.md) · 移植/设计报告：[`01-port-report.md`](01-port-report.md)
+> 文档目录：[`doc/zf-batt-num/`](README.md) · 功能说明：[`README.md`](README.md) · **图示操作流程（QEMU 截图）**：[README.md 的「使用流程图示」](README.md) · 移植/设计报告：[`01-port-report.md`](01-port-report.md)
 > 状态：逻辑与用户 2027-01-01 真机实测通过的 v4 构建（`zf-batnum-v4.wlm`，SHA-256 `d21b6efc…`）相同；本包改名重编（`zf-batt-num.wlm`，SHA-256 `2dd1a7c4…`）已在 QEMU 复核通过，**改名后的新包未单独上机**。
 > 插件行为一句话：在 `Setup → WonderLantern → zf-batt-num`（设置页标题 `zf battery percent num`）可切换 Display（是否显示）和 Refresh（电量刷新间隔）；**插件本身的启用/禁用需在 Setup → Fenestra → Modules 操作，且需要重启相机才生效**。
 

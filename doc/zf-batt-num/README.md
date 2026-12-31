@@ -27,6 +27,34 @@ Nikon Zf C3.01 的「电量数字显示」卡上插件（Fenestra v1.0 `--native
   - **Refresh**：电量刷新时间间隔（`10s` / `30s` / `1min` / `5min` / `10min`，默认 `30s`；持久化到卡内 `bat-num-pref0/1.bin`，重启后保留）。
 - 也就是说：**Display / Refresh 在插件设置页切换；插件本身的启用 / 禁用需要在 Modules 中操作，并重启才生效。**
 
+## 使用流程图示（QEMU 截图）
+
+以下 7 张截图来自 2027-01-01 改名重编版在 Fenestra v1.0 Zf C3.01 卡启动 QEMU 中的物理键导航复核，用于帮助理解相机上的实际操作路径；QEMU 界面语言为中文，真机文字可能随语言设置不同，但菜单路径与项目名称一致。QEMU 中看不到电量数字是其 battery-standin / 电池图标不可见限制所致（见文末「QEMU 限制」），真机绘制代码与已实测 v1/v2 相同。
+
+1. **Setup（设定菜单，扳手图标）**：可见 `Fenestra` 与 `WonderLantern` 入口。
+   ![Setup 菜单：Fenestra 与 WonderLantern 入口](../../source/zf-batt-num/evidence/screenshots/00_setup_menu.png)
+
+2. **Setup → Fenestra**：确认 `Enable` 为 `On`；插件启用/禁用是在 `Modules` 中操作，**需要重启相机才生效**。
+   ![Setup → Fenestra：Enable On](../../source/zf-batt-num/evidence/screenshots/01_fenestra_enable_on.png)
+
+3. **Setup → WonderLantern**：模块列表显示 **`zf-batt-num`**，选中按 OK 进入设置页。
+   ![WonderLantern 列表显示 zf-batt-num](../../source/zf-batt-num/evidence/screenshots/02_wonderlantern_list.png)
+
+4. **设置页（标题 `zf battery percent num`）**：
+   - `Display`：切换是否显示电量数字（ON / OFF）；
+   - `Refresh`：切换电量刷新间隔（五档）；
+   - `Battery overlay`：状态页；`v4 native diagnostics`：诊断页。
+   ![设置页标题 zf battery percent num](../../source/zf-batt-num/evidence/screenshots/03_module_page.png)
+
+5. **Display 按 OK 切到 OFF**：页面显示 `OFF`，状态页标题变 `Battery overlay: off`；再按 OK 恢复 ON。Display OFF 只停止绘制、不恢复原厂回调槽；重启后恢复 ON。
+   ![Display OFF](../../source/zf-batt-num/evidence/screenshots/04_display_off.png)
+
+6. **Refresh 五档选择器**：`10s` / `30s` / `1min` / `5min` / `10min`（默认 `30s`）。
+   ![Refresh 五档选择器](../../source/zf-batt-num/evidence/screenshots/05_refresh_picker.png)
+
+7. **选中 10s 后**：设置页显示 `Refresh 10s`；选择保存到卡内 `FENESTRA/bat-num-pref0.bin` / `bat-num-pref1.bin`，重启后保留。插件本身的启用/禁用仍需重启才生效。
+   ![Refresh 10s 已保存](../../source/zf-batt-num/evidence/screenshots/06_refresh_10s.png)
+
 ## 改名说明（旧包均已作废）
 
 - 旧 `zf-battery-num` v2（EL0 服务模块 + 6960 B 内嵌 companion blob，卡文件 `zf-battery-num.wlm`，19,532 B，SHA-256 `e5ea03cb6ff69bd52eaa208e4a9fdeedb0e4473368a431a4d3c5fd978b93a904`）已被本包替换；本仓库旧 `dist/doc/source/zf-battery-num` 三个目录已删除。
@@ -46,7 +74,7 @@ Nikon Zf C3.01 的「电量数字显示」卡上插件（Fenestra v1.0 `--native
 - Refresh 选择器显示 `10s/30s/1min/5min/10min`；选 10s 后页面显示 10s、`refresh_index=0`、`settings_dirty=0`、`settings_error=0`（保存并回读成功）、倒计时重置；
 - 无 fatal / UI / 设置错误。
 
-截图与完整读回数据：[source/zf-batt-num/evidence/](../../source/zf-batt-num/evidence/)（[qemu-verification.json](../../source/zf-batt-num/evidence/qemu-verification.json)）。
+截图已嵌入上方「使用流程图示」；原始截图与完整读回数据：[source/zf-batt-num/evidence/](../../source/zf-batt-num/evidence/)（[qemu-verification.json](../../source/zf-batt-num/evidence/qemu-verification.json)）。
 
 **QEMU 限制**：QEMU 的 battery-standin 百分比恒为 0，且原厂电池图标对象不可见（`obj+0x28=0`），overlay 停在电池图标可见性检查（`reason=6`），所以数字字形绘制 / VG 捕获未在 QEMU 中实际执行；该部分绘制代码沿用真机确认可用的 v1/v2 实现。改名后的新包仍需按 [RUNBOOK.md](RUNBOOK.md) 在真机确认实际数字叠加与重启恢复。
 
