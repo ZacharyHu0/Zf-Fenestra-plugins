@@ -14,7 +14,7 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 
 | 插件 | 版本 | 功能 | 成品（dist） | 文档（doc） | 源码（source） | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `zf-demo` | v1.0 upstream | 字符雨 / `wonderlantern` 动画演示（WonderLantern demo 页；卡文件 `zf-demo.wlm`） | [`zf-demo.wlm`](dist/zf-demo/zf-demo.wlm) | [README](doc/zf-demo/README.md) | [upstream](source/zf-demo/README.md) | 上游原样收录；包校验 PASS（zf-c301）；未真机验证 |
+| `zf-demo` | v1.0 upstream | 字符雨 / `wonderlantern` 动画演示（WonderLantern demo 页；卡文件 `zf-demo.wlm`） | [`zf-demo.wlm`](dist/zf-demo/zf-demo.wlm) | [README](doc/zf-demo/README.md) | [upstream](source/zf-demo/README.md) |  **真机确认可用（2026-12-30 用户回报）** |
 | `zf-battery-num` | v2（2026-12-31；v1 真机可用） | 电量数字显示（原电池图标旁叠加百分比数字；Display 开关 / Refresh 五档并持久化） | [`zf-battery-num.wlm`](dist/zf-battery-num/zf-battery-num.wlm) | [README](doc/zf-battery-num/README.md) · [RUNBOOK](doc/zf-battery-num/RUNBOOK.md) · [报告](doc/zf-battery-num/01-port-report.md) | [source](source/zf-battery-num/README.md) | **真机确认可用（2026-12-31 用户回报）** |
 | `zf-dx-fx` | v1（2026-12-31） | FX Area with DX Lens（装 DX 镜头时允许 FX 画幅） | [`dxfx.wlm`](dist/zf-dx-fx/dxfx.wlm) | [README](doc/zf-dx-fx/README.md) · [RUNBOOK](doc/zf-dx-fx/RUNBOOK.md) · [报告](doc/zf-dx-fx/01-port-report.md) | [source](source/zf-dx-fx/README.md) | **真机确认可用；因缺乏DX镜头，仅在QEMU确认功能有效性** |
 | `zf-mf-confirm` | v1（2026-12-31） | MF confirmation（dummy / 非 CPU 镜头 MF 对焦确认检测；页面 `MF confirmation Zf (research)`，卡文件 `mf-conf.wlm`） | [`mf-conf.wlm`](dist/zf-mf-confirm/mf-conf.wlm) | [README](doc/zf-mf-confirm/README.md) · [RUNBOOK](doc/zf-mf-confirm/RUNBOOK.md) · [报告](doc/zf-mf-confirm/01-port-report.md) | [source](source/zf-mf-confirm/README.md) | **真机确认可用（2026-12-31 用户回报）** |
