@@ -22,7 +22,7 @@
   },
   "failed": [],
   "info": {
-    "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\tmp\\Zf-Fenestra-plugins-repo-20270101\\dist\\zf-mf-confirm\\mf-conf.wlm",
+    "wlm": "mf-conf.wlm",
     "wlm_bytes": 66242,
     "wlm_sha256": "b80ac4a977bea79781505d61e1f97ff39672895ed0249eb1d22e8c74962affed",
     "preflight": {

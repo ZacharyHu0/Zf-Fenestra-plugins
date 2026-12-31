@@ -100,7 +100,7 @@
     "host/platform_profiles.py": "7e817c2e041e5bc497dbba7e9be025bae7ca00f3b92d4978491faa866cc5bcce"
   }
 }
-C:\Users\Hao\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe C:\Users\Hao\Documents\ChatGPT\nikon firmware\plugin\mf-confirm\build\upstream\Fenestra-1.0.0-zf-c301\host\build_sdk_module.py C:\Users\Hao\Documents\ChatGPT\nikon firmware\plugin\mf-confirm\src\v1.0\module.c --source C:\Users\Hao\Documents\ChatGPT\nikon firmware\plugin\mf-confirm\src\v1.0\native_sdk.c --id mf-conf --target zf-c301 --required 0x3b0000 --native-stack-bytes 65536 --user-stack-bytes 65536 --lifecycle-tier resident --output-dir C:\Users\Hao\Documents\ChatGPT\nikon firmware\plugin\mf-confirm\build\mf-conf-v1-20261231 --overwrite
+python <fenestra-src>/host\build_sdk_module.py <source>/src\v1.0\module.c --source <source>/src\v1.0\native_sdk.c --id mf-conf --target zf-c301 --required 0x3b0000 --native-stack-bytes 65536 --user-stack-bytes 65536 --lifecycle-tier resident --output-dir <source>/build\mf-conf-v1-20261231 --overwrite
 {
   "module": {
     "id": "mf-conf",
@@ -135,6 +135,6 @@ C:\Users\Hao\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\pytho
     "lifecycle_tier_name": "resident",
     "trigger_mask": 0
   },
-  "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\plugin\\mf-confirm\\build\\mf-conf-v1-20261231\\mf-conf.wlm",
+  "wlm": "mf-conf.wlm",
   "sha256": "b80ac4a977bea79781505d61e1f97ff39672895ed0249eb1d22e8c74962affed"
 }

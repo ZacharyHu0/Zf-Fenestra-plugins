@@ -1,0 +1,11 @@
+zf-demo (Fenestra v1.0 upstream demo)
+plugin_id: zf-demo
+dist_path: dist/zf-demo/zf-demo.wlm
+doc_path: doc/zf-demo/README.md
+source_path: source/zf-demo
+card_path_on_camera: A:\FENESTRA\zf-demo.wlm
+wlm_bytes: 10759
+wlm_sha256: 003f4fc81de24a63558ba0453c5bda58afe4e646236b0334a59e7e7f83307dc3
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+upstream_ref: Fenestra tag v1.0.0-zf-c301 modules/demo/zf-demo.wlm (commit be60ed0cbd80f2053021be73543f084c648e437e)
+status: upstream demo copied byte-for-byte; host validate_package PASS (zf-c301); unmodified; not device-tested
