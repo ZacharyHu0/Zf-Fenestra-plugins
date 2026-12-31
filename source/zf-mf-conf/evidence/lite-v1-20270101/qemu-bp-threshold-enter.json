@@ -1,0 +1,8 @@
+{
+  "target": "0x48200300",
+  "set_bp": "OK",
+  "hit": true,
+  "stop": "T05thread:p01.03;",
+  "seconds_to_hit": 0.01,
+  "pc": "0x48200300"
+}

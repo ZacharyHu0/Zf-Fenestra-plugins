@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "name": "threshold_enter",
+      "stop": "T05thread:p01.03;",
+      "pc": "0x48200300",
+      "ok": true
+    },
+    {
+      "name": "threshold_tail",
+      "stop": "T05thread:p01.03;",
+      "pc": "0x40e10cf0",
+      "ok": true
+    },
+    {
+      "name": "helper_enter",
+      "stop": "T05thread:p01.03;",
+      "pc": "0x48200200",
+      "ok": true
+    },
+    {
+      "name": "helper_return",
+      "stop": "T05thread:p01.03;",
+      "pc": "0x40db20d4",
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

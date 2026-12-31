@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "checks": {
+    "validate_package_preflight": true,
+    "package_v3_header128_el0_abi1": true,
+    "required_0x3b0000": true,
+    "resident_32768_stacks": true,
+    "identity_zf_c301": true,
+    "card_filename_zf_mf_conf": true,
+    "page_title_and_no_old_label": true,
+    "stock_eg_sha256": true,
+    "no_old_clone_blobs": true,
+    "no_trace_strings_in_binary": true,
+    "legacy_blocks_312B_sha_pinned": true,
+    "legacy_blocks_equal_old_native_slices": true,
+    "cave_4k_aligned": true,
+    "cave_outside_nor_windows": true,
+    "template_len_0x340": true,
+    "template_state_slot_zero_placeholder": true,
+    "template_got_slot_points_to_state_slot": true,
+    "helper_matches_old_blob": true,
+    "threshold_only_two_tail_words_patched": true,
+    "threshold_tail_taken_to_0x40e10cf0": true,
+    "threshold_tail_next_to_0x40e10c90": true,
+    "helper_adrp_targets_cave_page": true,
+    "helper_ldr_offset_0x118": true,
+    "threshold_adrp_targets_cave_page": true,
+    "threshold_ldr_offset_0x100": true,
+    "four_sites_parsed": true,
+    "all_sites_correct_and_in_range": true,
+    "sites_not_in_protected_ranges": true,
+    "cave_not_in_protected_ranges": true
+  },
+  "info": {
+    "wlm": "zf-mf-conf.wlm",
+    "wlm_bytes": 14180,
+    "wlm_sha256": "40753807e8118d83fb82688a2233f8825f3c6511dded1aff2cf9685758bef841",
+    "card_stem": "zf-mf-conf",
+    "card_stem_len": 10,
+    "card_filesystem_note": "stem 10 chars > 8: exFAT required; FAT32 SFN-mangled ~ .wlm names are skipped by v1.0",
+    "old_native_dir_present": true,
+    "size_ratio_vs_old_v1_package": 0.2141,
+    "cave_va": "0x48200000",
+    "sites": [
+      {
+        "va": "0x40e10c8c",
+        "source_offset": "0xe10c8c",
+        "orig": "0x3500032a",
+        "repl": "0x15cfbd9d",
+        "kind": "b",
+        "target": "0x48200300",
+        "ok": true
+      },
+      {
+        "va": "0x40db1da0",
+        "source_offset": "0xdb1da0",
+        "orig": "0x9400fd94",
+        "repl": "0x95d13918",
+        "kind": "bl",
+        "target": "0x48200200",
+        "ok": true
+      },
+      {
+        "va": "0x40db1da8",
+        "source_offset": "0xdb1da8",
+        "orig": "0x9400fd92",
+        "repl": "0x95d13916",
+        "kind": "bl",
+        "target": "0x48200200",
+        "ok": true
+      },
+      {
+        "va": "0x40db20d0",
+        "source_offset": "0xdb20d0",
+        "orig": "0x9400fcc8",
+        "repl": "0x95d1384c",
+        "kind": "bl",
+        "target": "0x48200200",
+        "ok": true
+      }
+    ],
+    "protected_range_count": 18
+  }
+}

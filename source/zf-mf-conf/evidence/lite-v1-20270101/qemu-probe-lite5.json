@@ -1,0 +1,40 @@
+{
+  "name": "lite5",
+  "threads": [
+    "p01.01",
+    "p01.02",
+    "p01.03",
+    "p01.04"
+  ],
+  "selected_thread": "p01.01",
+  "state_va": "0xa172516f0",
+  "state_raw": "324e4f43464d465a000020480000000001000000010000000100000000000000e0050000000000000000000000000000000000000000000000000000000000000300000000000000050000640000000000000000000000000000000000000000",
+  "state_fields": {
+    "magic": "0x5a464d46434f4e32",
+    "code_base": "0x48200000",
+    "prepared": 1,
+    "installed": 1,
+    "enabled": 1,
+    "error": 0,
+    "gate_calls": 1504,
+    "gate_accept": 0,
+    "migrated": 0,
+    "threshold_accept": 0,
+    "last_direction": "0x3",
+    "last_admission": "0x64000005",
+    "graphical_page": "0x0",
+    "graphical_mode": 0,
+    "qualify_state": "0x0"
+  },
+  "reads": {
+    "site_threshold": "0x15cfbd9d",
+    "site_display_a": "0x95d13918",
+    "site_display_b": "0x95d13916",
+    "site_display_c": "0x95d1384c",
+    "cave_got_slot": "0x48200100",
+    "cave_helper_head": "0xd2827e00a9bf7bfd",
+    "cave_thr_tail1": "0x16304270",
+    "cave_thr_tail2": "0x16304255",
+    "cave_state_ptr": "0xa172516f0"
+  }
+}
