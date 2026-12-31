@@ -1,7 +1,7 @@
 # zf-filmsim-hdf v12（2027-01-01）— 功能与使用说明
 
 **卡文件**：`zf-filmsim-hdf.wlm`（186,316 B，SHA-256 `bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c`，目标 **Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01**）  
-成品位置：[\`../../dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm\`](../../dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm) → 复制到卡上 `A:\FENESTRA\zf-filmsim-hdf.wlm`（**不要改名**；模块 id 由文件名派生）  
+成品位置：[`../../dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm`](../../dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm) → 复制到卡上 `A:\FENESTRA\zf-filmsim-hdf.wlm`（**不要改名**；模块 id 由文件名派生）  
 **模块 id / 相机模块列表名称 / 菜单根标题**：`zf-filmsim-hdf`（14 字符，≤15）  
 **状态**：**2027-01-01 真机确认可用**（用户回报“实测没有问题”：预览与主图颗粒/观感一致；回报 Diagnostics `in80 m20 app7 pv3 e0 ne…`，屏幕末尾截断）。离线 `validate_package` + 主机测试 PASS；详见 [06-v12-preview-at-main-gate.md](06-v12-preview-at-main-gate.md) §6 与 [evidence/hardware-test-v12-20270101.json](../../source/zf-filmsim-hdf/evidence/hardware-test-v12-20270101.json)。
 

@@ -25,3 +25,7 @@ python tools/build_plugin.py --fenestra-src <Fenestra v1.0.0-zf-c301 源码> --o
 
 - 移植的 Z8 核心源码为 GPL-3.0-only（见 `LICENSE-z8-extended-GPL-3.0.txt`）。
 - 构建使用 Fenestra v1.0 公共 SDK 头文件与模块侧库，派生件许可遵循 Fenestra 仓库说明（PolyForm Noncommercial 1.0.0 与 EXCEPTIONS.md）。
+
+## 源码哈希与换行
+
+本仓库文本文件以 LF 保存；`evidence/build_receipt.json` 的 `source_hashes` 是构建时 CRLF 工作副本的 SHA-256，LF 规范化后的哈希见 `evidence/source-hashes-lf.json`。成品 `dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm` 由该 CRLF 工作副本构建，其 SHA-256 记录在 `dist/zf-filmsim-hdf/VERSION.txt` 与 `SHA256SUMS.txt`。

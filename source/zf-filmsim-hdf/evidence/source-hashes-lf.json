@@ -1,0 +1,146 @@
+{
+  "schema": "zf-filmsim-hdf-source-hashes-lf/v1",
+  "note": "build_receipt.json source_hashes are SHA-256 of the original CRLF working copies used for the build. This repository stores text files with LF (pre-existing repo normalization), so a fresh clone's files hash to lf_sha256 below. Both sets describe the same source content; the dist WLM was built from the CRLF working copy.",
+  "files": {
+    "fenestra_native.c": {
+      "receipt_crlf_sha256": "bbccda339a87f37db740fb03f748a824f44692c048242c1d8805154aec4c0cc6",
+      "lf_sha256": "3687a6d3616335b77e768229090c1eb1816162f02173b4bf333fb1f119693845"
+    },
+    "filmhdf_apply_neon.c": {
+      "receipt_crlf_sha256": "38d269a600040f43100ba5457fd11b121593d6fe19422b68016655b66de06582",
+      "lf_sha256": "38d269a600040f43100ba5457fd11b121593d6fe19422b68016655b66de06582"
+    },
+    "filmhdf_core.c": {
+      "receipt_crlf_sha256": "3a3729da6113dbe14086497e2e209d8667a6ad06bdd7f1a9a97bdec62026bf0c",
+      "lf_sha256": "3a3729da6113dbe14086497e2e209d8667a6ad06bdd7f1a9a97bdec62026bf0c"
+    },
+    "filmhdf_core.h": {
+      "receipt_crlf_sha256": "9b232c2aa6679af403544d9fcd492ad42b5a392409900e64f3f8114053d7c91d",
+      "lf_sha256": "9b232c2aa6679af403544d9fcd492ad42b5a392409900e64f3f8114053d7c91d"
+    },
+    "filmhdf_neon.h": {
+      "receipt_crlf_sha256": "878e9d2745e278855b7e80e37503b44c441e3b0185300119756d0a8fa6c5b429",
+      "lf_sha256": "878e9d2745e278855b7e80e37503b44c441e3b0185300119756d0a8fa6c5b429"
+    },
+    "neon_rename.h": {
+      "receipt_crlf_sha256": "88e0388319222911650aa632f83cb5913d774f7e9ebef7048279ba109276e34c",
+      "lf_sha256": "18393bd2e7fe93b1dbb8956471641393b3184279846ebaac2cf5403fa7096b0a"
+    },
+    "z8core/hdf/z8_hdf.c": {
+      "receipt_crlf_sha256": "073282a00cd7e78976a87affecd59fb3cc4c8be26f38b9aacf0b10443876f953",
+      "lf_sha256": "073282a00cd7e78976a87affecd59fb3cc4c8be26f38b9aacf0b10443876f953"
+    },
+    "z8core/hdf/z8_hdf.h": {
+      "receipt_crlf_sha256": "12b326f7147d9a3d038ccba0203ab789cd92a211dd57490350ff7a97cfb53751",
+      "lf_sha256": "12b326f7147d9a3d038ccba0203ab789cd92a211dd57490350ff7a97cfb53751"
+    },
+    "z8core/hdf/z8_hdf_kernels.c": {
+      "receipt_crlf_sha256": "b8eec733a4d89078999e12e163849b450bcb3edcba09a96fdcde4968ea128699",
+      "lf_sha256": "b8eec733a4d89078999e12e163849b450bcb3edcba09a96fdcde4968ea128699"
+    },
+    "z8core/hdf/z8_hdf_kernels.h": {
+      "receipt_crlf_sha256": "d3cf460f250f2f5706c4402da5355d6e4a7a1cbf665d2fad215b0842c8c1e7be",
+      "lf_sha256": "d3cf460f250f2f5706c4402da5355d6e4a7a1cbf665d2fad215b0842c8c1e7be"
+    },
+    "z8core/include/z8_filmsim_abi.h": {
+      "receipt_crlf_sha256": "d6725d6466feffcc75e223eeb84c9d1890a00fd568e069efba1144f81d828c3f",
+      "lf_sha256": "d6725d6466feffcc75e223eeb84c9d1890a00fd568e069efba1144f81d828c3f"
+    },
+    "z8core/pipeline/z8_filmsim_pipeline.c": {
+      "receipt_crlf_sha256": "8c7f190f42783bdd5bed7741bab30039a1aea86ed0e8c8c8ce8b2f9c0232b653",
+      "lf_sha256": "8c7f190f42783bdd5bed7741bab30039a1aea86ed0e8c8c8ce8b2f9c0232b653"
+    },
+    "z8core/pipeline/z8_filmsim_pipeline.h": {
+      "receipt_crlf_sha256": "7cc3f5b1c50f54f4ff6b75eca49ad3f8fb09051d38650c5f5bd4cdc23b6dd362",
+      "lf_sha256": "7cc3f5b1c50f54f4ff6b75eca49ad3f8fb09051d38650c5f5bd4cdc23b6dd362"
+    },
+    "z8core/pipeline/z8_filmsim_stage_grain.c": {
+      "receipt_crlf_sha256": "590fb7580968e785abf31dfaa7cb99f27ca14f64c18c89af1d310a776055183c",
+      "lf_sha256": "590fb7580968e785abf31dfaa7cb99f27ca14f64c18c89af1d310a776055183c"
+    },
+    "z8core/pipeline/z8_filmsim_stage_hdf.c": {
+      "receipt_crlf_sha256": "52876489da1a29ad2ebbf61dd65030232d143795ad7eb7da8cd667426a1df0e7",
+      "lf_sha256": "52876489da1a29ad2ebbf61dd65030232d143795ad7eb7da8cd667426a1df0e7"
+    },
+    "z8core/pipeline/z8_filmsim_stages.h": {
+      "receipt_crlf_sha256": "4f329cf83af80ce148f1eea7a9d3eecca35c8463dfadb52e56ad00ec66054e28",
+      "lf_sha256": "4f329cf83af80ce148f1eea7a9d3eecca35c8463dfadb52e56ad00ec66054e28"
+    },
+    "z8core/zf_grain/z8_zf_grain.c": {
+      "receipt_crlf_sha256": "88c1b95159d50bdb6f128a97fc73b148b94ca82342d514d60ea29339d4f55945",
+      "lf_sha256": "88c1b95159d50bdb6f128a97fc73b148b94ca82342d514d60ea29339d4f55945"
+    },
+    "z8core/zf_grain/z8_zf_grain.h": {
+      "receipt_crlf_sha256": "960826010f1139517db28a3bd9e49535f9c5ea842c99cf64c6a787e0d93da814",
+      "lf_sha256": "960826010f1139517db28a3bd9e49535f9c5ea842c99cf64c6a787e0d93da814"
+    },
+    "z8core/zf_grain/z8_zf_grain_kernels.c": {
+      "receipt_crlf_sha256": "6252aeadcc25a491e852d564c817a0205120c856a1bc8cbb212a7e6b394641e5",
+      "lf_sha256": "6252aeadcc25a491e852d564c817a0205120c856a1bc8cbb212a7e6b394641e5"
+    },
+    "z8core/zf_grain/z8_zf_grain_kernels.h": {
+      "receipt_crlf_sha256": "009cf3d4c207263eae378643bf831330fffa1ee09314f420ccd9cb551be96cb2",
+      "lf_sha256": "009cf3d4c207263eae378643bf831330fffa1ee09314f420ccd9cb551be96cb2"
+    },
+    "z8core_neon/hdf/z8_hdf.c": {
+      "receipt_crlf_sha256": "f7c6c5bf1268ba9d34a9e099f7d8c48fee171e947ce41ff910cb008185e5644a",
+      "lf_sha256": "a76dc7c9bd97da35b414013357519d491c654b3f5ecc23f960666576cd15a49b"
+    },
+    "z8core_neon/hdf/z8_hdf.h": {
+      "receipt_crlf_sha256": "12b326f7147d9a3d038ccba0203ab789cd92a211dd57490350ff7a97cfb53751",
+      "lf_sha256": "12b326f7147d9a3d038ccba0203ab789cd92a211dd57490350ff7a97cfb53751"
+    },
+    "z8core_neon/hdf/z8_hdf_kernels.c": {
+      "receipt_crlf_sha256": "c5a6c76c6eab23b71ee1ad2cdc5ad2b8240717037b2b0b7642c2d6c7506eb059",
+      "lf_sha256": "11f17778cdc80efe961608794e8cb178e342e745e372643c836581f49de24183"
+    },
+    "z8core_neon/hdf/z8_hdf_kernels.h": {
+      "receipt_crlf_sha256": "d3cf460f250f2f5706c4402da5355d6e4a7a1cbf665d2fad215b0842c8c1e7be",
+      "lf_sha256": "d3cf460f250f2f5706c4402da5355d6e4a7a1cbf665d2fad215b0842c8c1e7be"
+    },
+    "z8core_neon/include/z8_filmsim_abi.h": {
+      "receipt_crlf_sha256": "d6725d6466feffcc75e223eeb84c9d1890a00fd568e069efba1144f81d828c3f",
+      "lf_sha256": "d6725d6466feffcc75e223eeb84c9d1890a00fd568e069efba1144f81d828c3f"
+    },
+    "z8core_neon/pipeline/z8_filmsim_pipeline.c": {
+      "receipt_crlf_sha256": "1be94937e8aa18a1aaca57121d2618872a7ff8b24f6fa0ddf675c98e3e954e68",
+      "lf_sha256": "3d03ceba0c1c0afed88360b850d5d7f36a33435d128bf1503ab640d6230da520"
+    },
+    "z8core_neon/pipeline/z8_filmsim_pipeline.h": {
+      "receipt_crlf_sha256": "7cc3f5b1c50f54f4ff6b75eca49ad3f8fb09051d38650c5f5bd4cdc23b6dd362",
+      "lf_sha256": "7cc3f5b1c50f54f4ff6b75eca49ad3f8fb09051d38650c5f5bd4cdc23b6dd362"
+    },
+    "z8core_neon/pipeline/z8_filmsim_stage_grain.c": {
+      "receipt_crlf_sha256": "ff2c24cf2fca3710def1d7e95c99b35287f599c6c33db97e500ea590b233129c",
+      "lf_sha256": "ed7f2757f8b0b6712c0c7b34ba54e3e8c2319c89772203138ed653905ba95ac8"
+    },
+    "z8core_neon/pipeline/z8_filmsim_stage_hdf.c": {
+      "receipt_crlf_sha256": "009227f27790f82d14bb9e686808efa38ced03632611be0b6533f361c51671d8",
+      "lf_sha256": "957b417903f72e20606df27f3479a101143b388d1bb0a86fc8c8c9d4b431c513"
+    },
+    "z8core_neon/pipeline/z8_filmsim_stages.h": {
+      "receipt_crlf_sha256": "4f329cf83af80ce148f1eea7a9d3eecca35c8463dfadb52e56ad00ec66054e28",
+      "lf_sha256": "4f329cf83af80ce148f1eea7a9d3eecca35c8463dfadb52e56ad00ec66054e28"
+    },
+    "z8core_neon/zf_grain/z8_zf_grain.c": {
+      "receipt_crlf_sha256": "8ece47103df3a51582ffbeddb76be4e7d510239de6db62a3d049def429419b78",
+      "lf_sha256": "f497048d499c82b98848be5f0a0e1fa8bda4132a80657a1fffc1b0f456efcaa8"
+    },
+    "z8core_neon/zf_grain/z8_zf_grain.h": {
+      "receipt_crlf_sha256": "960826010f1139517db28a3bd9e49535f9c5ea842c99cf64c6a787e0d93da814",
+      "lf_sha256": "960826010f1139517db28a3bd9e49535f9c5ea842c99cf64c6a787e0d93da814"
+    },
+    "z8core_neon/zf_grain/z8_zf_grain_kernels.c": {
+      "receipt_crlf_sha256": "c98a0b0a33d8cb7ba42434a8f8e9f62ec9c445edc905efc337412e9c64558193",
+      "lf_sha256": "060a43e279059db4af114c647ee73fb9062845216a5d75a7c079e54d0e61ad09"
+    },
+    "z8core_neon/zf_grain/z8_zf_grain_kernels.h": {
+      "receipt_crlf_sha256": "009cf3d4c207263eae378643bf831330fffa1ee09314f420ccd9cb551be96cb2",
+      "lf_sha256": "009cf3d4c207263eae378643bf831330fffa1ee09314f420ccd9cb551be96cb2"
+    },
+    "zf_hook_slots.h": {
+      "receipt_crlf_sha256": "5f2fd1f87b516d2cb7192b2194f278482e81339afaffac77a16707f31856170d",
+      "lf_sha256": "5e6cd445a1e49a94462c8a78e5aa9efe4755d763fec32fc4a2c3f5ce4356c616"
+    }
+  }
+}
