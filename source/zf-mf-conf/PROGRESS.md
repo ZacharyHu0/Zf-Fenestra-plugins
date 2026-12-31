@@ -15,6 +15,7 @@ Fenestra v1.0 Zf C3.01 插件，**v1.0 lite** 实现（无 54,416 B 克隆 compa
 - 改名：卡文件名/模块 id/相机 WonderLantern 菜单名统一 `zf-mf-conf.wlm` / `zf-mf-conf`；页面标题 `MF confirm for non-CPU lens`；改名版 QEMU 冒烟通过（列表显示 `zf-mf-conf`，标题完整，`gate_calls=1127`）。
 - 离线校验 `verify_mf_lite_v1.py` 29 项全 PASS。
 - 用户真机反馈（2027-01-01，改名前 `mf-lite.wlm`）：实测一切正常；启用后 `Status` 行 AF 镜头 `Pass-through`、MF 镜头 `Active`。
+- 用户实机反馈（2027-01-01）：停用再启用 zf-mf-conf，确认无需重启；再次启用仍生效。
 - 兼容说明（用户提供，写入 README）：兼容 photo shooting menu 原厂 MF subject detection（all / large / small / off）；两者配合可自动抓取对焦目标，并根据对焦框颜色和左下角对焦提示高效手动合焦。
 - 仓库替换：删除旧 `dist/doc/source/zf-mf-confirm`（含旧 54,416 B 克隆 blob），新增 `dist/doc/source/zf-mf-conf`；根 README 行与成品详情更新。
 
@@ -30,5 +31,5 @@ Fenestra v1.0 Zf C3.01 插件，**v1.0 lite** 实现（无 54,416 B 克隆 compa
 
 ## 上机状态
 
-- **已实测可用**（2027-01-01 用户确认；Status 行：AF 镜头 `Pass-through`，MF 镜头 `Active`）。
+- **已实测可用**（2027-01-01 用户确认；Status 行：AF 镜头 `Pass-through`，MF 镜头 `Active`）；用户实机反馈：停用再启用 zf-mf-conf，确认无需重启；再次启用仍生效。
 - QEMU 只验证过 exFAT 路径（卡必须 exFAT）。

@@ -41,6 +41,7 @@
 - 模块 id / 卡文件名 / WonderLantern 菜单名：`zf-mf-conf` / `zf-mf-conf.wlm`。
 - **exFAT 要求**：Fenestra v1.0 `docs/getting-started.md` 与 `host/module_manifest.py`（`FAT32_LONG_STEM`）说明 `.wlm` stem ≤8 是 FAT32 要求，FAT32 上被 SFN 改写带 `~` 的名字会被跳过；`zf-mf-conf` 为 10 字符 → 必须 exFAT 卡。
 - **用户确认（2027-01-01）**：测试状态为**已实测可用**；启用后 Status 行 AF 镜头显示 `Pass-through`，MF 镜头显示 `Active`（[`USER_DEVICE_FEEDBACK.md`](../../source/zf-mf-conf/evidence/rename-20270101/USER_DEVICE_FEEDBACK.md)）。
+- **用户实机反馈（2027-01-01）**：停用再启用 zf-mf-conf，确认无需重启；再次启用仍生效。
 - **兼容说明（用户提供）**：兼容 photo shooting menu 中原厂自带的 MF subject detection 功能，可设置为 all / large / small / off；两者配合可以自动抓取对焦目标，并根据对焦框颜色和左下角的对焦提示，高效地手动合焦。
 
 ## 5. 未验证 / 边界

@@ -5,6 +5,8 @@
 **状态**：**已实测可用**（2027-01-01 用户确认；Status 行：AF 镜头 `Pass-through`，MF 镜头 `Active`）；Fenestra v1.0 Zf 全系统 QEMU 验证通过（exFAT 卡路径）。
 
 > **用户确认（2027-01-01）**：测试状态为**已实测可用**；选择启用插件后，在 `Status` 行，**AF 镜头显示 `Pass-through`，MF 镜头显示 `Active`**。
+>
+> **用户实机反馈（2027-01-01）**：停用再启用 zf-mf-conf，确认无需重启；再次启用仍生效。
 
 ## 它做什么
 
@@ -34,7 +36,7 @@
 - 离线校验（29 项全 PASS）：[`source/zf-mf-conf/evidence/rename-20270101/verify-mf-conf.json`](../../source/zf-mf-conf/evidence/rename-20270101/verify-mf-conf.json)。
 - QEMU 改名冒烟：[`source/zf-mf-conf/evidence/rename-20270101/qemu-ui-rename-smoke.json`](../../source/zf-mf-conf/evidence/rename-20270101/qemu-ui-rename-smoke.json)（4 站点补丁字正确、状态 enabled=1/error=0、gate_calls=1127；WonderLantern 列表显示 `zf-mf-conf`、页面标题 `MF confirm for non-CPU lens` 完整显示）。
 - 更早完整 QEMU 深度验证（断点流 threshold/helper 往返、开关 Off/On 两向、45 s 探针 gate_calls=1504）：[`source/zf-mf-conf/evidence/lite-v1-20270101/`](../../source/zf-mf-conf/evidence/lite-v1-20270101/)。
-- 用户真机反馈记录：[`source/zf-mf-conf/evidence/rename-20270101/USER_DEVICE_FEEDBACK.md`](../../source/zf-mf-conf/evidence/rename-20270101/USER_DEVICE_FEEDBACK.md)。
+- 用户真机反馈记录：[`source/zf-mf-conf/evidence/rename-20270101/USER_DEVICE_FEEDBACK.md`](../../source/zf-mf-conf/evidence/rename-20270101/USER_DEVICE_FEEDBACK.md)（含 2027-01-01 实机反馈：停用再启用 zf-mf-conf，确认无需重启；再次启用仍生效）。
 
 ![WonderLantern 列表显示 zf-mf-conf](images/ui-wonderlantern-zf-mf-conf.png)
 ![模块页标题 MF confirm for non-CPU lens](images/ui-page-mf-confirm-for-non-cpu-lens.png)
