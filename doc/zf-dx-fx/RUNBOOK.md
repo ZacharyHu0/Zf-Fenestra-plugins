@@ -1,5 +1,6 @@
-# **zf-dx-fx v1（2026-12-31）RUNBOOK** — C:\Users\Hao\Documents\ChatGPT\nikon firmware\plugin\zf-dx-fx\deliverables\zf-dx-fx-v1-20261231\RUNBOOK.md
+# zf-dx-fx v1（2026-12-31）RUNBOOK
 
+> 文档目录：[`doc/zf-dx-fx/`](README.md) · 功能说明：[`README.md`](README.md) · 移植报告：[`01-port-report.md`](01-port-report.md)
 > 状态：离线构建 + 主机测试 + 包校验通过；**真机未验**。以下按 Fenestra v1.0 通用卡上模块流程编写；若相机 UI 文字与描述有差异，以实际菜单为准并回填记录。
 > 插件行为一句话：装 DX 镜头 + Enable=On 时，把原厂 DX 豁免标志（属性 0x04002b13 的 cell）置 1，期望原厂不再按 DX 强制；**插件不改画幅键**，解除限制后请在相机的影像区域菜单里手动选 FX；默认 Off。
 
@@ -7,17 +8,17 @@
 
 | 文件 | 从哪来 | 放到哪 | 为什么 |
 | --- | --- | --- | --- |
-| `dxfx.wlm` | 本交付件 `card\dxfx.wlm`（8,387 B，SHA-256 `2930d81b…0ab4f`） | 卡（slot 0）`A:\FENESTRA\dxfx.wlm` | 插件本体；Fenestra 从 slot 0 的 `A:\FENESTRA\` 加载 `.wlm`。**不要改名**（模块 id `dxfx` 由文件名派生） |
-| Fenestra v1.0 Zf C3.01 卡启动环境 | 你已有的 Fenestra v1.0 Zf C3.01（`v1.0.0-zf-c301`）安装 | 卡 0 的 Fenestra 装载文件（按 Fenestra 官方/项目流程） | 运行时宿主；本包不含 Fenestra Core/Port，也不刷固件 |
+| `dxfx.wlm` | 本仓库 `dist/zf-dx-fx/dxfx.wlm`（8,387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`） | 卡（slot 0）`A:\FENESTRA\dxfx.wlm` | 插件本体；Fenestra 从 slot 0 的 `A:\FENESTRA\` 加载 `.wlm`。**不要改名**（模块 id `dxfx` 由文件名派生） |
+| Fenestra v1.0 Zf C3.01 卡启动环境 | 你已有的 Fenestra v1.0 Zf C3.01（`v1.0.0-zf-c301`）安装 | 卡 0 的 Fenestra 装载文件（按 Fenestra 官方/项目流程） | 运行时宿主；本仓库不含 Fenestra Core/Port，也不刷固件 |
 | `DXFX.CFG`（**自动生成**，勿手工编辑） | 插件页切换 Enable 时写入 | 卡 `A:\FENESTRA\DXFX.CFG` | 记住 Enable 状态并跨重启恢复；缺失/损坏时默认 Off |
-| `RUNBOOK.md` / `docs/` / `source/` / `evidence/` | 本包 | 不需要放卡 | 给你复核、回滚、复跑用 |
+| 文档 / 源码 / 证据 | 本仓库 `doc/zf-dx-fx/`、`source/zf-dx-fx/` | 不需要放卡 | 给你复核、回滚、复跑用 |
 
-卡上 `A:\FENESTRA\` 下不要出现第二个 `dxfx*.wlm`（会与模块 id 冲突）。本包不改动 Fenestra Core 或其他插件文件。
+卡上 `A:\FENESTRA\` 下不要出现第二个 `dxfx*.wlm`（会与模块 id 冲突）。本仓库不改动 Fenestra Core 或其他插件文件。
 
 ## 2. 怎么操作（编号步骤）
 
 1. **准备/备份卡**：关机，取出卡（slot 0），在电脑上备份卡上 `A:\FENESTRA\` 目录。确认 Fenestra v1.0 Zf C3.01 环境按原有流程能正常启动、模块列表能进入。可选：若之前装过旧版 `dxfx`，先删除 `A:\FENESTRA\dxfx.wlm` 与 `A:\FENESTRA\DXFX.CFG`，避免旧设置干扰。
-2. **复制插件**：把本包 `card\dxfx.wlm` 复制为 `A:\FENESTRA\dxfx.wlm`。确认文件大小 8,387 B（可选：电脑计算 SHA-256 应等于 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`）。
+2. **复制插件**：把仓库 `dist/zf-dx-fx/dxfx.wlm` 复制为卡上 `A:\FENESTRA\dxfx.wlm`。确认文件大小 8,387 B（可选：电脑计算 SHA-256 应等于 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`）。
 3. **先装非 DX 镜头（FX 镜头或无镜头）插卡开机**：等待相机完全启动。按 Fenestra v1.0 常规方式启用模块/打开 WonderLantern 模块列表，确认出现 `dxfx` / `FX Area with DX Lens` 页面，并能进入 3 行：`Enable`（SWITCH 行，选中后是 Off/On 选择页）、`Status`、`Diagnostics`。记下 `Enable` 初始值（首次安装应为 Off）与 `Status`/`Diagnostics` 行文本。
 4. **Off 基线（FX 镜头）**：保持 `Enable = Off`，确认 `Diagnostics` 行 `err=0x0000`；拍一张正常照片（可选），确认原厂行为正常。记下 `Status` 行（预期 `attr=0 ex=1`，画幅 `p/v` 记实际值）。
 5. **插 DX 镜头，记录原厂强制状态**：关机，装上 DX 镜头（Z 口 DX 或 FTZ + F 口 DX），开机。不要打开 Enable。进入插件页，记下 `Status` 行：重点看 `attr=` 与 `ex=`（预期 `attr` 非 0（1/2/3）、`ex=0`，画幅 `p=1` 或 `v=5`；若实际不同，原样记下）。同时确认原厂行为：相机强制 DX、照片影像区域 FX 不可选/被锁（记下菜单实际表现）。

@@ -28,11 +28,11 @@ Zf C3.01 EG 来源：Ghidra 共享导出 `X:\Nikon-Firmware\Data\Shared\Ghidra\Z
 
 | 事实 | 证据 |
 | --- | --- |
-| 0x04002b0c 与 0x04002b13 在 Zf EG 的反编译代码里成对出现，且模式与 Z8 `(attr!=0 && exempt==0)` 一致 | `evidence/zf-eg-dx-guard-sites-20261231.json`；90 个函数引用其一，11 个同时引用两者 |
-| 两个键的 descriptor：group 0x2b，idx 0x0c / 0x13；type=9（u32 读）；value 单元分别是 `0xa03e5cf88` / `0xa03e5cfa8` | `evidence/zf-eg-evidence-20261231.json`（verdict PASS） |
+| 0x04002b0c 与 0x04002b13 在 Zf EG 的反编译代码里成对出现，且模式与 Z8 `(attr!=0 && exempt==0)` 一致 | `../../source/zf-dx-fx/evidence/zf-eg-dx-guard-sites-20261231.json`；90 个函数引用其一，11 个同时引用两者 |
+| 两个键的 descriptor：group 0x2b，idx 0x0c / 0x13；type=9（u32 读）；value 单元分别是 `0xa03e5cf88` / `0xa03e5cfa8` | `../../source/zf-dx-fx/evidence/zf-eg-evidence-20261231.json`（verdict PASS） |
 | 原厂 getter `0x410a1d54` 的 16 字节原像与 2026-11-18/19 v0.x 插件收据记录的 C3.01 原像逐字节相同 | 同上；`f37bbfa9f303002aecffff9720010036` |
-| 所有属性读取最终走 `0x40fdbc88(key, out)`：它按 `group=(key>>8)&0xff`、`idx=key&0xff` 查 `0x43ddd7c0`/`0x43ddd7d8`/`0x43dc37c8`/`0x43dc37d0` 表，返回 `*value_cell` | `0x40fdbc88` 反编译（见 `evidence/zf-eg-dx-guard-sites-20261231.json`）；三条调用链：`0x410a1d54→0x40fd93d0→0x40fdbc88`、`0x40865248→0x40fd93d0→0x40fdbc88`、`0x40e89f84→0x40ee8958→0x40fd943c→0x40fdbc88` |
-| 运行时若表项与上述地址/type 不一致，插件会拒绝加载（`FX_INTEGRITY`） | `src/dxfx.c` `validate_stock_layout()` |
+| 所有属性读取最终走 `0x40fdbc88(key, out)`：它按 `group=(key>>8)&0xff`、`idx=key&0xff` 查 `0x43ddd7c0`/`0x43ddd7d8`/`0x43dc37c8`/`0x43dc37d0` 表，返回 `*value_cell` | `0x40fdbc88` 反编译（见 `../../source/zf-dx-fx/evidence/zf-eg-dx-guard-sites-20261231.json`）；三条调用链：`0x410a1d54→0x40fd93d0→0x40fdbc88`、`0x40865248→0x40fd93d0→0x40fdbc88`、`0x40e89f84→0x40ee8958→0x40fd943c→0x40fdbc88` |
+| 运行时若表项与上述地址/type 不一致，插件会拒绝加载（`FX_INTEGRITY`） | `../../source/zf-dx-fx/src/dxfx.c` `validate_stock_layout()` |
 
 **语义判读（[推断]，静态依据强，真机未验证）**：
 - Z8 的 predicate 键对是 `0x4002D0C / 0x4002D13`（差 7）；Zf 唯一同时对这一对键、模式相同的是 `0x04002b0c / 0x04002b13`（差 7），且 Zf guards 同样写 `attr != 0 && exempt == 0` 表示 DX 限制；
@@ -44,7 +44,7 @@ Zf C3.01 EG 来源：Ghidra 共享导出 `X:\Nikon-Firmware\Data\Shared\Ghidra\Z
 
 ### 2.2 Zf 上实际读这对键的 guard（覆盖面说明，非修改点）
 
-均为 [核对]（反编译，函数见 `evidence/zf-eg-dx-guard-sites-20261231.json`）：
+均为 [核对]（反编译，函数见 `../../source/zf-dx-fx/evidence/zf-eg-dx-guard-sites-20261231.json`）：
 - `0x40686f20`：镜头/区域标志计算中，`attr!=0` 时 `flags |= (get(exempt)==0)`（与 Z8 predicate 同型，结果被 4 个调用者使用）；
 - `0x405ecebc`：镜头事件条件 `get(exempt)!=0 || *(lens+0x34)==1`（与 Z8 0x405E0560 同型）；
 - `0x40628974`：`attr!=0 && exempt==0` 时清 `DAT_a0284e588` 的 0x10000 位；
@@ -88,12 +88,12 @@ Zf C3.01 EG 来源：Ghidra 共享导出 `X:\Nikon-Firmware\Data\Shared\Ghidra\Z
 
 | 项目 | 结果 | 证据 |
 | --- | --- | --- |
-| Fenestra v1.0 构建（`host/build_sdk_module.py --native --id dxfx --target zf-c301 --no-werror --optimize 2`） | PASS；无 stderr 输出 | `evidence/build.stdout.txt`、`evidence/build.stderr.txt`、`evidence/build_receipt.json` |
-| 包独立校验（`host.module_header.validate_package` + module.json 字段比对） | PASS：8387 B，entry_abi=2，target zf-c301，required 0x3f0000，image 53801 B，4 段，0 重定位 | `evidence/package-verify-20261231.json`、`evidence/module.json` |
-| Zf EG 证据脚本（preimage / target identity / descriptor 表→cell） | PASS（10/10 checks） | `evidence/zf-eg-evidence-20261231.json` |
-| 反编译引用汇总（键 0x04002b0c/0x04002b13 的 90 个函数、11 个双引用 guard） | 生成并落盘 | `evidence/zf-eg-dx-guard-sites-20261231.json` |
-| 主机单测（gcc 13，`-std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined`） | PASS：config 校验/CRC、gate 决策序列（含 Off/On/回写重试/关闭恢复） | `evidence/host-test-20261231.txt` |
-| 上游树溯源（Fenestra tag/commit/tarball；z8-extended main commit 与 4 个参考文件 raw 哈希） | PASS：Fenestra tarball 与 GitHub codeload 标签包逐字节相同（`bcfa6491…`），`verify_source.py` 899 文件 PASS；z8-extended 本地 4 文件 sha256 与上游 main raw 相同 | `evidence/upstream-provenance-20261231.json` |
+| Fenestra v1.0 构建（`host/build_sdk_module.py --native --id dxfx --target zf-c301 --no-werror --optimize 2`） | PASS；无 stderr 输出 | `../../source/zf-dx-fx/evidence/build.stdout.txt`、`../../source/zf-dx-fx/evidence/build.stderr.txt`、`../../source/zf-dx-fx/evidence/build_receipt.json` |
+| 包独立校验（`host.module_header.validate_package` + module.json 字段比对） | PASS：8387 B，entry_abi=2，target zf-c301，required 0x3f0000，image 53801 B，4 段，0 重定位 | `../../source/zf-dx-fx/evidence/package-verify-20261231.json`、`../../source/zf-dx-fx/evidence/module.json` |
+| Zf EG 证据脚本（preimage / target identity / descriptor 表→cell） | PASS（10/10 checks） | `../../source/zf-dx-fx/evidence/zf-eg-evidence-20261231.json` |
+| 反编译引用汇总（键 0x04002b0c/0x04002b13 的 90 个函数、11 个双引用 guard） | 生成并落盘 | `../../source/zf-dx-fx/evidence/zf-eg-dx-guard-sites-20261231.json` |
+| 主机单测（gcc 13，`-std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined`） | PASS：config 校验/CRC、gate 决策序列（含 Off/On/回写重试/关闭恢复） | `../../source/zf-dx-fx/evidence/host-test-20261231.txt` |
+| 上游树溯源（Fenestra tag/commit/tarball；z8-extended main commit 与 4 个参考文件 raw 哈希） | PASS：Fenestra tarball 与 GitHub codeload 标签包逐字节相同（`bcfa6491…`），`verify_source.py` 899 文件 PASS；z8-extended 本地 4 文件 sha256 与上游 main raw 相同 | `../../source/zf-dx-fx/evidence/upstream-provenance-20261231.json` |
 
 **未做/未验证**：
 - 没有连接相机、没有刷写固件、没有发送任何设备命令；真机行为完全未验证（**上机状态：未验证**）；
@@ -115,7 +115,7 @@ Zf C3.01 EG 来源：Ghidra 共享导出 `X:\Nikon-Firmware\Data\Shared\Ghidra\Z
 
 ## 6. 与上游/旧交付的关系
 
-- 上游参考：`YCX81/z8-extended` main commit `6cd9846e854aca7760653dfca06279d20bd9af1d` 的 `modules/dx-fx`（本地 `tmp/fp-src/z8-extended/modules/dx-fx`；`module.json`/`dx_fx.c`/`dx_fx_hooks.S`/`dx_fx_sim_hooks.S` 的 sha256 已与 GitHub main raw 逐文件核对相同，见 `evidence/upstream-provenance-20261231.json`；GPL-3.0-only；仅作行为/键语义参考，未复制其汇编或 Z8 地址；包内附 GPL-3.0 文本）；
+- 上游参考：`YCX81/z8-extended` main commit `6cd9846e854aca7760653dfca06279d20bd9af1d` 的 `modules/dx-fx`（本地 `tmp/fp-src/z8-extended/modules/dx-fx`；`module.json`/`dx_fx.c`/`dx_fx_hooks.S`/`dx_fx_sim_hooks.S` 的 sha256 已与 GitHub main raw 逐文件核对相同，见 `../../source/zf-dx-fx/evidence/upstream-provenance-20261231.json`；GPL-3.0-only；仅作行为/键语义参考，未复制其汇编或 Z8 地址；包内附 GPL-3.0 文本）；
 - Fenestra 基线：用户给的 `https://github.com/ZacharyHu0/Fenestra/tree/v1.0.0-zf-c301` 在 GitHub API 中是 **tag**（branches 只有 `main`、`release/v1.0`），tag 指向 commit `be60ed0cbd80f2053021be73543f084c648e437e`；本轮实际使用的 tarball 与 `https://codeload.github.com/ZacharyHu0/Fenestra/tar.gz/refs/tags/v1.0.0-zf-c301` 的 sha256 相同（`bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b`）。
-- 旧 v0.x 参考：`deliverables/fenestra-zf/override-dx-zf-20261119a/`（只读参考，未修改）；
-- 新交付独立目录：`plugin/zf-dx-fx/` 与 `plugin/zf-dx-fx/deliverables/zf-dx-fx-v1-20261231/`；不改动其它插件目录或项目既有文件。
+- 旧 v0.x 参考（原项目内线，只读参考，未修改）：`deliverables/fenestra-zf/override-dx-zf-20261119a/`；
+- 本仓库布局：`dist/zf-dx-fx/`（成品 `dxfx.wlm`）、`doc/zf-dx-fx/`（本文档与 README/RUNBOOK）、`source/zf-dx-fx/`（源码、工具、evidence）；不改动其它插件目录或项目既有文件。

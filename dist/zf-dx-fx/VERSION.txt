@@ -1,7 +1,9 @@
 zf-dx-fx v1 (2026-12-31)
-card_file: dxfx.wlm
+plugin_id: dxfx
+dist_path: dist/zf-dx-fx/dxfx.wlm
+doc_path: doc/zf-dx-fx/README.md
+source_path: source/zf-dx-fx
 card_path_on_camera: A:\FENESTRA\dxfx.wlm
-deliverable_dir: C:\Users\Hao\Documents\ChatGPT\nikon firmware\plugin\zf-dx-fx\deliverables\zf-dx-fx-v1-20261231
 wlm_bytes: 8387
 wlm_sha256: 2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f
 target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
