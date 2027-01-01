@@ -13,8 +13,9 @@ source/zf-more-ctrl/
   PROGRESS.md
   src/fenestra_native.c              # native v4 模块（含 entry 快照诊断行；应用逻辑基于 v5-minus-42）
   src/generated/patch_table.h        # 303 条 / 33,814 B 补丁表（orig + patch 字节）
+  tools/gen_module_header.py         # 由 records JSON 生成 src/generated/patch_table.h（LF）
   tools/build.py                     # 调用 Fenestra v1.0 host/build_sdk_module.py 构建
-  tools/verify.py                    # 离线包/ELF/补丁表校验脚本
+  tools/verify.py                    # 离线包/ELF/补丁表逐字节校验脚本
   evidence/
     records_minus42_full.json        # 303 条记录完整 JSON
     minus42_diff.json                # 相对 v5 321 条移除的 18 条记录清单
@@ -46,6 +47,19 @@ python source/zf-more-ctrl/tools/verify.py \
 ```
 
 预期输出：`zf-more-ctrl.wlm` **85,016 B**，SHA-256 `82a47fd7701e5566e67ed4ed36f1ce8ebde85157f6b828087aafd5d95ee72ba3`；离线校验记录见 `evidence/verify_receipt.json`。
+
+## 修改补丁记录（协作拆分/恢复功能时）
+
+1. 编辑 `evidence/records_minus42_full.json`（建议先另存新 JSON 做单变量拆分，保留原始 303 条基线）。每条记录字段：`va`、`len`、`tag`、`note`、`orig`、`patched`；记录必须按 `va` 升序且不重叠。
+2. 运行生成器重新生成 `src/generated/patch_table.h`（`--records` / `--output` 可指定其它路径；输出为 LF）：
+
+    ```sh
+    python source/zf-more-ctrl/tools/gen_module_header.py
+    ```
+
+3. 按上面的 build/verify 命令重新构建并校验。`verify.py` 会**逐字节**比较 ELF 中 `zfmc_orig` / `zfmc_patch` 与记录 JSON 的 `orig` / `patched`，并逐项比较 `zfmc_records`（va/len/偏移/flags）；记录与产物不一致会 FAIL。
+
+当前 `tools/gen_module_header.py` 从 `evidence/records_minus42_full.json` 生成 303 条 / 33,814 B 的 `src/generated/patch_table.h`（已随本分支提交）。
 
 ## 证据与边界
 

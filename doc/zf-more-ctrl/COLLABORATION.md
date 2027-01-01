@@ -47,6 +47,8 @@
 
 以下任务按优先级排列；每项都请保持“一次只改一个变量”，并把构建哈希、QEMU/真机证据写进 PR 评论或新增收据。
 
+记录链工具已随仓库提供：编辑 `source/zf-more-ctrl/evidence/records_minus42_full.json` → 运行 `source/zf-more-ctrl/tools/gen_module_header.py` 生成 `src/generated/patch_table.h` → `tools/build.py` 构建 → `tools/verify.py` 校验（会逐字节核对 `zfmc_orig`/`zfmc_patch` 与 `zfmc_records` 和记录 JSON 的一致性）。
+
 ### T1（优先，代码小修）修复失败后仍应用延后记录
 
 - 位置：`source/zf-more-ctrl/src/fenestra_native.c`
@@ -64,7 +66,7 @@
 
 ### T3（定位）B 态全量应用后预览卡死 / 约 10 s 快门自动关闭
 
-- 需要按功能组做**单变量**拆分构建（保持 303 条基线不变，仅去掉/恢复一组）：
+- 需要按功能组做**单变量**拆分构建（基于 `evidence/records_minus42_full.json` 复制改动，经 `gen_module_header.py` 重新生成表；保持 303 条基线不变，仅去掉/恢复一组）：
   - 只保留 `36-delete-button` 组；
   - 只保留 `43-qwerty-keyboard` 组；
   - 只保留菜单框架（30-menus / 28-localization / 31-settings）记录；
@@ -74,7 +76,7 @@
 
 ### T4（功能）恢复 Shutter Shield 真实快门动作
 
-- 移除的 18 条运行时记录（14 个代码站点 + 3 个 LIVE 槽 `0xa02adab10/28/30` + `0xa028f0878` 槽覆盖）见 `source/zf-more-ctrl/evidence/minus42_diff.json`；保留的 cave `0x409c9000` 内 `0x409c9010` 的 `BL` 当前指向 stock 默认 `0x405a3d74`。
+- 移除的 18 条运行时记录（14 个代码站点 + 3 个 LIVE 槽 `0xa02adab10/28/30` + `0xa028f0878` 槽覆盖）见 `source/zf-more-ctrl/evidence/minus42_diff.json`；恢复/重建记录时可用 `gen_module_header.py` 从记录 JSON 生成表并重新校验。保留的 cave `0x409c9000` 内 `0x409c9010` 的 `BL` 当前指向 stock 默认 `0x405a3d74`。
 - 当前插件页开关通过 stock getter/setter（`0x410a1d54` / `0x410a205c`）读写设置 cell `0x06001e52` / `0x06001e53`，但没有 42 的运行时电源/快门路径钩子，所以不产生快门动作。
 - 需要调查：重新接入/重写哪些运行时记录；模块加载时机是否晚于 `PowerOnBoot` 等早段事件（早前报告中的推断，未证）；如何避免关机/换镜头时快门物理风险。真机快门动作测试必须先获得明确授权，并严格按回滚方案执行。
 
@@ -139,8 +141,9 @@ source/zf-more-ctrl/
   PROGRESS.md           # 总体进度与已知缺口
   src/fenestra_native.c # 模块源码
   src/generated/patch_table.h
+  tools/gen_module_header.py # 记录 JSON -> src/generated/patch_table.h（LF）
   tools/build.py        # 调用 Fenestra v1.0 host/build_sdk_module.py
-  tools/verify.py       # 离线包/ELF/记录校验
+  tools/verify.py       # 离线包/ELF/记录逐字节校验
   evidence/             # 303 条记录、minus42 diff、构建/校验/QEMU/USB Debug 收据
 dist/zf-more-ctrl/
   zf-more-ctrl.wlm      # diag1 诊断产物（85,016 B，sha256 82a47fd7…2ba3）
@@ -169,6 +172,16 @@ python source/zf-more-ctrl/tools/verify.py \
 ```
 
 预期输出：`zf-more-ctrl.wlm` **85,016 B**，SHA-256 `82a47fd7701e5566e67ed4ed36f1ce8ebde85157f6b828087aafd5d95ee72ba3`；离线校验记录见 `source/zf-more-ctrl/evidence/verify_receipt.json`（303 条 / 33,814 B / route 4 / live 7，PASS）。`build.py` 会调用 `host/build_sdk_module.py --native --id zf-more-ctrl --target zf-c301 --no-werror --optimize s --version 1.0.0`；不同主机/工具链重建后如哈希变化，请把 `build_receipt.json` 与工具链版本一并附上。
+
+修改记录 JSON 后必须先重新生成表，再 build + verify：
+
+```sh
+python source/zf-more-ctrl/tools/gen_module_header.py
+python source/zf-more-ctrl/tools/build.py --fenestra-src <path-to-fenestra-v1> --output <output-dir> --overwrite
+python source/zf-more-ctrl/tools/verify.py --fenestra-src <path-to-fenestra-v1> --module-dir <output-dir> --records <records.json> --out <output-dir>/verify_receipt.json
+```
+
+`verify.py` 除包/ELF 检查外，会逐字节比较 ELF 的 `zfmc_orig` / `zfmc_patch` 与记录 JSON，并逐项比较 `zfmc_records` 表项；记录与产物不一致会 FAIL。
 
 ### 6.2 QEMU（仓库不含可执行环境与驱动脚本）
 

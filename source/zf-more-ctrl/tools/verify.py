@@ -9,11 +9,41 @@ PLUGIN = HERE.parent
 ROOT = PLUGIN.parents[1]
 IDENTITY = "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08"
 MODULE_ID = "zf-more-ctrl"
-ROUTE_PAGE = 0x40338000
+ROUTE_PAGES = (0x40338000, 0x403E4000)
 CAVE_LO = 0x408D3EF0; CAVE_HI = 0x40C00000
 
 def sha256_bytes(b): return hashlib.sha256(b).hexdigest()
 def run(cmd): return subprocess.run(cmd, capture_output=True, text=True)
+
+def elf_load_segments(elf):
+    if elf[:4] != b"\x7fELF" or elf[4] != 2 or elf[5] != 1:
+        raise ValueError("not ELF64 little-endian")
+    e_phoff = struct.unpack_from("<Q", elf, 0x20)[0]
+    e_phentsize = struct.unpack_from("<H", elf, 0x36)[0]
+    e_phnum = struct.unpack_from("<H", elf, 0x38)[0]
+    loads = []
+    for i in range(e_phnum):
+        off = e_phoff + i * e_phentsize
+        p_type = struct.unpack_from("<I", elf, off)[0]
+        p_offset, p_vaddr, _paddr, p_filesz, _memsz = struct.unpack_from("<QQQQQ", elf, off + 8)
+        if p_type == 1:
+            loads.append((p_vaddr, p_offset, p_filesz))
+    return loads
+
+def read_elf_va(elf, loads, va, size):
+    for vaddr, off, filesz in loads:
+        if vaddr <= va and va + size <= vaddr + filesz:
+            start = off + (va - vaddr)
+            return elf[start:start + size]
+    raise ValueError(f"VA not in LOAD segment: {hex(va)}+{size}")
+
+def expected_record_flags(rec):
+    va = int(rec["va"]); ln = int(rec["len"]); orig = bytes.fromhex(rec["orig"])
+    flags = 0
+    if (va & ~0xFFF) in ROUTE_PAGES: flags |= 1
+    if CAVE_LO <= va and va + ln <= CAVE_HI and orig == bytes(ln): flags |= 2
+    if va >= 0xA00000000: flags |= 4
+    return flags
 
 def parse_nm(out):
     syms = {}
@@ -91,6 +121,45 @@ def main(argv=None):
     check("route_page_records_4", len(route) == 4, [hex(r["va"]) for r in route])
     check("live_records_present", len(live) >= 5, len(live))
     check("cave_records_present", len(cave) >= 10, len(cave))
+
+    # 3b. Byte-level table consistency: ELF arrays/table vs records JSON
+    try:
+        loads = elf_load_segments(elf)
+        orig_expected = b"".join(bytes.fromhex(r["orig"]) for r in recs)
+        patch_expected = b"".join(bytes.fromhex(r["patched"]) for r in recs)
+        orig_sym = syms.get("zfmc_orig", {})
+        patch_sym = syms.get("zfmc_patch", {})
+        rec_sym = syms.get("zfmc_records", {})
+        orig_actual = read_elf_va(elf, loads, orig_sym.get("addr", 0), orig_sym.get("size", 0))
+        patch_actual = read_elf_va(elf, loads, patch_sym.get("addr", 0), patch_sym.get("size", 0))
+        rec_actual = read_elf_va(elf, loads, rec_sym.get("addr", 0), rec_sym.get("size", 0))
+        check("zfmc_orig_bytes_match_records", orig_actual == orig_expected,
+              {"elf_size": len(orig_actual), "records_size": len(orig_expected)})
+        check("zfmc_patch_bytes_match_records", patch_actual == patch_expected,
+              {"elf_size": len(patch_actual), "records_size": len(patch_expected)})
+        expected_table = bytearray()
+        oo = 0
+        po = 0
+        for r in recs:
+            ln = int(r["len"])
+            expected_table.extend(struct.pack("<QIIII", int(r["va"]), ln, oo, po, expected_record_flags(r)))
+            oo += ln
+            po += ln
+        if len(rec_actual) != len(expected_table):
+            check("zfmc_records_match_records", False,
+                  {"elf_size": len(rec_actual), "expected_size": len(expected_table)})
+        else:
+            mismatches = []
+            for idx in range(len(recs)):
+                if rec_actual[idx*24:(idx+1)*24] != bytes(expected_table[idx*24:(idx+1)*24]):
+                    mismatches.append(idx)
+                    if len(mismatches) >= 5:
+                        break
+            check("zfmc_records_match_records", not mismatches, {"first_mismatches": mismatches})
+    except Exception as exc:
+        check("zfmc_orig_bytes_match_records", False, str(exc))
+        check("zfmc_patch_bytes_match_records", False, str(exc))
+        check("zfmc_records_match_records", False, str(exc))
 
     # 4. Disassembly checks
     dis = run(["llvm-objdump", "-d", str(elf_path)])

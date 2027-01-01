@@ -89,6 +89,26 @@
       "ok": true,
       "detail": 48
     },
+    "zfmc_orig_bytes_match_records": {
+      "ok": true,
+      "detail": {
+        "elf_size": 33814,
+        "records_size": 33814
+      }
+    },
+    "zfmc_patch_bytes_match_records": {
+      "ok": true,
+      "detail": {
+        "elf_size": 33814,
+        "records_size": 33814
+      }
+    },
+    "zfmc_records_match_records": {
+      "ok": true,
+      "detail": {
+        "first_mismatches": []
+      }
+    },
     "no_fp_simd": {
       "ok": true,
       "detail": []

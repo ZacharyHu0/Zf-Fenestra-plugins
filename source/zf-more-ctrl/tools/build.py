@@ -69,7 +69,7 @@ def main(argv=None) -> int:
         "wlm_bytes": wlm.stat().st_size,
         "wlm_sha256": sha256(wlm),
         "source_hashes": {
-            str(path.relative_to(SRC)): sha256(path)
+            path.relative_to(SRC).as_posix(): sha256(path)
             for path in sorted(SRC.rglob("*")) if path.is_file()
         },
         "builder": "Fenestra v1.0 host/build_sdk_module.py",

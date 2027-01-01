@@ -23,7 +23,8 @@
 | --- | --- |
 | 303 条 strict 补丁表与记录清单（33,814 B） | `evidence/records_minus42_full.json`、`evidence/minus42_diff.json` |
 | diag1 模块构建（85,016 B，sha256 `82a47fd7…2ba3`） | `evidence/build_receipt.json`、dist 成品 |
-| 离线校验 PASS（包/ABI/identity/resident/符号/无 FP/记录数 303/route 4/live 7 等） | `evidence/verify_receipt.json` |
+| 离线校验 PASS（包/ABI/identity/resident/符号/无 FP/记录数 303/route 4/live 7 等；新增 `zfmc_orig`/`zfmc_patch`/`zfmc_records` 与记录 JSON 的逐字节/逐项比对） | `evidence/verify_receipt.json` |
+| 记录→补丁表生成器（`tools/gen_module_header.py`，可由 303 条 JSON 重现当前 `patch_table.h`，LF 输出） | `source/zf-more-ctrl/src/generated/patch_table.h`、`evidence/build_receipt.json` |
 | QEMU UI 验证：标题 `ZF More Ctrl diag1`，`ok 303/303 fail 0`、`shadow 17 pool 22`、`Error none`、`Stage done`；诊断行 `flag 0` / `00002c04 b6=0` / `691e40b9` / `pa a15d96000 eq0` | `evidence/qemu-entrydiag.json`、`doc/zf-more-ctrl/images/` |
 | 真机 A/B 只读 USB Debug 收据（v5-minus-42 状态） | `evidence/usb-debug-a-state.json`、`evidence/usb-debug-b-state.json` |
 

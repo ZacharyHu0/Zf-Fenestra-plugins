@@ -7,7 +7,7 @@
   "wlm_sha256": "82a47fd7701e5566e67ed4ed36f1ce8ebde85157f6b828087aafd5d95ee72ba3",
   "source_hashes": {
     "fenestra_native.c": "1d5323a3e79711286eb712669247638065078b141b56821e58a71c204b2860ae",
-    "generated\\patch_table.h": "2e9eec3048a036c8eadcdc55c02ce208bec1f3579d9834d5dbdec02c1eae4f4d"
+    "generated/patch_table.h": "9857f50be4d1e67db8b25663219af8da97d2cdb4f77d042cf328008f31810a4d"
   },
   "builder": "Fenestra v1.0 host/build_sdk_module.py",
   "command": [
@@ -107,7 +107,7 @@
       "include/fenestra_services.h": "4d41b8841495411ffcd28bf85e01ef21f1e30b73429803514d0f8b6df05a561c",
       "include/fenestra_stream.h": "a125680da1e2ca5b660ab5ed46469decea37ceef088194fd6ebd72c406449927",
       "src/memory.c": "8d711e234d3fd665987c25d174197bd00d4062d5715af0fe5a768d30aeb6aff7",
-      "external/2e9eec3048a0/patch_table.h": "2e9eec3048a036c8eadcdc55c02ce208bec1f3579d9834d5dbdec02c1eae4f4d",
+      "external/9857f50be4d1/patch_table.h": "9857f50be4d1e67db8b25663219af8da97d2cdb4f77d042cf328008f31810a4d",
       "host/build_sdk_module.py": "f2a168ffa4ac0b72de5510a50d34d029ba33da62cb6a50be7df76cfaade8e095",
       "host/file_io.py": "d5b176b152fee44d2440aa1d72f3ad1a535051f486407fdd89ee0c27d11fe3a1",
       "host/pack_module.py": "4f2609be8e6ffa22e36204d1b927e7ae6b3f7769a1e0114827e09130f09bcf62",
