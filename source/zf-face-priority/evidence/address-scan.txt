@@ -1,0 +1,14 @@
+Zf faceprio v2.15 module.elf Z8-address residue scan
+elf: <public LF rebuild>/module.elf (ELF sha256 a6c9f28a88c3961e0d67c3d7103000711f3342a9a6d432badfd4cf6203eaf988, 161560 B)
+wlm: faceprio.wlm (WLM sha256 58661ffd3502bed456cc287f8adac89b3cd3d7d05d5f174e46f94a44e8cdc42f, 127660 B)
+method: concatenated all SHF_ALLOC ELF sections (SHT_NOBITS zero-filled) and searched exact little-endian u64/u32 encodings
+candidates: regex 0x0Axxxxxxxx constants in src *.c/*.h + explicit [ZF_BR_DRAM_LO, ZF_BR_DRAM_HI, 0x40FEAEC0, 0x40FEAE04, 0x40FF8174, 0x40E9A540]
+allocated_section_bytes=600925
+candidates_checked=146
+hits_qword=0xa00000000,0xa02932b30,0xa02933958,0xa02934780,0xa029355a8,0xa029363d0,0xa029371f8,0xa02938020,0xa02938e48,0xa02939c70,0xa0293aa98,0xa0293baf0,0xa0293cb48,0xa0293dba0,0xa0293ebf8,0xa0293f5c0,0xa02940618,0xa02941670,0xa029426c8,0xa02943720,0xa02944778,0xa029457d0,0xa02946828,0xa02947880,0xa029488d8,0xa02949930,0xa0294a988,0xa0294b350
+hits_word=
+benign_probe_0x40000000_qword=0_word=1 (Q31 quantization constant)
+notes: 0xA03A0B758/5C/60 are the Zf input snapshot cmd/slot/direct-gid fields, 0xA04A0F51C/520/524 and 0xA04A08294 the SS work cmd/slot/gid/reason fields; all from local Zf C3.01 EG disassembly; 0xA00000000 is ddr_range[0]
+alloc_section_breakdown=.bss:474444,.text:90888,.face_reid_p0.text.p0_reid_body_fsm_step:13332,.rodata:2256,.bodynp_v1.text.z8_bodynp_infer_scalar:1940,.face_c2_zoom.text.p0b_try_body_assist_or_hold:1740,.rela.dyn:1608,.bodynp_v1.text.z8_bodynp_validate_and_bind:1308
+z8_specific_hits=0
+z8_specific_checked=0x40e9a540,0x40feae04,0x40feaec0,0x40ff8174,0xa02e71a20,0xa03bd25d0,0xa1171b900,0xa1171ba00

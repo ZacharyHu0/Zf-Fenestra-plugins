@@ -1,0 +1,30 @@
+{
+  "schema": "zf-faceprio-public-rebuild-check/v1",
+  "date": "2027-01-01",
+  "result": "PASS",
+  "version": "2.15.0",
+  "public_source": "source/zf-face-priority/src (LF-normalized, 80 files)",
+  "build_command": "python source/zf-face-priority/tools/build_plugin.py --fenestra-src <Fenestra v1.0.0-zf-c301 checkout> --output <build dir> --version 2.15.0 --overwrite",
+  "wlm_bytes": 127660,
+  "wlm_sha256": "58661ffd3502bed456cc287f8adac89b3cd3d7d05d5f174e46f94a44e8cdc42f",
+  "module_elf_bytes": 161560,
+  "module_elf_sha256": "a6c9f28a88c3961e0d67c3d7103000711f3342a9a6d432badfd4cf6203eaf988",
+  "dist_matches_rebuild": true,
+  "matches_local_v2_15_wlm": true,
+  "host_tests_from_public_lf_source": {
+    "file": "evidence/host-tests.txt",
+    "checks": 21784,
+    "tests": 26,
+    "failed": 0
+  },
+  "aarch64_compile": {
+    "file": "evidence/a64-compile.txt",
+    "files": 11,
+    "warnings": 0
+  },
+  "ui_harness": {
+    "file": "evidence/ui-harness.txt",
+    "result": "PASS: 16 controls, no pager, View face page slot 14"
+  },
+  "note": "LF-normalized public source rebuild produces a byte-identical faceprio.wlm (same SHA-256) and ELF as the local v2.15 build; host tests pass from the LF snapshot."
+}

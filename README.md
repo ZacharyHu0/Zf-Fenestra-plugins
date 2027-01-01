@@ -24,6 +24,7 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-ai-af` | v13（2027-01-01；native v4） | AI AF Strategy v1（SubjectPolicy commit + Hook B1；`Sync AI AF to AF Box` 持久化开关默认 Off、重启保留） | [`zf-ai-af.wlm`](dist/zf-ai-af/zf-ai-af.wlm) | [README](doc/zf-ai-af/README.md) · [RUNBOOK](doc/zf-ai-af/RUNBOOK.md) · [报告](doc/zf-ai-af/01-port-report.md) | [source](source/zf-ai-af/README.md) | **2027-01-01 用户真机确认 v13** |
 | `zf-shutter-count` | v3（2027-01-01；native v4） | 机内实时快门次数显示（WonderLantern 插件页标题 `zf shutter count`：Total 总快门数 / Mechanical 机械快门数 / Electronic = Total − Mechanical；数据取相机 CaptureData 0x4805/0x4804，与照片 EXIF 0x00A7/0x0037 同源；卡文件 `zf-shutter-count.wlm`，列表条目 `zf-shutter-count`） | [`zf-shutter-count.wlm`](dist/zf-shutter-count/zf-shutter-count.wlm) | [README](doc/zf-shutter-count/README.md) · [RUNBOOK](doc/zf-shutter-count/RUNBOOK.md) · [报告](doc/zf-shutter-count/01-port-report.md) | [source](source/zf-shutter-count/README.md) | **真机实测可用（2027-01-01 用户回报）** |
 | `zf-focal-length` | v1（2027-01-01；native v4） | Live focal length 实时焦距显示（取景变焦/焦距指示位置显示当前焦距；`>=1000 mm` 取整毫米；无触点镜头显示已登记焦段；WonderLantern 插件页标题 `focal length display`，**Focal length display** 开关默认 On、State/Diag 诊断行；选择存卡上 `zf-focal-pref0/1.bin`；需 exFAT 卡） | [`zf-focal-length.wlm`](dist/zf-focal-length/zf-focal-length.wlm) | [README](doc/zf-focal-length/README.md) · [RUNBOOK](doc/zf-focal-length/RUNBOOK.md) · [报告](doc/zf-focal-length/01-port-report.md) · [设计/验证](doc/zf-focal-length/02-design-and-verification.md) | [source](source/zf-focal-length/README.md) | **已实测可用**（2027-01-01 用户回报：变焦、定焦都可用；无触点镜头显示为设定的焦段） |
+| `zf-face-priority` | v2.15 DRAFT PR（2027-01-01；native v4） | 人脸优先：Registered VIP 对焦优先（原生 cmd6 按 SubjectDb gid 注入选主目标）、Leftmost/Rightmost、8 槽人脸注册 + View face 缩略图、REID/INJ 诊断；卡文件 `faceprio.wlm`（需 exFAT） | [`faceprio.wlm`](dist/zf-face-priority/faceprio.wlm) | [README](doc/zf-face-priority/README.md) · [RUNBOOK](doc/zf-face-priority/RUNBOOK.md) · [报告](doc/zf-face-priority/01-port-report.md) | [source](source/zf-face-priority/README.md) | **DRAFT PR — 仅离线验证，未刷写未上机；已知残余风险与未验证项见 README** |
 
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
 - `zf-focal-length`：`dist/zf-focal-length/zf-focal-length.wlm`（9,252 B，SHA-256 `c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93`；native v4；3 站点经 `camera.nor.redirect/v1` 原子批改跳映射页 0x48300000；已实测可用 2027-01-01）
@@ -35,6 +36,8 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 - `zf-filmsim-hdf`：`dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm`（186,316 B，SHA-256 `bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c`；native v4；主图 HDF + full-res Zf Exact Grain，真机确认可用，已知限制见 `doc/zf-filmsim-hdf/README.md`）
 - `zf-ai-af`：`dist/zf-ai-af/zf-ai-af.wlm`（118,475 B，SHA-256 `38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f`；native v4，`optional=0` 纯标量；SubjectPolicy commit + Hook B1 + `Sync AI AF to AF Box`（独立 `AIAF_L4.CFG` 持久化）；2027-01-01 用户真机确认 v13 无问题，已知限制见 `doc/zf-ai-af/README.md`）
 - `zf-shutter-count`：`dist/zf-shutter-count/zf-shutter-count.wlm`（3,368 B，SHA-256 `b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e`；native v4；三行 Total / Mechanical / Electronic； 2027-01-01 用户真机实测确认）
+
+- `zf-face-priority`：`dist/zf-face-priority/faceprio.wlm`（127,660 B，SHA-256 `58661ffd3502bed456cc287f8adac89b3cd3d7d05d5f174e46f94a44e8cdc42f`；native v4；v2.15 DRAFT PR，仅离线验证，未上机；卡文件 `faceprio.wlm`，模型资产见 `dist/zf-face-priority/card_files/` 与 `model_source_license/`；已知问题见 `doc/zf-face-priority/README.md`）
 
 ## 目录结构
 
@@ -72,6 +75,7 @@ Zf-Fenestra-plugins/
 ## 上游与溯源
 
 - `zf-focal-length` 的功能参考 [QHXWL/zf-mods](https://github.com/QHXWL/zf-mods) 的 `docs/features/focal-length.md`（`29-focal-length`，main commit `1539d147…`）；Zf 模块为本仓库独立实现（本仓库不含上游固件补丁数据）。
+- `zf-face-priority` 的功能内核移植自 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/face-priority`（main commit `6cd9846e854aca7760653dfca06279d20bd9af1d`，GPL-3.0-only）；REID/A1A/L5 模型 `ARCINT8.BIN` / `L5NET.BIN` 来自 [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models)（CC BY-NC-SA 4.0 + 摄影商用例外），通知/许可证见 `dist/zf-face-priority/model_source_license/`。
 - Fenestra v1.0 Zf 基线：tag `v1.0.0-zf-c301`。
 - `zf-dx-fx` 的功能语义参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/dx-fx`（main commit `6cd9846e…`，GPL-3.0-only）。
 - `zf-filmsim-hdf` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/filmsim-hdf`（main commit `6cd9846e…`，GPL-3.0-only）。
@@ -83,3 +87,5 @@ Zf-Fenestra-plugins/
 ## 许可
 
 插件源码默认 GPL-3.0-only（各插件源码目录内附许可证/声明；见根目录 `LICENSE`）。
+
+`zf-face-priority` 附带的模型权重 `ARCINT8.BIN` / `L5NET.BIN` 为第三方模型，按 CC BY-NC-SA 4.0 + 摄影商用例外分发（见 `dist/zf-face-priority/model_source_license/`）。

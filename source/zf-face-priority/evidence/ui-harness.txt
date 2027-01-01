@@ -1,0 +1,5 @@
+controls=16 visible=1 (pager threshold=16)
+mode CHOICE picker + CHANGE event OK
+slot CHOICE 8-option picker + CHANGE event OK
+nested View face page focus=105 page_id=0x800e slot=14 OK
+Host UI harness PASS (16 controls, no pager, flat nested pages, focus ids 1/2/6/101/105)

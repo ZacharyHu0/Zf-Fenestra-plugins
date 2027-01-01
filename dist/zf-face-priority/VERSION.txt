@@ -1,0 +1,18 @@
+zf-face-priority v2.15 (2027-01-01) [DRAFT PR - OFFLINE VERIFIED ONLY; NOT FLASHED OR TESTED ON CAMERA]
+plugin_id: faceprio
+dist_path: dist/zf-face-priority/faceprio.wlm
+doc_path: doc/zf-face-priority/README.md
+source_path: source/zf-face-priority
+card_path_on_camera: A:\FENESTRA\faceprio.wlm
+root_page_title: Face Priority
+wlm_bytes: 127660
+wlm_sha256: 58661ffd3502bed456cc287f8adac89b3cd3d7d05d5f174e46f94a44e8cdc42f
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
+upstream_ref: YCX81/z8-extended modules/face-priority main commit 6cd9846e854aca7760653dfca06279d20bd9af1d (GPL-3.0-only)
+status: DRAFT PR - offline build + host 26 tests/21784 checks + AArch64 11 files 0 warnings + core UI harness (16 controls, no pager) + disassembly/address scan PASS; NOT flashed or tested on camera.
+known_open_issues: (1) native cmd6 effect on SelectionList membership / AF white box is unverified on device; (2) uncompensated cmd!=0 side effects: 0x0A04A0F980 0x288 B history table cleared every injected frame and not repopulated in same 0x04150009 callback, DAT_a0397f1a0 one-shot flag consumed without cmd0->cmd4 conversion (prev-track 0x100 B copy is compensated); (3) FaceInd-only VIP skipped (INJ diag r5); (4) normal source cmd distribution unknown (k); (5) concurrent source snapshot writers race; (6) v2.14 reid diag c0 x0 f0 b- vs t/m discrepancy unresolved; (7) Loose-threshold false match (VIP absent) not addressed; (8) Blue box known fault risk - keep Blue box Off.
+requires: exFAT card (faceprio.wlm is >8 chars; FAT32 SFN rule would skip it); Fenestra v1.0 Zf C3.01; Blue box Off
+card_files_included: card_files/NIKON/FACEID/ARCINT8.BIN (106592 B), card_files/NIKON/FACEID/L5NET.BIN (29984 B) - third-party models YCX81/expeed7-models, CC BY-NC-SA 4.0 + photography exception, see model_source_license/
+card_files_not_included: A:\FENESTRA\FACEMDL.BIN (39152 B Z8FM, required), A:\FENESTRA\FACEGAL2.BIN (gallery, required), FACECFG0/1.CFG, FACEIMG0..7.BIN (user existing/registration data)
+supersedes: zf-face-priority v2.14 pure diagnostics (sha256 c08437f75284326df3bf4b1367b3299ad5833106332a24162dfd2b2798a2f86a); v2.13 View-fix build (sha256 273d8b992ba3714d69a771443a13f277eb284bd8ade7143c26f60eb643ce32e1)
