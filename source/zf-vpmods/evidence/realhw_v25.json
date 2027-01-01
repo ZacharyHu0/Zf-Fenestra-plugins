@@ -1,0 +1,353 @@
+{
+  "schema": "zf-vpmods-realhw-evidence/v1",
+  "date": "2027-01-01",
+  "version": "v2.5 (22-battery display removed)",
+  "heap_base": "0xa1702b000",
+  "heap_len": 7340032,
+  "heap_sha256": "44b74424fbd54d9f21c06ba38e6ac7a485630f5c37dd5811ff6a2c5ae53694f5",
+  "sig_matches": [
+    "0xa1731c000"
+  ],
+  "candidates": [
+    {
+      "image_va": "0xa1731c000",
+      "statics": {
+        "g_stage": 3,
+        "g_stopping": 0,
+        "g_error": 0,
+        "g_error_detail": 0,
+        "g_blank_installed": 11,
+        "g_existing_installed": 3,
+        "g_existing_total": 3,
+        "g_hook_installed": 2,
+        "g_pool_used": 77,
+        "g_shadow_count": 54,
+        "g_apply_stage": 2,
+        "g_apply_files_ok": 6,
+        "g_apply_entries": 5449,
+        "g_apply_ddr_ok": 3209,
+        "g_apply_cave_ok": 2211,
+        "g_apply_xip_ok": 418,
+        "g_apply_live_ok": 1822,
+        "g_apply_page_errors": 0,
+        "g_apply_xip_pages": 54,
+        "g_probe_stage": 2,
+        "g_probe_files_ok": 3,
+        "g_probe_entries": 5449,
+        "g_probe_verify_ok": 3238,
+        "g_probe_verify_bad": 0,
+        "g_probe_verify_checked": 3238,
+        "g_probe_cave_skipped": 2211,
+        "g_probe_ddr_entries": 3209,
+        "g_probe_xip_entries": 418,
+        "g_probe_xip_pages": 60,
+        "g_probe_live_entries": 1822,
+        "g_probe_live_bad": 0,
+        "g_probe_solid_bad": 0,
+        "g_probe_write_bad": 0,
+        "g_probe_pa_faults": 0,
+        "g_probe_target_ok": 3,
+        "g_probe_body_ok": 3,
+        "g_probe_reads": 1507,
+        "g_hook_state": [
+          1,
+          1
+        ]
+      },
+      "pool_page_hits": {
+        "0x40338000": {
+          "page": 75,
+          "0xa1c": "0x1416ba79",
+          "0xaec": "0x1416ba85",
+          "0xee8": "0x14177e46",
+          "0xf6c": "0x528176cb"
+        },
+        "0x40d6f000": {
+          "page": 76,
+          "0x1c": "0x17eef04e",
+          "0x1ec": "0x52800020"
+        }
+      }
+    }
+  ],
+  "diag": {
+    "error": 0,
+    "task_id": 309,
+    "frame": 1,
+    "invocations": 0,
+    "context_checks": 0,
+    "context_errors": 0,
+    "el0_entries": 0,
+    "el0_exits": 0,
+    "faults": 0,
+    "card_load_attempts": 1,
+    "phase": 2,
+    "uptime_ms": 126905,
+    "esr": "0x0",
+    "elr": "0x0",
+    "far": "0x0",
+    "text_state": 1,
+    "generation": 3,
+    "outstanding": 1,
+    "module_bytes": 536612,
+    "entry_offset": 0,
+    "package_bytes": 0,
+    "capabilities": 511
+  },
+  "status_before": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "session": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "status_after": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "session": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "samples": [
+    {
+      "kind": "page_patch",
+      "addr": "0x40338a1c",
+      "bytes": 4,
+      "expected": "79ba1614",
+      "actual": "79ba1614",
+      "match": true
+    },
+    {
+      "kind": "page_patch",
+      "addr": "0x40338aec",
+      "bytes": 4,
+      "expected": "85ba1614",
+      "actual": "85ba1614",
+      "match": true
+    },
+    {
+      "kind": "page_patch",
+      "addr": "0x40338f6c",
+      "bytes": 4,
+      "expected": "cb768152",
+      "actual": "cb768152",
+      "match": true
+    },
+    {
+      "kind": "page_patch",
+      "addr": "0x40d6f01c",
+      "bytes": 4,
+      "expected": "4ef0ee17",
+      "actual": "4ef0ee17",
+      "match": true
+    },
+    {
+      "kind": "page_patch",
+      "addr": "0x40d6f1ec",
+      "bytes": 4,
+      "expected": "20008052",
+      "actual": "20008052",
+      "match": true
+    },
+    {
+      "kind": "hook",
+      "addr": "0x403e42b4",
+      "bytes": 4,
+      "expected": "d37a1514",
+      "actual": "d37a1514",
+      "match": true
+    },
+    {
+      "kind": "hook",
+      "addr": "0x40338ee8",
+      "bytes": 4,
+      "expected": "467e1714",
+      "actual": "467e1714",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40339034",
+      "bytes": 4,
+      "expected": "c8768152",
+      "actual": "c8768152",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40339070",
+      "bytes": 4,
+      "expected": "ca768152",
+      "actual": "ca768152",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40339134",
+      "bytes": 4,
+      "expected": "ca768152",
+      "actual": "ca768152",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40339228",
+      "bytes": 4,
+      "expected": "c8768152",
+      "actual": "c8768152",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40339280",
+      "bytes": 4,
+      "expected": "c8768152",
+      "actual": "c8768152",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40339324",
+      "bytes": 4,
+      "expected": "ca768152",
+      "actual": "ca768152",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x403393e8",
+      "bytes": 4,
+      "expected": "ca768152",
+      "actual": "ca768152",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40918800",
+      "bytes": 16,
+      "expected": "3f1840712301005488030010a9118052",
+      "actual": "3f1840712301005488030010a9118052",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40942e00",
+      "bytes": 16,
+      "expected": "0b1000517f050071a8040054a9040058",
+      "actual": "0b1000517f050071a8040054a9040058",
+      "match": true
+    },
+    {
+      "kind": "v25_overlay",
+      "addr": "0x40916000",
+      "bytes": 16,
+      "expected": "fd7bbfa95f9d2494fd7bc1a8096484d2",
+      "actual": "fd7bbfa95f9d2494fd7bc1a8096484d2",
+      "match": true
+    },
+    {
+      "kind": "xip_shadow",
+      "addr": "0x42a20d28",
+      "bytes": 4,
+      "expected": "33000000",
+      "actual": "33000000",
+      "match": true
+    },
+    {
+      "kind": "live_data",
+      "addr": "0xa02ae0f36",
+      "bytes": 8,
+      "expected": "4d01d616730e4c01",
+      "actual": "4d01d616730e4c01",
+      "match": true
+    }
+  ],
+  "removed_22battery_sites": [
+    {
+      "addr": "0x4042d314",
+      "bytes": 4,
+      "actual": "c0035fd6",
+      "stock": "c0035fd6",
+      "equals_stock": true
+    },
+    {
+      "addr": "0x4042d3f8",
+      "bytes": 4,
+      "actual": "62403814",
+      "stock": "62403814",
+      "equals_stock": true
+    },
+    {
+      "addr": "0x4042d910",
+      "bytes": 4,
+      "actual": "c0035fd6",
+      "stock": "c0035fd6",
+      "equals_stock": true
+    },
+    {
+      "addr": "0x4042db8c",
+      "bytes": 4,
+      "actual": "c0035fd6",
+      "stock": "c0035fd6",
+      "equals_stock": true
+    },
+    {
+      "addr": "0x40330584",
+      "bytes": 8,
+      "actual": "00c580d26006a8f2",
+      "stock": "00c580d26006a8f2",
+      "equals_stock": true
+    },
+    {
+      "addr": "0x43b466e4",
+      "bytes": 16,
+      "actual": "4c00aa01d002e0014c00aa01d002e001",
+      "stock": "4c00aa01d002e0014c00aa01d002e001",
+      "equals_stock": true
+    },
+    {
+      "addr": "0xa028ce800",
+      "bytes": 4,
+      "actual": "08800080",
+      "stock": "08800080",
+      "equals_stock": true
+    },
+    {
+      "addr": "0xa028ce822",
+      "bytes": 16,
+      "actual": "00000000000000000000000000000000",
+      "stock": "00000000000000000000000000000000",
+      "equals_stock": true
+    },
+    {
+      "addr": "0xa028f0d80",
+      "bytes": 8,
+      "actual": "088f5a4000000000",
+      "stock": "088f5a4000000000",
+      "equals_stock": true
+    },
+    {
+      "addr": "0xa028f0da0",
+      "bytes": 8,
+      "actual": "6c8f5a4000000000",
+      "stock": "6c8f5a4000000000",
+      "equals_stock": true
+    }
+  ]
+}

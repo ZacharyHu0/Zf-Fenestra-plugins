@@ -1,0 +1,83 @@
+{
+  "schema": "zf-vpmods-qemu-evidence/v1",
+  "date": "2027-01-01",
+  "tag": "v25vid",
+  "purpose": "v2.5 (22-battery display removed): same nav sequence to video recording-spec page; regression check",
+  "run": {
+    "returncode": 0,
+    "wall_seconds": 130.31,
+    "seconds": 130,
+    "run_dir": "tmp/v1mig/qemu/runs/v25vid/boot"
+  },
+  "serial": {
+    "has_exception": false,
+    "has_data_abort": false,
+    "lines": 144
+  },
+  "module_image_va": "0xa1728c000",
+  "module": {
+    "wlm_sha256": "ae8d6e8c96c68d6891e97019de8faf2ea64c054492d96c1d79cbc9d922f8e5cb",
+    "wlm_bytes": 63692,
+    "ui_version": "2.5.0",
+    "shared_entries": 627,
+    "total_entries": 5449
+  },
+  "statics": {
+    "g_stage": 3,
+    "g_stopping": 0,
+    "g_error": 0,
+    "g_error_detail": 0,
+    "g_blank_installed": 11,
+    "g_existing_installed": 3,
+    "g_existing_total": 3,
+    "g_hook_installed": 2,
+    "g_pool_used": 77,
+    "g_shadow_count": 54,
+    "g_apply_stage": 2,
+    "g_apply_files_ok": 6,
+    "g_apply_entries": 5449,
+    "g_apply_ddr_ok": 3209,
+    "g_apply_cave_ok": 2211,
+    "g_apply_xip_ok": 418,
+    "g_apply_live_ok": 1822,
+    "g_apply_page_errors": 0,
+    "g_apply_xip_pages": 54,
+    "g_probe_stage": 2,
+    "g_probe_files_ok": 3,
+    "g_probe_entries": 5449,
+    "g_probe_verify_ok": 3238,
+    "g_probe_verify_bad": 0,
+    "g_probe_verify_checked": 3238,
+    "g_probe_cave_skipped": 2211,
+    "g_probe_ddr_entries": 3209,
+    "g_probe_xip_entries": 418,
+    "g_probe_xip_pages": 60,
+    "g_probe_live_entries": 1822,
+    "g_probe_live_bad": 0,
+    "g_probe_solid_bad": 0,
+    "g_probe_write_bad": 0,
+    "g_probe_pa_faults": 0,
+    "g_probe_target_ok": 3,
+    "g_probe_body_ok": 3,
+    "g_probe_reads": 1507,
+    "g_hook_state": [
+      1,
+      1
+    ]
+  },
+  "pool_page_patches": {
+    "page78like_0x40338000": {
+      "page": 75,
+      "0xa1c": "0x1416ba79",
+      "0xaec": "0x1416ba85",
+      "0xee8": "0x14177e46",
+      "0xf6c": "0x528176cb"
+    },
+    "0x40d6f000": {
+      "page": 76,
+      "0x1c": "0x17eef04e",
+      "0x1ec": "0x52800020"
+    }
+  },
+  "screenshot": "evidence/v25vid-recording-spec-screen.jpg"
+}

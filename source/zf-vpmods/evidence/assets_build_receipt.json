@@ -1,0 +1,145 @@
+{
+  "schema": "zf-vpmods-assets/v1",
+  "inputs": {
+    "stock_eg": "<workspace>\\tmp\\zf-c64-slots-work\\inputs\\EGZF301_stock.bin",
+    "stock_eg_sha256": "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08",
+    "zfm_sha256": "49c8806b97050add4a2d3f5b25f52fe4440c44a87a0f870ef802ecc756d0c94b",
+    "fenestra_tag": "v1.0.0-zf-c301"
+  },
+  "selection": {
+    "banks": [
+      "base-essentials",
+      "photo-shooting",
+      "video-log"
+    ],
+    "glue_mask": 3,
+    "w2_patch": null
+  },
+  "record_counts": {
+    "drop_excluded_feature": 37,
+    "hook_module_text": 1,
+    "shadow_patch": 5,
+    "overlay": 2720,
+    "hook_module_page": 1,
+    "shadow": 37,
+    "drop_link81_core": 1
+  },
+  "by_source_action": {
+    "shared:drop_excluded_feature": 37,
+    "shared:hook_module_text": 1,
+    "shared:shadow_patch": 4,
+    "shared:overlay": 206,
+    "shared:hook_module_page": 1,
+    "photo:overlay": 1265,
+    "video:shadow": 37,
+    "video:overlay": 1249,
+    "video:shadow_patch": 1,
+    "shared:drop_link81_core": 1
+  },
+  "dropped_owners": {
+    "00-platform": 20,
+    "22-battery": 18
+  },
+  "hook_sites": [
+    {
+      "va": "0x403e42b4",
+      "target": "0x40942e00",
+      "bytes": "d37a1514"
+    },
+    {
+      "va": "0x40338ee8",
+      "target": "0x40918800",
+      "bytes": "467e1714"
+    }
+  ],
+  "retargets": [
+    {
+      "addr": "0x40942e9c",
+      "old_target": "0x401de4b0",
+      "new_target": "0x401a0288",
+      "old_bytes": "856de217",
+      "new_bytes": "fb74e117",
+      "desc": "menu_page fallback -> Fenestra menu_page veneer"
+    },
+    {
+      "addr": "0x409d822c",
+      "old_target": "0x401de680",
+      "new_target": "0x401a0240",
+      "old_bytes": "1519e017",
+      "new_bytes": "0520df17",
+      "desc": "menu_text fallback -> Fenestra menu_text veneer"
+    }
+  ],
+  "shadow_pages": [
+    "0x4018e000",
+    "0x4018f000",
+    "0x40190000",
+    "0x40198000",
+    "0x40199000",
+    "0x4019a000",
+    "0x4019b000",
+    "0x401e8000",
+    "0x401e9000",
+    "0x401ee000",
+    "0x401ef000"
+  ],
+  "shadow_pages_sha256": {
+    "0x4018e000": "51492c9bb725797ba5ca75b808162b2a38bba8e36c490e19ffac6bb14142c38e",
+    "0x4018f000": "98940d5f5052a0a4c3148558447b928fe95056c962375db91103487898942167",
+    "0x40190000": "23073f9e395fcbf4f50358dafa2587e48f22975655611d827b20aabd802cdb46",
+    "0x40198000": "e6013d53b5a708a84025350732bce99392f6503f7185b3c73e436bd76012aed0",
+    "0x40199000": "48ccb834c458715e5bb9c8800992a71cc34ecfe331ded44c28cafdd5b5e17e50",
+    "0x4019a000": "c898b90ad29e3d2973001ce5c22da8fcf65c3565962921b1d7fbd26508418553",
+    "0x4019b000": "5ede40b9eddbc9efdee803d93e97e33dbfad09fdcc73f6492ce45c446852c51e",
+    "0x401e8000": "a439929f57c407e6fe53f3335dffd1e5357eed81c204156f5a0599e0fabdd6ae",
+    "0x401e9000": "00d1db7092ed6d41fad5406696229826049c8f97e72474ec6f21444d6c10c233",
+    "0x401ee000": "64cadeaeccf9309684c6179c404e1279be63dd0cb01883ad386ba22fac596dbc",
+    "0x401ef000": "7c4643321c29cad7c0345eb84f0ed3db5d60198f474a900c701599f1f369fef3"
+  },
+  "fnor": {
+    "shared": {
+      "file": "zfvpmods-shared.nor",
+      "bytes": 151617,
+      "sha256": "7d5f843dbd70a0f195e8e9b197485d233695c17bad40e872a09db5769410fe09",
+      "entries": 627
+    },
+    "video": {
+      "file": "zfvpmods-video.nor",
+      "bytes": 288237,
+      "sha256": "9780111d1ce410cf64e45fa86200e9f037365b6abf5b7db758e8f138eb0726a1",
+      "entries": 2004
+    },
+    "photo": {
+      "file": "zfvpmods-photo.nor",
+      "bytes": 385539,
+      "sha256": "b3e4aee6171c88203dc08c2796707d15b76ac55e51a4bad6174b0544bec5c876",
+      "entries": 2818
+    }
+  },
+  "span_chunk_bytes": 256,
+  "runtime_cave_orig": {
+    "window_lo": "0x408d3ef0",
+    "window_hi": "0x40c00000",
+    "base": "0xff",
+    "override_bytes": 93,
+    "records_with_runtime_orig": 643
+  },
+  "live_data_entries": 661,
+  "w2_patch_enabled": false,
+  "verification": {
+    "diff_spans": 30915,
+    "diff_bytes": 239454,
+    "unexplained_spans": 0,
+    "unexplained_bytes": 0,
+    "first_unexplained": [],
+    "explanation": {
+      "drop_link81_core": 28389,
+      "drop_excluded_feature": 2524,
+      "retarget": 2
+    }
+  },
+  "public_copy": {
+    "note": "public copy for repository: local absolute paths replaced with <workspace>/<python>; all hashes/values otherwise unchanged from the local receipt",
+    "original_local_sha256": "0818510828e3fd17a30cccd911cee08439f9133c89d7eb753bdcd75606d15ac8"
+  }
+}

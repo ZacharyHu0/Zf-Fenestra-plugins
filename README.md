@@ -10,6 +10,8 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 
 本仓库只放插件本体、源码、文档、构建/验证脚本与证据；**不包含** Nikon 固件、密钥或任何受保护归档。所有插件都是卡上加载的 `.wlm`，不刷写固件。
 
+> **例外说明（Draft PR 评审中，2027-01-01）**：`zf-vpmods` 的 3 个 `.nor` 是 FNOR 覆盖包，payload 含从 Nikon Zf C3.01 EG 派生/拷贝得到的字节（合计约 825 KB），与本段「不包含 Nikon 固件」的声明构成例外。该插件以 Draft PR 形式提交，是否合入主线及后续如何分发由维护者定夺。
+
 > **卡格式提示**：卡必须是 **exFAT**——QEMU 只验证过 exFAT 路径；许多插件名称超过 Fenestra v1.0 的 FAT32 ≤8 字符短名规则（如 `zf-mf-conf.wlm`、`zf-batt-num.wlm` 等，FAT32 下长名会被 SFN 改写成带 `~` 的名字并被跳过）。
 
 ## 插件列表
@@ -24,9 +26,11 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-ai-af` | v13（2027-01-01；native v4） | AI AF Strategy v1（SubjectPolicy commit + Hook B1；`Sync AI AF to AF Box` 持久化开关默认 Off、重启保留） | [`zf-ai-af.wlm`](dist/zf-ai-af/zf-ai-af.wlm) | [README](doc/zf-ai-af/README.md) · [RUNBOOK](doc/zf-ai-af/RUNBOOK.md) · [报告](doc/zf-ai-af/01-port-report.md) | [source](source/zf-ai-af/README.md) | **2027-01-01 用户真机确认 v13** |
 | `zf-shutter-count` | v3（2027-01-01；native v4） | 机内实时快门次数显示（WonderLantern 插件页标题 `zf shutter count`：Total 总快门数 / Mechanical 机械快门数 / Electronic = Total − Mechanical；数据取相机 CaptureData 0x4805/0x4804，与照片 EXIF 0x00A7/0x0037 同源；卡文件 `zf-shutter-count.wlm`，列表条目 `zf-shutter-count`） | [`zf-shutter-count.wlm`](dist/zf-shutter-count/zf-shutter-count.wlm) | [README](doc/zf-shutter-count/README.md) · [RUNBOOK](doc/zf-shutter-count/RUNBOOK.md) · [报告](doc/zf-shutter-count/01-port-report.md) | [source](source/zf-shutter-count/README.md) | **真机实测可用（2027-01-01 用户回报）** |
 | `zf-focal-length` | v1（2027-01-01；native v4） | Live focal length 实时焦距显示（取景变焦/焦距指示位置显示当前焦距；`>=1000 mm` 取整毫米；无触点镜头显示已登记焦段；WonderLantern 插件页标题 `focal length display`，**Focal length display** 开关默认 On、State/Diag 诊断行；选择存卡上 `zf-focal-pref0/1.bin`；需 exFAT 卡） | [`zf-focal-length.wlm`](dist/zf-focal-length/zf-focal-length.wlm) | [README](doc/zf-focal-length/README.md) · [RUNBOOK](doc/zf-focal-length/RUNBOOK.md) · [报告](doc/zf-focal-length/01-port-report.md) · [设计/验证](doc/zf-focal-length/02-design-and-verification.md) | [source](source/zf-focal-length/README.md) | **已实测可用**（2027-01-01 用户回报：变焦、定焦都可用；无触点镜头显示为设定的焦段） |
+| `zf-vpmods` | v2.5（2027-01-01；Draft PR / 迁移进行中） | QHXWL/zf-mods Video + Photo（mask03）迁移：1 个 native v4 模块 + 3 个 FNOR 覆盖包（4 个文件同放 `A:\FENESTRA\`）；**迁移进行中：3 项已复现未修缺陷 + 1 项结构风险待修，修完前仅验证用，详见文档** | [`zfvpmods.wlm`](dist/zf-vpmods/zfvpmods.wlm) + 3 个 `.nor`（见 [dist/zf-vpmods/](dist/zf-vpmods/)） | [README](doc/zf-vpmods/README.md) · [RUNBOOK](doc/zf-vpmods/RUNBOOK.md) · [报告](doc/zf-vpmods/01-port-report.md) | [source](source/zf-vpmods/README.md) | **Draft PR / 迁移进行中（未合入；已知缺陷未修）** |
 
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
 - `zf-focal-length`：`dist/zf-focal-length/zf-focal-length.wlm`（9,252 B，SHA-256 `c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93`；native v4；3 站点经 `camera.nor.redirect/v1` 原子批改跳映射页 0x48300000；已实测可用 2027-01-01）
+- `zf-vpmods`（Draft PR / 迁移进行中）：`dist/zf-vpmods/` 4 个文件一起用 — `zfvpmods.wlm`（63,692 B，SHA-256 `ae8d6e8c96c68d6891e97019de8faf2ea64c054492d96c1d79cbc9d922f8e5cb`；native v4，UI 2.5.0）+ 3 个 FNOR 覆盖包 `zfvpmods-shared.nor`（627 条，151,617 B，SHA-256 `7d5f843dbd70a0f195e8e9b197485d233695c17bad40e872a09db5769410fe09`）、`zfvpmods-video.nor`（2004 条，288,237 B，SHA-256 `9780111d1ce410cf64e45fa86200e9f037365b6abf5b7db758e8f138eb0726a1`）、`zfvpmods-photo.nor`（2818 条，385,539 B，SHA-256 `b3e4aee6171c88203dc08c2796707d15b76ac55e51a4bad6174b0544bec5c876`；3 个 `.nor` 含 Nikon EG 派生字节，见上方例外说明）
 
 - `zf-demo`：`dist/zf-demo/zf-demo.wlm`（10,759 B，SHA-256 `003f4fc81de24a63558ba0453c5bda58afe4e646236b0334a59e7e7f83307dc3`；取自 Fenestra tag `v1.0.0-zf-c301` 的 `modules/demo/zf-demo.wlm`）
 - `zf-batt-num`：`dist/zf-batt-num/zf-batt-num.wlm`（11,492 B，SHA-256 `2dd1a7c42403c6d889ad8a2999df48da55d90ef26176fdecaf2e24e63c0a2f92`；native v4 单模块精简版，替代旧 19,532 B EL0+blob 版）
@@ -69,9 +73,12 @@ Zf-Fenestra-plugins/
 
 回滚：关机 → 取卡 → 删除对应 `.wlm`（必要时删除配套 `.CFG`）→ 重启。
 
+> `zf-vpmods` 例外：需把 `dist/zf-vpmods/` 的 1 个 `.wlm` + 3 个 `.nor` 共 4 个文件一起放到 `A:\FENESTRA\`，步骤与恢复见 [`doc/zf-vpmods/RUNBOOK.md`](doc/zf-vpmods/RUNBOOK.md)。
+
 ## 上游与溯源
 
 - `zf-focal-length` 的功能参考 [QHXWL/zf-mods](https://github.com/QHXWL/zf-mods) 的 `docs/features/focal-length.md`（`29-focal-length`，main commit `1539d147…`）；Zf 模块为本仓库独立实现（本仓库不含上游固件补丁数据）。
+- `zf-vpmods` 的功能与补丁集参考 [QHXWL/zf-mods](https://github.com/QHXWL/zf-mods) v0.5.8-beta2（GPL-3.0，main commit `1539d147…`）的 Video + Photo（mask03：base-essentials + photo-shooting + video-log）；由 native v4 模块 `zfvpmods.wlm` 启动后流式读取 3 个 FNOR 覆盖包并在内存/页表应用（不改写闪存、不刷写固件）；3 个 `.nor` 的 payload 含 Nikon EG 派生字节（见上方例外说明）。
 - Fenestra v1.0 Zf 基线：tag `v1.0.0-zf-c301`。
 - `zf-dx-fx` 的功能语义参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/dx-fx`（main commit `6cd9846e…`，GPL-3.0-only）。
 - `zf-filmsim-hdf` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/filmsim-hdf`（main commit `6cd9846e…`，GPL-3.0-only）。

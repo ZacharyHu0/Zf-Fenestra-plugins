@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.wlm binary
 *.png binary
+*.nor binary
+*.jpg binary
