@@ -1,7 +1,7 @@
 # zf-more-ctrl diag1 — 移植与诊断报告（2027-01-01）
 
-> 本报告记录 zf-more-ctrl 插件线的移植背景、当前诊断构建、已观察到的真机问题和离线时序调查。
-> **当前结论：不是稳定功能包；已知问题未解决，仅供诊断采集。** 详细边界见 [README.md](README.md) 与 [RUNBOOK.md](RUNBOOK.md)。
+> 本报告记录 zf-more-ctrl 三合一 WLM（Shutter Shield + QWERTY keyboard + Delete button）插件线的移植背景、当前诊断构建、已观察到的真机问题和离线时序调查。
+> **当前结论：不是稳定功能包；已知问题未解决，仅供诊断采集与协作排查。** 详细边界见 [README.md](README.md)、[RUNBOOK.md](RUNBOOK.md) 与 [COLLABORATION.md](COLLABORATION.md)。
 
 ## 1. 目标与来源
 
@@ -114,6 +114,8 @@
 6. QWERTY / Delete 在本构建未重验；Delete 功能无完整真机验收。
 7. 与其它 zf-mods 框架插件/zf-vpmods 的冲突未解决（当前明确要求不能同卡）。
 8. 本诊断构建尚未真机验证。
+
+> 对应的协作任务、代码入口与构建/QEMU 复跑边界见 [COLLABORATION.md](COLLABORATION.md) §4、§6。
 
 ## 8. 证据索引
 

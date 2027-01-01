@@ -1,10 +1,23 @@
-# zf-more-ctrl diag1（2027-01-01）— entry 快照诊断构建（实验性草案）
+# zf-more-ctrl diag1（2027-01-01）— 三合一 WLM 协作草案 / entry 快照诊断构建
+
+> **协作目标**：把 **Shutter Shield（42-shutter-shield）+ QWERTY keyboard（43-qwerty-keyboard）+ Delete button（36-delete-button）** 合并为一个 Fenestra v1.0 native v4 WLM 插件 `zf-more-ctrl.wlm`。本 PR 当前提交的是 **diag1 诊断构建，不是最终三合一交付件**；欢迎协作者按 [COLLABORATION.md](COLLABORATION.md) 一起定位问题、补功能和验证。
 
 **卡文件**：`zf-more-ctrl.wlm`（85,016 B，SHA-256 `82a47fd7701e5566e67ed4ed36f1ce8ebde85157f6b828087aafd5d95ee72ba3`，目标 **Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01**）
 成品位置：[`../../dist/zf-more-ctrl/zf-more-ctrl.wlm`](../../dist/zf-more-ctrl/zf-more-ctrl.wlm) → 复制到卡 `A:\FENESTRA\zf-more-ctrl.wlm`（不要改名；模块 id `zf-more-ctrl` 由文件名派生；卡必须 **exFAT**）
-**状态**：**DIAGNOSTIC DRAFT — 真机问题未解决，仅用于采集入口快照，不建议日常启用**。本构建只有 QEMU 页面验证；未在本构建上做真机验证。
+**状态**：**DIAGNOSTIC DRAFT（三合一 WLM 协作中）— 真机问题未解决，仅用于采集入口快照，不建议日常启用**。本构建只有 QEMU 页面验证；未在本构建上做真机验证。
 
 > 本构建基于 v5-minus-42 隔离构建（303 条 strict 记录，33,814 B；移除了 42-shutter-shield 的 18 条运行时记录），只新增 4 个入口只读快照并显示在插件页；**不改变补丁表与应用逻辑**。插件页标题为 `ZF More Ctrl diag1`（Version 行仍为 `zf-more-ctrl 1.0.0`）。
+
+## 三块功能当前状态（摘要）
+
+| 功能 | 当前状态 |
+| --- | --- |
+| Delete button（36） | 补丁记录已包含；未完成 UI/行为验收，本构建未重验 |
+| QWERTY keyboard（43） | 补丁记录已包含（6 条 / 237 B）；本构建未重验 |
+| Shutter Shield（42） | 18 条运行时记录已移除；开关仅写设置 cell，**无快门动作** |
+| 共享菜单框架（30-menus / 28-localization / 31-settings） | 已包含；与 zf-vpmods 等不能同卡 |
+
+详细协作任务、代码入口、构建与 QEMU 复跑边界见 [COLLABORATION.md](COLLABORATION.md)。
 
 ## 已知问题（先读）
 
@@ -41,7 +54,7 @@
 
 ## 使用与回填
 
-按 [RUNBOOK.md](RUNBOOK.md) 操作：必须备份卡、确认 exFAT、确认卡上无其它 zf-mods 框架插件；出现卡死/超过 30 s 不恢复时拔电池并移除 wlm 回滚。请回填 A/B 两态的完整页面（含滚动后的 E 行）、开关机现象与耗时。
+按 [RUNBOOK.md](RUNBOOK.md) 操作：必须备份卡、确认 exFAT、确认卡上无其它 zf-mods 框架插件；出现卡死/超过 30 s 不恢复时拔电池并移除 wlm 回滚。请回填 A/B 两态的完整页面（含滚动后的 E 行）、开关机现象与耗时。协作任务与排查入口见 [COLLABORATION.md](COLLABORATION.md)。
 
 ## 实现与证据
 

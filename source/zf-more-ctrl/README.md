@@ -1,9 +1,9 @@
 # zf-more-ctrl — source / build / verify / evidence
 
-Fenestra v1.0（Zf C3.01）native v4 插件 **zf-more-ctrl** 的 entry 快照诊断构建（diag1，2027-01-01）源码与收据。
-文档见 [`doc/zf-more-ctrl/`](../../doc/zf-more-ctrl/README.md)；成品见 [`dist/zf-more-ctrl/zf-more-ctrl.wlm`](../../dist/zf-more-ctrl/zf-more-ctrl.wlm)。
+Fenestra v1.0（Zf C3.01）native v4 插件 **zf-more-ctrl** 的三合一 WLM 协作基线——当前为 entry 快照诊断构建（diag1，2027-01-01）源码与收据。
+文档见 [`doc/zf-more-ctrl/`](../../doc/zf-more-ctrl/README.md)；协作目标与任务见 [`doc/zf-more-ctrl/COLLABORATION.md`](../../doc/zf-more-ctrl/COLLABORATION.md)；成品见 [`dist/zf-more-ctrl/zf-more-ctrl.wlm`](../../dist/zf-more-ctrl/zf-more-ctrl.wlm)。
 
-> **状态：DIAGNOSTIC DRAFT — 真机问题未解决，本构建只在 QEMU 验证页面。** 详见 doc 的已知问题；不要在日常使用。
+> **状态：DIAGNOSTIC DRAFT / 三合一 WLM 协作中 — 真机问题未解决，本构建只在 QEMU 验证页面。** 详见 doc 的已知问题；不要在日常使用。
 
 ## 目录
 
@@ -28,6 +28,11 @@ source/zf-more-ctrl/
 ## 构建（离线）
 
 需要：Python 3、LLVM（`llvm-readelf`/`llvm-nm`/`llvm-objdump`）、Fenestra v1.0 源码树（包含 `host/build_sdk_module.py`）。
+
+复现前提（重要）：
+- 仓库**不包含** Fenestra 源码；`--fenestra-src` 必须指向 Fenestra v1.0 源码树 tag `v1.0.0-zf-c301`、commit `be60ed0cbd80f2053021be73543f084c648e437e`。
+- 仓库**不包含** QEMU 可执行文件、EG/固件镜像、虚拟卡构建脚本或菜单驱动脚本；只保存了一次 QEMU 结果收据与截图，不能一键复跑 QEMU。
+- 构建与校验实测结果记录在 `evidence/build_receipt.json`、`evidence/verify_receipt.json`；若在其他主机/工具链重建导致 WLM SHA-256 变化，请一并附上收据与工具链版本。
 
 ```sh
 python source/zf-more-ctrl/tools/build.py \

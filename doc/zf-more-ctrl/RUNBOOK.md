@@ -1,6 +1,6 @@
-# zf-more-ctrl diag1 — 上机 / 回填 RUNBOOK（诊断草案）
+# zf-more-ctrl diag1 — 上机 / 回填 RUNBOOK（三合一 WLM 协作草案）
 
-> 状态：**DIAGNOSTIC DRAFT**。本构建只用于采集入口快照与复现 A/B 状态；真机问题未解决，不建议日常启用。只改内存/页表，不刷固件、不改内部 NVM。
+> 状态：**DIAGNOSTIC DRAFT / 协作中**。`dist` 当前是 diag1 诊断构建，不是最终三合一 WLM（Shutter Shield + QWERTY keyboard + Delete button）交付件；本 RUNBOOK 只用于采集入口快照与复现 A/B 状态。只改内存/页表，不刷固件、不改内部 NVM。协作目标与任务见 [COLLABORATION.md](COLLABORATION.md)。
 
 ## 一、需要哪些文件
 
@@ -56,3 +56,5 @@
 1. 尽可能正常关机；若关机无响应，拔电池恢复。
 2. 取卡；删除或改名 `A:\FENESTRA\zf-more-ctrl.wlm`（例如 `.disabled`），保留其它 Fenestra 基础文件。
 3. 重新开机；本模块不刷固件、不改内部 NVM，移除后重启即恢复。
+
+> 如果是为了协助三合一构建，请先读 [COLLABORATION.md](COLLABORATION.md) §4 的任务清单；真机数据回填格式以本文件 §4 为准。
