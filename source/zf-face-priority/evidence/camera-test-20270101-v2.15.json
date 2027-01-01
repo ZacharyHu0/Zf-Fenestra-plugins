@@ -29,7 +29,7 @@
       "reid_diag": "c68 x0 f0 b83.5",
       "inj_diag_v2_15": "k0 i0 r5",
       "white_box": "not part of priority proof",
-      "decoded": "68/196 matches; w9 ALREADY_PRIMARY gid2; no injection (i0); r5 = last evaluated target had no active HeadInd"
+      "decoded": "ticks 68 / matches 58 (~85% of ticks) / select_calls 196 / applied 0 / w9 ALREADY_PRIMARY gid2; no injection (i0); r5 = last evaluated target had no active HeadInd"
     },
     {
       "stage": "P2",
@@ -42,7 +42,7 @@
       "reid_diag": "c270 x0 f0 b88.0",
       "inj_diag_v2_15": "k1 i314 r2",
       "white_box": "VIP (user-confirmed: white box/focus moved to VIP)",
-      "decoded": "i314 = 314 injections passed every gate and post-write readback; last menu snapshot w13/r2/k1 is stale state when menu opened, not fresh-frame w9/w10; strong support consistent with v2.15 design, not proof that every native cmd6 selects VIP"
+      "decoded": "ticks 154 / matches 83 / select_calls 443 / applied 0; i314 = 314 injections passed every gate and post-write readback; last menu snapshot w13/r2/k1 is stale state when menu opened, not fresh-frame w9/w10; strong support consistent with v2.15 design, not proof that every native cmd6 selects VIP"
     },
     {
       "stage": "P3",
