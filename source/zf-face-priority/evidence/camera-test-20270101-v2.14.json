@@ -1,0 +1,38 @@
+{
+  "schema": "zf-faceprio-camera-test/v1",
+  "date": "2027-01-01",
+  "version_tested": "2.14",
+  "reporter": "user-reported camera test (not measured by an agent)",
+  "environment": {
+    "mode": "Registered VIP",
+    "sensitivity": "Loose",
+    "registered_faces": "1/8 (gallery OK)",
+    "blue_box": "Off"
+  },
+  "view_face": "confirmed working and persists across reboot (v2.13 thumbnail fix; re-confirmed in v2.14)",
+  "scenes": [
+    {
+      "scene": "VIP + at least one other person",
+      "firmware_bridge": "t65m42s20a0w8g3-c1",
+      "white_box": "other person",
+      "decoded": "65 ticks / 42 matches (65%) / 20 REQ_SELECT / a0 / w8 NO_TARGET; target gid3 absent from 1-entry SelectionList (g3-)"
+    },
+    {
+      "scene": "VIP absent, multiple other people",
+      "firmware_bridge": "t197m2s275a0w13e50",
+      "white_box": "other person",
+      "decoded": "2/197 matches (1%); last result w13 REID_STALE age 50"
+    },
+    {
+      "scene": "VIP alone",
+      "firmware_bridge": "t68m67s139a0w9g4",
+      "white_box": "VIP",
+      "decoded": "67/68 matches; w9 ALREADY_PRIMARY gid4 (expected)"
+    }
+  ],
+  "reid_diag": {
+    "line": "c0 x0 f0 b-",
+    "timing_answer": "read after three scenes without changing Mode",
+    "note": "Source analysis: c/x/f/b and t/m accumulate in the same REID loop and reset together on Mode change; matches=42 requires attempts>0, so c0 with t65m42 cannot come from the same accumulation window. Cause unresolved; next camera round should read bridge / REID diag / INJ diag back-to-back without changing Mode."
+  }
+}

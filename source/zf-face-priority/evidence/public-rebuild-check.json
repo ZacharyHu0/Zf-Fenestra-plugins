@@ -1,0 +1,36 @@
+{
+  "schema": "zf-faceprio-public-rebuild-check/v1",
+  "date": "2027-01-01",
+  "result": "PASS",
+  "version": "2.16.0",
+  "public_source": "source/zf-face-priority/src (LF-normalized, 80 files)",
+  "build_command": "python source/zf-face-priority/tools/build_plugin.py --fenestra-src <Fenestra v1.0.0-zf-c301 checkout> --output <build dir> --version 2.16.0 --overwrite",
+  "wlm_bytes": 128024,
+  "wlm_sha256": "9a123e3b7c7f5951dfc89780aad6f1ef2e1f806b40fcfe95b463561dc6ca8b5e",
+  "module_elf_bytes": 161992,
+  "module_elf_sha256": "fcef092821a207a89836f480ceb559de02901d8a477f782bcb524abe719125ae",
+  "dist_matches_rebuild": true,
+  "matches_local_v2_16_wlm": true,
+  "host_tests_from_public_lf_source": {
+    "file": "evidence/host-tests.txt",
+    "checks": 21784,
+    "tests": 26,
+    "failed": 0
+  },
+  "aarch64_compile": {
+    "file": "evidence/a64-compile.txt",
+    "files": 11,
+    "warnings": 0
+  },
+  "ui_harness": {
+    "file": "evidence/ui-harness.txt",
+    "result": "PASS: core 16 controls no pager, View face page slot 14; module put_all_controls row5=[1/8 (gallery OK)], row107=[k0i314r0x15h2s7]; v2.15 comparator reproduces [Standard1/8 (gallery OK)] and [k0 i314 r0]"
+  },
+  "tools_sha256": {
+    "tools/build_plugin.py": "f8983892b5c71f09952b070b12ac21a5c367c54f92c63121fbf746c6214838bf",
+    "tools/host_neon_stubs.c": "b28919d8b025e7bcf8169b8ad7171c1360eeb7808d59f863b7751194e47fda3f",
+    "tools/host_test.c": "09e8b3a1a9b309c7ac51370c27d1c63f038d1862fa3c9b9c405983e46720de1d",
+    "tools/run_host_tests.py": "87fa82549d39fa9fdd77944a5692e4e7be273b9d21acb9b7cfaf9a9bef24d752"
+  },
+  "note": "LF-normalized public source rebuild produces a byte-identical faceprio.wlm (same SHA-256) and ELF as the local v2.16 build; host tests pass from the LF snapshot and tools include updated host_test.c."
+}

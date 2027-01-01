@@ -1,0 +1,27 @@
+PASS crc32
+PASS cfg_codec
+PASS cfg_slot_paths
+PASS gallery_v2
+PASS vault
+PASS model_probe
+PASS p0_fsm
+PASS bridge_mode_predicate
+PASS bridge_caller_gate
+PASS bridge_policy
+PASS bridge_dispatch
+PASS bridge_gid_policy
+PASS bridge_reid_dispatch
+PASS bridge_select_diag
+PASS bridge_inject
+PASS reid_diag_stats
+PASS bridge_db_ptr_windows
+PASS bridge_record_table
+PASS box_scene
+PASS card_io_chunks
+PASS frame_snapshot
+PASS reid_tick
+PASS face_gallery_a1a
+PASS face_engine_a1a
+PASS face_img_format
+PASS face_img_pack
+checks=21784 tests=26 failed=0
