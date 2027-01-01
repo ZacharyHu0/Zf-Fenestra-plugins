@@ -1,0 +1,111 @@
+{
+  "status": "PASS_QEMU_DEVICE_PENDING_V2_BYTES",
+  "date": "2027-01-01",
+  "version": "v2",
+  "candidate": {
+    "module_id": "zf-shutter",
+    "file": "zf-shutter.wlm",
+    "root_page_title": "zf shutter count",
+    "bytes": 3368,
+    "sha256": "b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e",
+    "preflight": {
+      "package_bytes": 3368,
+      "image_bytes": 16184,
+      "entry_offset": 4848,
+      "segments": 4,
+      "relocations": 0,
+      "required": 4128768,
+      "optional": 0,
+      "header_bytes": 128,
+      "header_flags": 0,
+      "entry_abi": 2,
+      "native_stack_bytes": 0,
+      "user_stack_bytes": 0,
+      "period_ms": 33,
+      "budget_ms": 100,
+      "init_array_offset": 0,
+      "init_array_count": 0,
+      "lifecycle_tier": 0,
+      "lifecycle_tier_name": "resident",
+      "trigger_mask": 0
+    }
+  },
+  "changes_from_v1": [
+    "UI reduced to three rows: Total (0x4805) / Mechanical (0x4804) / Electronic (Total - Mechanical).",
+    "Removed DIALOG controls 'Shutter count details' and 'v4 native diagnostics' entirely.",
+    "All three rows are ACTION controls; OK on any row triggers an immediate re-read.",
+    "Electronic shows n/a when either side is invalid or Mechanical > Total."
+  ],
+  "device_reference": {
+    "date": "2027-01-01",
+    "reference_photo": "DSC_2372.JPG",
+    "reference_photo_exif_parsed_locally": {
+      "MakerNote_0x00A7_ShutterCount": 95422,
+      "MakerNote_0x0037_MechanicalShutterCount": 70532
+    },
+    "user_reported_numbers": {
+      "total": 95422,
+      "mechanical": 70532
+    },
+    "caveat": "The user's two numbers equal the reference photo EXIF values; the transcript does not establish whether they came from the plugin page or from the photo EXIF (v1 showed the 0x4804 value only inside the details dialog). Therefore plugin on-camera reads of 0x4805=95422 / 0x4804=70532 are NOT formally confirmed; v2 readback closes 0x4805<->0x00A7 and 0x4804<->0x0037.",
+    "static_note": "0x4805 <-> EXIF 0x00A7 has the static chain in docs/01. No static writer for EXIF 0x0037 was found in the kind-4 EXIF tables (0x43ea2348 / 0x43ea0650), so 0x4804 <-> 0x0037 rests on the matching numbers only."
+  },
+  "source_feature": {
+    "repo": "https://github.com/BCLWC/Z502-Patch",
+    "feature": "On-Camera Real Shutter Count (fwver)",
+    "ported_form": "Fenestra v1.0 native v4 WLM plugin page under Setup -> WonderLantern -> zf-shutter"
+  },
+  "zf_evidence_chain": {
+    "eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
+    "capture_data_getter": "0x40e89f84",
+    "id_total": "0x4805",
+    "id_mechanical": "0x4804",
+    "cell_4805": "0xa03e58e40",
+    "cell_4804": "0xa03e58e3c",
+    "getter_return_semantics": "FUN_40e89f84 calls FUN_40ee8958(1,...) which returns true unconditionally in the mode-1 branch, so its 0x80000000 fallback is unreachable; a lookup miss in FUN_40fdbc88 yields 0 (indistinguishable from a real zero). 0x80000000 is only handled when the cell itself holds it (the n/a QEMU test poked cell 0xa03e58e40 with 0x80000000).",
+    "eg_variants_checked": [
+      "stock C3.01 (0b536313)",
+      "link84-gate",
+      "link84g-imenu3"
+    ]
+  },
+  "qemu": {
+    "version": "10.2.4 (v10.2.4-dirty)",
+    "binary_sha256": "3cd52d0e2a75d357eeff9f89e0351be87b882a1a590560c0a2eed14fdc8b5d54",
+    "machine": "nikon-zf",
+    "inputs": {
+      "bios.eg.bin": "08ff02279150b0e864a180af99a06181cd7555b979ebe96a810152ebfc22ff09",
+      "BOOT.BIN": "7be81ff055c0ba41dc7362a5cf422750b2d689ae84a74832b9465875501e3540",
+      "P_6891ED.BIN": "6d0f912165dca3d98ad333a53fca1b95256f22c2e03ac8e05dc4c323aaea2377"
+    },
+    "module_sha256_in_run": "b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e"
+  },
+  "verified": [
+    "Fenestra v1.0 Core loaded v2 zf-shutter.wlm (module_base 0xa1728c000); one owned RTOS task ran; ui_error=0.",
+    "WonderLantern lists zf-shutter; page title renders fully as 'zf shutter count'; page shows exactly three rows: Total / Mechanical / Electronic (+ Back), no DIALOG rows.",
+    "Fixture values via stock getter: Total 94262 (0x4805), Mechanical 69845 (0x4804), Electronic 24417 (94262-69845).",
+    "GDB poke cell 0xa03e58e40 (total) 94262->95000: page showed Total 95000 / Mechanical 69845 / Electronic 25155 within 2.5 s.",
+    "GDB poke cell 0xa03e58e3c (mechanical) 69845->70000: page showed Total 95000 / Mechanical 70000 / Electronic 25000 within 2.5 s.",
+    "GDB poke cell 0xa03e58e40 to 0x80000000: page showed Total n/a / Mechanical 70000 / Electronic n/a.",
+    "GDB restore both cells: page showed Total 94262 / Mechanical 69845 / Electronic 24417; end state total=94262 mech=69845 total_ok=1 mech_ok=1 ui_pending=0 ui_error=0."
+  ],
+  "qemu_limits": [
+    "QEMU snor fixture supplies the capture-data cells (0x4805=94262, 0x4804=69845); the real shutter-release increment path (0x40f4c7e8) was not exercised in QEMU.",
+    "v2 bytes are QEMU-verified only; physical-device readback of v2 (expected 95422 / 70532 / 24890) is pending and is also what closes the 0x4805/0x4804 tag mapping.",
+    "QEMU runner lives in tmp/zf-shutter-qemu/run_qemu.py (copy at plugin/zf-shutter-count/tools/qemu_runner.py) and needs the private runtime assets under tmp/zf-shutter-qemu/runtime/."
+  ],
+  "evidence": {
+    "screenshots": [
+      "setup.png",
+      "wl_list.png",
+      "page.png",
+      "after_poke_total_95000.png",
+      "after_poke_mech_70000.png",
+      "after_poke_invalid.png",
+      "after_poke_restore.png"
+    ],
+    "qemu_report": "qemu-report.json",
+    "module_json": "module.json",
+    "module_elf": "module.elf"
+  }
+}

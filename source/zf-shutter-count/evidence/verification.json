@@ -1,0 +1,70 @@
+{
+  "status": "PASS_QEMU_DEVICE_CONFIRMED",
+  "date": "2027-01-01",
+  "version": "v3",
+  "candidate": {
+    "module_id": "zf-shutter-count",
+    "file": "zf-shutter-count.wlm",
+    "root_page_title": "zf shutter count",
+    "bytes": 3368,
+    "sha256": "b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e",
+    "preflight": {
+      "package_bytes": 3368,
+      "image_bytes": 16184,
+      "entry_offset": 4848,
+      "segments": 4,
+      "relocations": 0,
+      "required": 4128768,
+      "optional": 0,
+      "header_bytes": 128,
+      "header_flags": 0,
+      "entry_abi": 2,
+      "native_stack_bytes": 0,
+      "user_stack_bytes": 0,
+      "period_ms": 33,
+      "budget_ms": 100,
+      "init_array_offset": 0,
+      "init_array_count": 0,
+      "lifecycle_tier": 0,
+      "lifecycle_tier_name": "resident",
+      "trigger_mask": 0
+    }
+  },
+  "device_confirmed": {
+    "date": "2027-01-01",
+    "user_report": "插件实测可用",
+    "tested_build": "v2 three-row build, bytes identical to v3 (sha256 b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e); v2 card filename was zf-shutter.wlm",
+    "v3_change": "renamed only: card file zf-shutter.wlm -> zf-shutter-count.wlm, so module id and WonderLantern module-list entry become zf-shutter-count; WLM bytes unchanged (same sha256)"
+  },
+  "changes_from_v2": [
+    "Plugin file name zf-shutter.wlm -> zf-shutter-count.wlm (module id derived from file name: zf-shutter-count).",
+    "WonderLantern list entry / Modules list name: zf-shutter -> zf-shutter-count.",
+    "WLM bytes unchanged (sha256 b4d11dbc...020efe0e); page title and three rows unchanged."
+  ],
+  "qemu": {
+    "version": "10.2.4 (v10.2.4-dirty)",
+    "binary_sha256": "3cd52d0e2a75d357eeff9f89e0351be87b882a1a590560c0a2eed14fdc8b5d54",
+    "machine": "nikon-zf",
+    "module_sha256_in_run": "b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e"
+  },
+  "verified": [
+    "Fenestra v1.0 Core loaded zf-shutter-count.wlm (file name / id zf-shutter-count) successfully: module_base 0xa1728c000, module_sha256 b4d11dbc...020efe0e.",
+    "WonderLantern list shows the entry 'zf-shutter-count' (wl_list.png).",
+    "Page title still 'zf shutter count'; rows Total 94262 / Mechanical 69845 / Electronic 24417 with fixture values; no DIALOG rows.",
+    "End state: total=94262 mech=69845 total_ok=1 mech_ok=1 ui_pending=0 ui_error=0."
+  ],
+  "qemu_limits": [
+    "QEMU snor fixture supplies the capture-data cells (0x4805=94262, 0x4804=69845); no dynamic poke was repeated in this rename-only run (v2 evidence covers the dynamic pokes for the identical bytes).",
+    "v3 is a rename of the device-confirmed v2 bytes; the on-camera display of the new list name zf-shutter-count is expected from the QEMU result but not separately read back from a camera."
+  ],
+  "evidence": {
+    "screenshots": [
+      "setup.png",
+      "wl_list.png",
+      "page.png"
+    ],
+    "qemu_report": "qemu-report.json",
+    "module_json": "module.json",
+    "module_elf": "module.elf"
+  }
+}

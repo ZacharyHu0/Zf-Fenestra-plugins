@@ -1,0 +1,63 @@
+{
+  "name": "v2clean",
+  "qemu": "/home/zihao/zf-qemu/.cache/build-evf/qemu-system-aarch64",
+  "module": "/mnt/c/Users/Hao/Documents/ChatGPT/nikon firmware/plugin/zf-shutter-count/build/zf-shutter/zf-shutter.wlm",
+  "module_sha256": "b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e",
+  "desired": 3,
+  "pokes": [
+    {
+      "addr": "0xa03e58e40",
+      "data": "18730100",
+      "reply": "OK"
+    },
+    {
+      "addr": "0xa03e58e3c",
+      "data": "70110100",
+      "reply": "OK"
+    },
+    {
+      "addr": "0xa03e58e40",
+      "data": "00000080",
+      "reply": "OK"
+    },
+    {
+      "addr": "0xa03e58e40",
+      "data": "36700100",
+      "reply": "OK"
+    },
+    {
+      "addr": "0xa03e58e3c",
+      "data": "d5100100",
+      "reply": "OK"
+    }
+  ],
+  "shots": [
+    "setup",
+    "wl_list",
+    "page",
+    "after_poke_total_95000",
+    "after_poke_mech_70000",
+    "after_poke_invalid",
+    "after_poke_restore"
+  ],
+  "threads": [
+    "p01.01",
+    "p01.02",
+    "p01.03",
+    "p01.04"
+  ],
+  "state": {
+    "thread": "p01.01",
+    "module_base": "0xa1728c000",
+    "fields": {
+      "total": 94262,
+      "mech": 69845,
+      "total_ok": 1,
+      "mech_ok": 1,
+      "ui_pending": 0,
+      "ui_error": 0
+    },
+    "ctrl_title": "",
+    "g_ctrl_id": 4
+  }
+}

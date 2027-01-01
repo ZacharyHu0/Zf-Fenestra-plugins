@@ -1,0 +1,2 @@
+b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e *zf-shutter-count.wlm
+8817d8afa3dd033716ac50d1bbca048c47665cc308873f1321c04e6d966f88cd *VERSION.txt

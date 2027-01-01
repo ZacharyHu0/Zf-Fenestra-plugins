@@ -23,6 +23,7 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-filmsim-hdf` | v12（2027-01-01；native v4） | FilmSim HDF / Nikon Zf 胶片颗粒（3 风格光学 HDF Weak/Medium/Strong × Standard/Black Mist/White Mist；Grain 强度 1–6 × Size Small/Medium/Large × Zf Exact/Sharp；处理主图与嵌入预览，三预览由处理后主图面积平均下采样生成；菜单根标题 `zf-filmsim-hdf`，配置 `FILMHDF.CFG`/`ZF_GRAIN.BIN`） | [`zf-filmsim-hdf.wlm`](dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm) | [README](doc/zf-filmsim-hdf/README.md) · [RUNBOOK](doc/zf-filmsim-hdf/RUNBOOK.md) · [报告](doc/zf-filmsim-hdf/01-port-report.md) · [v12 报告](doc/zf-filmsim-hdf/06-v12-preview-at-main-gate.md) | [source](source/zf-filmsim-hdf/README.md) | **真机确认可用（2027-01-01 用户回报：预览与主图颗粒/观感一致）；已知限制：拍后处理期间无法打开图库、快连拍可能漏处理部分图像** |
 | `zf-filmsim-hdf` | v12（2027-01-01；native v4） | FilmSim HDF / Nikon Zf 胶片颗粒（3 风格光学 HDF Weak/Medium/Strong × Standard/Black Mist/White Mist；Grain 强度 1–6 × Size Small/Medium/Large × Zf Exact/Sharp；处理主图与嵌入预览，三预览由处理后主图面积平均下采样生成；菜单根标题 `zf-filmsim-hdf`，配置 `FILMHDF.CFG`/`ZF_GRAIN.BIN`） | [`zf-filmsim-hdf.wlm`](dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm) | [README](doc/zf-filmsim-hdf/README.md) · [RUNBOOK](doc/zf-filmsim-hdf/RUNBOOK.md) · [报告](doc/zf-filmsim-hdf/01-port-report.md) · [v12 报告](doc/zf-filmsim-hdf/06-v12-preview-at-main-gate.md) | [source](source/zf-filmsim-hdf/README.md) | **真机确认可用（2027-01-01 用户回报：预览与主图颗粒/观感一致）；已知限制：拍后处理期间无法打开图库、快连拍可能漏处理部分图像** |
 | `zf-ai-af` | v12（2027-01-01；native v4） | AI AF Strategy v1（SubjectPolicy commit + Hook B1；可选会话级 L4 AF Writeback 默认 Off；v12 移除 Wave 2 AI Eye 与 Core 2 HD Sub-NPU 两行及对应功能；页面根行 + 10 行） | [`zf-ai-af.wlm`](dist/zf-ai-af/zf-ai-af.wlm) | [README](doc/zf-ai-af/README.md) · [RUNBOOK](doc/zf-ai-af/RUNBOOK.md) · [报告](doc/zf-ai-af/01-port-report.md) | [source](source/zf-ai-af/README.md) | **2027-01-01 用户真机回报确认（L4 Off/On 路径、重启回 SP+B1、页面无 Wave2/Core2 两行；同场景稳定性明显提高）；L4 逐帧几何/长时稳定性未验证** |
+| `zf-shutter-count` | v3（2027-01-01；native v4） | 机内实时快门次数显示（WonderLantern 插件页标题 `zf shutter count`：Total 总快门数 / Mechanical 机械快门数 / Electronic = Total − Mechanical；数据取相机 CaptureData 0x4805/0x4804，与照片 EXIF 0x00A7/0x0037 同源；卡文件 `zf-shutter-count.wlm`，列表条目 `zf-shutter-count`） | [`zf-shutter-count.wlm`](dist/zf-shutter-count/zf-shutter-count.wlm) | [README](doc/zf-shutter-count/README.md) · [RUNBOOK](doc/zf-shutter-count/RUNBOOK.md) · [报告](doc/zf-shutter-count/01-port-report.md) | [source](source/zf-shutter-count/README.md) | **真机实测可用（2027-01-01 用户回报）** |
 
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
 
@@ -33,6 +34,7 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 - `zf-filmsim-hdf`：`dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm`（186,316 B，SHA-256 `bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c`；native v4；主图 HDF + full-res Zf Exact Grain，三嵌入预览由处理后主图面积平均缩小生成（v12：主图门即写预览+预览门快照/补齐）；真机确认可用，已知限制见 `doc/zf-filmsim-hdf/README.md`）
 - `zf-filmsim-hdf`：`dist/zf-filmsim-hdf/zf-filmsim-hdf.wlm`（186,316 B，SHA-256 `bc7741ca41f60a07a7bdf8019a18038060e456ae04531ffbecc1684d876e070c`；native v4；主图 HDF + full-res Zf Exact Grain，三嵌入预览由处理后主图面积平均缩小生成（v12：主图门即写预览+预览门快照/补齐）；真机确认可用，已知限制见 `doc/zf-filmsim-hdf/README.md`）
 - `zf-ai-af`：`dist/zf-ai-af/zf-ai-af.wlm`（117,411 B，SHA-256 `4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165`；native v4，`optional=0` 纯标量；SubjectPolicy commit + Hook B1 + 会话级默认 Off 的 L4 AF Writeback；v12 移除 Wave2/Core2；2027-01-01 用户真机回报确认，已知限制见 `doc/zf-ai-af/README.md`）
+- `zf-shutter-count`：`dist/zf-shutter-count/zf-shutter-count.wlm`（3,368 B，SHA-256 `b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e`；native v4；三行 Total / Mechanical / Electronic；真机实测可用 2027-01-01 用户回报，v3 与实测 v2 同字节、仅文件名/模块 id/列表名改为 `zf-shutter-count`）
 
 ## 目录结构
 
@@ -74,6 +76,7 @@ Zf-Fenestra-plugins/
 - `zf-filmsim-hdf` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/filmsim-hdf`（main commit `6cd9846e…`，GPL-3.0-only）。
 - `zf-filmsim-hdf` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/filmsim-hdf`（main commit `6cd9846e…`，GPL-3.0-only）。
 - `zf-ai-af` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/ai-af`（main commit `6cd9846e854aca7760653dfca06279d20bd9af1d`，GPL-3.0-only）；v12 已停止接入并放弃 Wave 2 AI Eye / Core 2 HD Sub-NPU 功能，vendored 源文件仅保留 provenance、不编译。
+- `zf-shutter-count` 的功能参照 [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) 的 *On-Camera Real Shutter Count (fwver)*（GPL-3.0；仅功能与思路参照，Zf 模块为本仓库独立实现）。
 
 
 ## 许可

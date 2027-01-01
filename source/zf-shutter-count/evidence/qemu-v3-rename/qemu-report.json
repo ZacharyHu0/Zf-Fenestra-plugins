@@ -1,0 +1,32 @@
+{
+  "name": "v3rename",
+  "qemu": "/home/zihao/zf-qemu/.cache/build-evf/qemu-system-aarch64",
+  "module": "/mnt/c/Users/Hao/Documents/ChatGPT/nikon firmware/plugin/zf-shutter-count/build/zf-shutter-count/zf-shutter-count.wlm",
+  "module_sha256": "b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e",
+  "desired": 3,
+  "shots": [
+    "setup",
+    "wl_list",
+    "page"
+  ],
+  "threads": [
+    "p01.01",
+    "p01.02",
+    "p01.03",
+    "p01.04"
+  ],
+  "state": {
+    "thread": "p01.01",
+    "module_base": "0xa1728c000",
+    "fields": {
+      "total": 94262,
+      "mech": 69845,
+      "total_ok": 1,
+      "mech_ok": 1,
+      "ui_pending": 0,
+      "ui_error": 0
+    },
+    "ctrl_title": "",
+    "g_ctrl_id": 4
+  }
+}

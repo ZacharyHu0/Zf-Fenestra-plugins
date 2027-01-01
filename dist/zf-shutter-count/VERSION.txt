@@ -1,0 +1,14 @@
+zf-shutter-count v3 (2027-01-01)
+plugin_id: zf-shutter-count
+dist_path: dist/zf-shutter-count/zf-shutter-count.wlm
+doc_path: doc/zf-shutter-count/README.md
+source_path: source/zf-shutter-count
+card_path_on_camera: A:\FENESTRA\zf-shutter-count.wlm
+root_page_title: zf shutter count
+wlm_bytes: 3368
+wlm_sha256: b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e (tarball sha256 bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b)
+status: DEVICE CONFIRMED - user report 2027-01-01 (three-row shutter-count page works on Nikon Zf C3.01); v3 WLM is byte-identical to the confirmed v2 WLM (same sha256) - only card filename / module id / menu list name changed to zf-shutter-count; QEMU re-verified list entry 'zf-shutter-count' + page rows
+device_confirmed: user 2027-01-01 report for the three-row v2 build (sha256 b4d11dbc2cbe864601f5fbbe16b45a5ecaf6ad50577411372609a3b6020efe0e)
+supersedes: zf-shutter v2 (old filename zf-shutter.wlm, same bytes); zf-shutter v1 (sha256 c77e5f2d906bd542396af78607e850e415b5c326828c9fa8a28c4a42e9248238)
