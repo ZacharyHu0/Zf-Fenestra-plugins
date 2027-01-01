@@ -10,7 +10,7 @@
 
 ## 当前迭代
 
-- 版本：**v12**（2027-01-01；插件版本 SemVer 2.0.6）
+- 版本：**v12**（2027-01-01；WLM build version 1.0.0，见 `evidence/build_receipt.json` 中的 `--version 1.0.0` 与 `tools/build_plugin.py` 默认值）
 - 交付件：`dist/zf-ai-af/zf-ai-af.wlm`（**117,411 B**，SHA-256 `4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165`）
 - 模块 id / 卡文件：`zf-ai-af` / `A:\FENESTRA\zf-ai-af.wlm`（native v4，entry_abi=2，resident，target `zf-c301`，纯标量，`optional=0`）
 - 目标：Fenestra `v1.0.0-zf-c301`（commit `be60ed0cbd80f2053021be73543f084c648e437e`）；Nikon Zf C3.01（`6891edd2…fe08`）
