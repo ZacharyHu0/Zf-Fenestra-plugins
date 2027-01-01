@@ -1,0 +1,44 @@
+{
+  "schema": "zf-ai-af-public-rebuild/v1",
+  "date": "2027-01-01",
+  "source_root": "source/zf-ai-af",
+  "source_line_endings": "LF (normalized per repository .gitattributes)",
+  "fenestra": {
+    "tag": "v1.0.0-zf-c301",
+    "commit": "be60ed0cbd80f2053021be73543f084c648e437e"
+  },
+  "upstream": {
+    "repo": "https://github.com/YCX81/z8-extended",
+    "commit": "6cd9846e854aca7760653dfca06279d20bd9af1d",
+    "module": "modules/ai-af",
+    "license": "GPL-3.0-only"
+  },
+  "build": {
+    "command_template": "python tools/build_plugin.py --fenestra-src <Fenestra v1.0.0-zf-c301 checkout> --output <build-dir> --overwrite",
+    "built_bytes": 117411,
+    "built_sha256": "4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165",
+    "dist_bytes": 117411,
+    "dist_sha256": "4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165",
+    "byte_identical_to_dist": true
+  },
+  "host_tests": {
+    "assertions": 518,
+    "failures": 0,
+    "result": "PASS"
+  },
+  "offline_verification": {
+    "checks": 13,
+    "failures": [],
+    "instructions": 28401,
+    "text_symbols": 176,
+    "result": "PASS"
+  },
+  "vendor_check": {
+    "files": 45,
+    "sources": 15,
+    "headers": 30,
+    "commit": "6cd9846e854aca7760653dfca06279d20bd9af1d",
+    "result": "PASS"
+  },
+  "note": "Run during publication from the public LF source snapshot; temporary output paths are normalized and not retained."
+}

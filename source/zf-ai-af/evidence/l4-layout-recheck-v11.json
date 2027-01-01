@@ -1,0 +1,161 @@
+{
+  "schema": "zf-ai-af-l4-layout-recheck/v1",
+  "date": "2027-01-01",
+  "eg": {
+    "path": "build/qemu-inputs-20261117/eg-original.bin",
+    "bytes": 79144343,
+    "sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8"
+  },
+  "facts": {
+    "l4_header_va": "0x0A03924640",
+    "l4_staging_va": "0x0A039271A8",
+    "l4_grid_rect_v10_candidate": "0x0A03929D38",
+    "candidate_verdict": "REFUTED_AS_U16_4_GRID_RECT",
+    "why": "0x40E08870..0x40E08888 store 0xFF bytes at 0x0A03929D34/38/3C/40 (4-byte stride), and 0x40E0BF14.. / 0x40E0C0BC.. read those addresses with ldrsb signed-byte loads; not a contiguous u16[4] rectangle.",
+    "frame_id_plus_0x04_evidence": "MEDIUM_STRONG: staging filler copies source+4 to staging+4 (0x40DFFF24/34), 0x2B68 copy goes to L4 hdr; Z8 sync reads hdr+0x04; no direct [x25,#4] read observed in Zf FUN_40e00cc0.",
+    "v11_handling": "pass NULL grid_rect4; DX falls back to coordinate-mismatch heuristic"
+  },
+  "checkpoints": [
+    {
+      "va": "0x40dfff24",
+      "word": "0xb94006a9",
+      "expected": "0xb94006a9",
+      "match": true,
+      "decoded": "ldr w9,[x21,#4] (staging copies source[1] to +4)"
+    },
+    {
+      "va": "0x40dfff34",
+      "word": "0x29002688",
+      "expected": "0x29002688",
+      "match": true,
+      "decoded": "stp w8,w9,[x20] (staging +0/+4)"
+    },
+    {
+      "va": "0x40e0134c",
+      "word": "0xd288c819",
+      "expected": "0xd288c819",
+      "match": true,
+      "decoded": "mov x25,#0x4640 (part 1/4 of 0x0A03924640)"
+    },
+    {
+      "va": "0x40e01350",
+      "word": "0xf2a07259",
+      "expected": "0xf2a07259",
+      "match": true,
+      "decoded": "movk x25,#0x392,lsl #16"
+    },
+    {
+      "va": "0x40e01354",
+      "word": "0xf2c00159",
+      "expected": "0xf2c00159",
+      "match": true,
+      "decoded": "movk x25,#0xa,lsl #32"
+    },
+    {
+      "va": "0x40e01358",
+      "word": "0xf2e00019",
+      "expected": "0xf2e00019",
+      "match": true,
+      "decoded": "movk x25,#0,lsl #48"
+    },
+    {
+      "va": "0x40e031d8",
+      "word": "0x91044329",
+      "expected": "0x91044329",
+      "match": true,
+      "decoded": "add x9,x25,#0x110 (secondary records)"
+    },
+    {
+      "va": "0x40e031e0",
+      "word": "0x8b08212a",
+      "expected": "0x8b08212a",
+      "match": true,
+      "decoded": "add x10,x9,x8,lsl #8 (stride 0x100)"
+    },
+    {
+      "va": "0x40e032b8",
+      "word": "0x3940232c",
+      "expected": "0x3940232c",
+      "match": true,
+      "decoded": "ldrb w12,[x25,#8] (primary valid)"
+    },
+    {
+      "va": "0x40e032ec",
+      "word": "0x39402729",
+      "expected": "0x39402729",
+      "match": true,
+      "decoded": "ldrb w9,[x25,#9] (secondary valid)"
+    },
+    {
+      "va": "0x40e0beec",
+      "word": "0xd293a709",
+      "expected": "0xd293a709",
+      "match": true,
+      "decoded": "mov x9,#0x9d38; movk ... -> 0x0A03929D38"
+    },
+    {
+      "va": "0x40e0bef4",
+      "word": "0xd293a80a",
+      "expected": "0xd293a80a",
+      "match": true,
+      "decoded": "mov x10,#0x9d40; movk ... -> 0x0A03929D40"
+    },
+    {
+      "va": "0x40e0bf14",
+      "word": "0x39c00129",
+      "expected": "0x39c00129",
+      "match": true,
+      "decoded": "ldrsb w9,[x9] (signed-byte read at 0x0A03929D38)"
+    },
+    {
+      "va": "0x40e0bf1c",
+      "word": "0x39c0014a",
+      "expected": "0x39c0014a",
+      "match": true,
+      "decoded": "ldrsb w10,[x10] (signed-byte read at 0x0A03929D40)"
+    },
+    {
+      "va": "0x40e0bf34",
+      "word": "0x39c0018c",
+      "expected": "0x39c0018c",
+      "match": true,
+      "decoded": "ldrsb w12,[x12] (signed-byte read near 0x0A03929D34)"
+    },
+    {
+      "va": "0x40e0bf5c",
+      "word": "0x39c001ad",
+      "expected": "0x39c001ad",
+      "match": true,
+      "decoded": "ldrsb w13,[x13] (signed-byte read near 0x0A03929D3C)"
+    },
+    {
+      "va": "0x40e08870",
+      "word": "0x39000113",
+      "expected": "0x39000113",
+      "match": true,
+      "decoded": "strb w19,[x8] (0xFF init at 0x0A03929D34)"
+    },
+    {
+      "va": "0x40e08878",
+      "word": "0x39000133",
+      "expected": "0x39000133",
+      "match": true,
+      "decoded": "strb w19,[x9] (0xFF init at 0x0A03929D38)"
+    },
+    {
+      "va": "0x40e08880",
+      "word": "0x39000153",
+      "expected": "0x39000153",
+      "match": true,
+      "decoded": "strb w19,[x10] (0xFF init at 0x0A03929D3C)"
+    },
+    {
+      "va": "0x40e08888",
+      "word": "0x39000173",
+      "expected": "0x39000173",
+      "match": true,
+      "decoded": "strb w19,[x11] (0xFF init at 0x0A03929D40)"
+    }
+  ],
+  "all_checkpoints_match": true
+}

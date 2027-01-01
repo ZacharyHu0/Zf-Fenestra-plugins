@@ -1,0 +1,305 @@
+{
+  "schema": "zf-ai-af-hook-localization/v2",
+  "checks": {
+    "stock_identity": {
+      "ok": true,
+      "detail": {
+        "path": "build/qemu-inputs-20261117/eg-original.bin",
+        "bytes": 79144343,
+        "sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
+        "first_79144341_sha256": "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08"
+      }
+    },
+    "prologue_matches_header": {
+      "ok": true,
+      "detail": {
+        "words": [
+          "0xd101c3ff",
+          "0xa9016ffc",
+          "0xa90267fa",
+          "0xa9035ff8"
+        ],
+        "resume_word": "0xa90457f6",
+        "macros": {
+          "ZF_BRIDGE_PAGE_VA": "0x40fbe000",
+          "ZF_BRIDGE_COMMIT_VA": "0x40fbe668",
+          "ZF_BRIDGE_COMMIT_OFF": "0x668",
+          "ZF_BRIDGE_COMMIT_RESUME": "0x40fbe678",
+          "ZF_BRIDGE_PROLOGUE_W0": "0xd101c3ff",
+          "ZF_BRIDGE_PROLOGUE_W1": "0xa9016ffc",
+          "ZF_BRIDGE_PROLOGUE_W2": "0xa90267fa",
+          "ZF_BRIDGE_PROLOGUE_W3": "0xa9035ff8",
+          "ZF_SS_MSG_SLOT_VA": "0xa04a06d50",
+          "ZF_SS_DISPATCH_STOCK": "0x40ff79ec",
+          "ZF_MSG_AF_TARGETS": "0x4140002",
+          "ZF_AF_TARGETS_PACKER_VA": "0x410c3034",
+          "ZF_L4_PAGE_VA": "0x40e00000",
+          "ZF_L4_HOOK_VA": "0x40e00d2c",
+          "ZF_L4_HOOK_OFF": "0xd2c",
+          "ZF_L4_RESUME_VA": "0x40e00d3c",
+          "ZF_L4_COPY_MOV_W": "0x52856d02",
+          "ZF_L4_COPY_BL_W": "0x9410f216",
+          "ZF_L4_HOOK_W0": "0x52800a82",
+          "ZF_L4_HOOK_W1": "0xaa1603e0",
+          "ZF_L4_HOOK_W2": "0xaa1403e1",
+          "ZF_L4_HOOK_W3": "0x9410f212",
+          "ZF_L4_RESUME_WORD": "0xd28b2f08"
+        }
+      }
+    },
+    "l4_stage_matches_header": {
+      "ok": true,
+      "detail": {
+        "page_va": "0x40e00000",
+        "hook_va": "0x40e00d2c",
+        "resume_va": "0x40e00d3c",
+        "words_40e00d24_to_40e00d3c": [
+          "0x52856d02",
+          "0x9410f216",
+          "0x52800a82",
+          "0xaa1603e0",
+          "0xaa1403e1",
+          "0x9410f212",
+          "0xd28b2f08"
+        ],
+        "expected_words": [
+          "0x52856d02",
+          "0x9410f216",
+          "0x52800a82",
+          "0xaa1603e0",
+          "0xaa1403e1",
+          "0x9410f212",
+          "0xd28b2f08"
+        ],
+        "macros": {
+          "ZF_L4_PAGE_VA": "0x40e00000",
+          "ZF_L4_HOOK_VA": "0x40e00d2c",
+          "ZF_L4_HOOK_OFF": "0xd2c",
+          "ZF_L4_RESUME_VA": "0x40e00d3c",
+          "ZF_L4_COPY_MOV_W": "0x52856d02",
+          "ZF_L4_COPY_BL_W": "0x9410f216",
+          "ZF_L4_HOOK_W0": "0x52800a82",
+          "ZF_L4_HOOK_W1": "0xaa1603e0",
+          "ZF_L4_HOOK_W2": "0xaa1403e1",
+          "ZF_L4_HOOK_W3": "0x9410f212",
+          "ZF_L4_RESUME_WORD": "0xd28b2f08"
+        }
+      }
+    },
+    "call_sites_target_commit": {
+      "ok": true,
+      "detail": [
+        {
+          "site": "0x40fb0ee4",
+          "word": "0x940035e1",
+          "target": "0x40fbe668"
+        },
+        {
+          "site": "0x40fb11fc",
+          "word": "0x9400351b",
+          "target": "0x40fbe668"
+        }
+      ]
+    },
+    "link84_page_identical": {
+      "ok": true,
+      "detail": {
+        "identical_to_stock": true,
+        "page_sha256": "b4da97f2d971cb1bdbcbb25da9105449c973d3e33ff43c88ce79b41b81222d57",
+        "l4_page_40e00000_identical_to_stock": true
+      }
+    },
+    "no_core_hook_page_collision": {
+      "ok": true,
+      "detail": {
+        "count": 37,
+        "in_page_40fbe000": [],
+        "in_page_40e00000": []
+      }
+    },
+    "mmu_helpers_present": {
+      "ok": true,
+      "detail": {
+        "mmu_walk": {
+          "va": "0x40172608",
+          "bytes": "08cc268b08010191df00007108b0889a"
+        },
+        "tlb_flush": {
+          "va": "0x4016f1d0",
+          "bytes": "9f3f03d51f8308d59f3f03d5df3f03d5"
+        }
+      }
+    },
+    "b1_helpers_present": {
+      "ok": true,
+      "detail": {
+        "af_packet_packer": {
+          "va": "0x410c3034",
+          "bytes": "e80340f92a000012cca38352090040f9"
+        },
+        "af_entry_packer": {
+          "va": "0x410c63b8",
+          "bytes": "f553bea9f37b01a9f50301aae1030032"
+        },
+        "ss_dispatcher": {
+          "va": "0x40ff79ec",
+          "bytes": "ff8303d1fb6b09a9f9630aa9f75b0ba9"
+        },
+        "af_packet_copy": {
+          "va": "0x410d0e90",
+          "bytes": "f40f1ef8f37b01a9140c91d25496a0f2"
+        }
+      }
+    },
+    "b1_macros_match": {
+      "ok": true,
+      "detail": {
+        "parsed": {
+          "ZF_SS_MSG_SLOT_VA": "0xa04a06d50",
+          "ZF_SS_DISPATCH_STOCK": "0x40ff79ec",
+          "ZF_MSG_AF_TARGETS": "0x4140002",
+          "ZF_AF_TARGETS_PACKER_VA": "0x410c3034"
+        },
+        "expected": {
+          "ZF_SS_MSG_SLOT_VA": "0xa04a06d50",
+          "ZF_SS_DISPATCH_STOCK": "0x40ff79ec",
+          "ZF_MSG_AF_TARGETS": "0x4140002",
+          "ZF_AF_TARGETS_PACKER_VA": "0x410c3034"
+        }
+      }
+    }
+  },
+  "failures": [],
+  "stock_eg": {
+    "path": "build/qemu-inputs-20261117/eg-original.bin",
+    "bytes": 79144343,
+    "sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
+    "first_79144341_sha256": "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08"
+  },
+  "prologue": {
+    "words": [
+      "0xd101c3ff",
+      "0xa9016ffc",
+      "0xa90267fa",
+      "0xa9035ff8"
+    ],
+    "resume_word": "0xa90457f6",
+    "macros": {
+      "ZF_BRIDGE_PAGE_VA": "0x40fbe000",
+      "ZF_BRIDGE_COMMIT_VA": "0x40fbe668",
+      "ZF_BRIDGE_COMMIT_OFF": "0x668",
+      "ZF_BRIDGE_COMMIT_RESUME": "0x40fbe678",
+      "ZF_BRIDGE_PROLOGUE_W0": "0xd101c3ff",
+      "ZF_BRIDGE_PROLOGUE_W1": "0xa9016ffc",
+      "ZF_BRIDGE_PROLOGUE_W2": "0xa90267fa",
+      "ZF_BRIDGE_PROLOGUE_W3": "0xa9035ff8",
+      "ZF_SS_MSG_SLOT_VA": "0xa04a06d50",
+      "ZF_SS_DISPATCH_STOCK": "0x40ff79ec",
+      "ZF_MSG_AF_TARGETS": "0x4140002",
+      "ZF_AF_TARGETS_PACKER_VA": "0x410c3034",
+      "ZF_L4_PAGE_VA": "0x40e00000",
+      "ZF_L4_HOOK_VA": "0x40e00d2c",
+      "ZF_L4_HOOK_OFF": "0xd2c",
+      "ZF_L4_RESUME_VA": "0x40e00d3c",
+      "ZF_L4_COPY_MOV_W": "0x52856d02",
+      "ZF_L4_COPY_BL_W": "0x9410f216",
+      "ZF_L4_HOOK_W0": "0x52800a82",
+      "ZF_L4_HOOK_W1": "0xaa1603e0",
+      "ZF_L4_HOOK_W2": "0xaa1403e1",
+      "ZF_L4_HOOK_W3": "0x9410f212",
+      "ZF_L4_RESUME_WORD": "0xd28b2f08"
+    }
+  },
+  "l4_copy_stage": {
+    "page_va": "0x40e00000",
+    "hook_va": "0x40e00d2c",
+    "resume_va": "0x40e00d3c",
+    "words_40e00d24_to_40e00d3c": [
+      "0x52856d02",
+      "0x9410f216",
+      "0x52800a82",
+      "0xaa1603e0",
+      "0xaa1403e1",
+      "0x9410f212",
+      "0xd28b2f08"
+    ],
+    "expected_words": [
+      "0x52856d02",
+      "0x9410f216",
+      "0x52800a82",
+      "0xaa1603e0",
+      "0xaa1403e1",
+      "0x9410f212",
+      "0xd28b2f08"
+    ],
+    "macros": {
+      "ZF_L4_PAGE_VA": "0x40e00000",
+      "ZF_L4_HOOK_VA": "0x40e00d2c",
+      "ZF_L4_HOOK_OFF": "0xd2c",
+      "ZF_L4_RESUME_VA": "0x40e00d3c",
+      "ZF_L4_COPY_MOV_W": "0x52856d02",
+      "ZF_L4_COPY_BL_W": "0x9410f216",
+      "ZF_L4_HOOK_W0": "0x52800a82",
+      "ZF_L4_HOOK_W1": "0xaa1603e0",
+      "ZF_L4_HOOK_W2": "0xaa1403e1",
+      "ZF_L4_HOOK_W3": "0x9410f212",
+      "ZF_L4_RESUME_WORD": "0xd28b2f08"
+    }
+  },
+  "call_sites": [
+    {
+      "site": "0x40fb0ee4",
+      "word": "0x940035e1",
+      "target": "0x40fbe668"
+    },
+    {
+      "site": "0x40fb11fc",
+      "word": "0x9400351b",
+      "target": "0x40fbe668"
+    }
+  ],
+  "link84_gate_page": {
+    "identical_to_stock": true,
+    "page_sha256": "b4da97f2d971cb1bdbcbb25da9105449c973d3e33ff43c88ce79b41b81222d57",
+    "l4_page_40e00000_identical_to_stock": true
+  },
+  "fenestra_core_hooks": {
+    "count": 37,
+    "in_page_40fbe000": [],
+    "in_page_40e00000": []
+  },
+  "mmu_helpers": {
+    "mmu_walk": {
+      "va": "0x40172608",
+      "bytes": "08cc268b08010191df00007108b0889a"
+    },
+    "tlb_flush": {
+      "va": "0x4016f1d0",
+      "bytes": "9f3f03d51f8308d59f3f03d5df3f03d5"
+    }
+  },
+  "b1_helpers": {
+    "af_packet_packer": {
+      "va": "0x410c3034",
+      "bytes": "e80340f92a000012cca38352090040f9"
+    },
+    "af_entry_packer": {
+      "va": "0x410c63b8",
+      "bytes": "f553bea9f37b01a9f50301aae1030032"
+    },
+    "ss_dispatcher": {
+      "va": "0x40ff79ec",
+      "bytes": "ff8303d1fb6b09a9f9630aa9f75b0ba9"
+    },
+    "af_packet_copy": {
+      "va": "0x410d0e90",
+      "bytes": "f40f1ef8f37b01a9140c91d25496a0f2"
+    }
+  },
+  "b1_macros": {
+    "ZF_SS_MSG_SLOT_VA": "0xa04a06d50",
+    "ZF_SS_DISPATCH_STOCK": "0x40ff79ec",
+    "ZF_MSG_AF_TARGETS": "0x4140002",
+    "ZF_AF_TARGETS_PACKER_VA": "0x410c3034"
+  }
+}

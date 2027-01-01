@@ -1,0 +1,221 @@
+{
+  "schema": "zf-ai-af-qemu-v12-run1/v1",
+  "mode": "teston",
+  "environment": "WSL ubuntu2404 + full Nikon Zf C3.01 QEMU model, 4x cortex-a53, 240 s; offline only",
+  "note": "TEST-ONLY v12 build: tick 50 calls zf_bridge_set_l4_writeback(1) (same function UI button uses); no Wave2 producer/test module on card; not delivered.",
+  "module_wlm_sha256": "927319c2f09031a5de022e5857524ad2c48c22dfed95f9aa12438b46e6586be3",
+  "diag": {
+    "magic": "0x5a494146",
+    "version": 5,
+    "installed": 1,
+    "enabled": 1,
+    "last_error": 0,
+    "gate_calls": 0,
+    "policy_calls": 0,
+    "bypass_disabled": 0,
+    "bypass_empty": 0,
+    "profile": 2,
+    "feature_mask": 255,
+    "promotions": 0,
+    "invariant_demotes": 0,
+    "state_magic": "0x3150535a",
+    "state_version": 1,
+    "reserved": 0,
+    "b1_installed": 1,
+    "b1_enabled": 1,
+    "b1_last_error": 0,
+    "b1_gate_calls": 1595,
+    "b1_state_magic": "0x31424641",
+    "b1_feature_mask": 15,
+    "b1_bypass_disabled": 0,
+    "reserved2": 0,
+    "depth_grid_checks": 1595,
+    "depth_grid_b1_ok": 1595,
+    "depth_grid_pol_ok": 0,
+    "depth_grid_last_slot": 3,
+    "gyro_state_last": 0,
+    "af_in_focus_last": 0,
+    "manual_yield_calls": 0,
+    "coast_refresh_hits": 0,
+    "subject_db_valid": 1,
+    "manual_override_mirror": 0,
+    "reserved3": 0,
+    "l4_requested": 1,
+    "l4_installed": 1,
+    "l4_active": 1,
+    "l4_last_error": 0,
+    "l4_gate_calls": 890,
+    "l4_hook_calls": 890,
+    "l4_sync_hits": 0,
+    "l4_eye_floor_hits": 0,
+    "last_error_signed": 0,
+    "b1_last_error_signed": 0,
+    "l4_last_error_signed": 0,
+    "va": "0xa172b455c",
+    "heap_magic_offsets": [
+      "0xa172b455c"
+    ]
+  },
+  "input_snapshots": {
+    "gyro": {
+      "raw_hex": "0000000000000000009c5d210e000000",
+      "u32": [
+        0,
+        0,
+        559782912,
+        14
+      ]
+    },
+    "l4focus": {
+      "raw_hex": "0000000000000000ffffff7f00000000000000000000000000000000040000000899a0030a000000c40cb51b0a00000010c892030a00000010d392030a000000",
+      "u16_0": 0,
+      "u32_c": 0,
+      "u32_10": 0,
+      "u32_14": 0,
+      "u32_18": 0
+    },
+    "l4hdr": {
+      "raw_hex": "0200000019110000010101000000000019110000080000000100000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000001000000000000000000000000000000000000000100000000000000000000000000000000000000010000000000000000000000000000000000000001000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000ff7f000000000000000000000000000000000000fcfffcff000000000000000000000000ffffffff00000000000000000000000000000000030000000300000000000000",
+      "frame_id": 4377,
+      "pri_valid": 1,
+      "sec_valid": 1,
+      "rec_status": 0
+    },
+    "l4grid": {
+      "raw_hex": "00000000000000000000000000000000",
+      "u16x4": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sshelper": {
+      "frame_rect_s16x4": [
+        0,
+        0,
+        384,
+        256
+      ],
+      "latch_u16": 0,
+      "dir_u32": 0
+    },
+    "ssmanual": {
+      "override_u32": 0,
+      "reason_u32": 0
+    },
+    "subjdb": {
+      "ptr": "0xe21580600",
+      "valid_range": true
+    }
+  },
+  "ringptr": "0xa04a175a8",
+  "ringidx": 5,
+  "ring_slot_geoms": {
+    "g0": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g1": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g2": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g3": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g4": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g5": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g6": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g7": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g8": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    },
+    "g9": {
+      "raw_hex": "25001900d0fb32faad00260100000000",
+      "s16x4": [
+        37,
+        25,
+        -1072,
+        -1486
+      ]
+    }
+  },
+  "serial_exception_counts": {
+    "exception": 0,
+    "abort": 0
+  },
+  "qemu_log_fault_counts": {
+    "panic": 0,
+    "abort": 0,
+    "Fault": 0,
+    "SError": 0,
+    "unhandled": 0,
+    "unknown exception": 0,
+    "Data Abort": 0,
+    "Instruction Abort": 0
+  },
+  "qemu_log_bytes": 44674589
+}

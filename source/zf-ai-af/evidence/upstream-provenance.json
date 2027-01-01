@@ -1,0 +1,339 @@
+{
+  "schema": "zf-ai-af-upstream-provenance/v1",
+  "z8_extended": {
+    "repo": "https://github.com/YCX81/z8-extended",
+    "commit": "6cd9846e854aca7760653dfca06279d20bd9af1d",
+    "license": "GPL-3.0-only"
+  },
+  "fenestra": {
+    "repo": "https://github.com/ZacharyHu0/Fenestra",
+    "tag": "v1.0.0-zf-c301",
+    "commit": "be60ed0cbd80f2053021be73543f084c648e437e"
+  },
+  "note": "Every file under src/z8core is a byte-identical copy of the upstream file listed below. Z8 ROM-hook trampolines (.S), Z8 hook glue and v1 SubjectPolicy are not vendored.",
+  "excluded_upstream_ai_af_files": [
+    "modules/ai-af/z8_subject_policy.c",
+    "modules/ai-af/z8_cv_thresh_trampoline.S",
+    "modules/ai-af/z8_hook_b1_trampoline.S",
+    "modules/ai-af/z8_ipu_dir_lock.S",
+    "modules/ai-af/z8_ipu_snap_trampoline.S",
+    "modules/ai-af/z8_facenp_v2_abi.h"
+  ],
+  "files": [
+    {
+      "upstream": "modules/ai-af/z8_subject_policy_v2.c",
+      "local": "src/z8core/ai-af/z8_subject_policy_v2.c",
+      "bytes": 136045,
+      "sha256": "a19d85de0798cae0f6c1778c3a70422858869a1ba1448a41c1122d34bad708ab",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_hook_b1_af_roi.c",
+      "local": "src/z8core/ai-af/z8_hook_b1_af_roi.c",
+      "bytes": 257046,
+      "sha256": "2449f7fb289a0a264236faca1313444a9727607b0245fc442428f791175cb364",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_cv_thresh.c",
+      "local": "src/z8core/ai-af/z8_cv_thresh.c",
+      "bytes": 26672,
+      "sha256": "b81b6d3766e7e5c4dfdaa0597d58b89257d3ab9a98c5f9d38f81f7c4d826ea81",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_face_geom_v2.c",
+      "local": "src/z8core/ai-af/z8_face_geom_v2.c",
+      "bytes": 78975,
+      "sha256": "d46b2aede2decd77f4499af123c135c7e37d71068c4bbfddb92c17dbd568e8d5",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_facenp_runtime.c",
+      "local": "src/z8core/ai-af/z8_facenp_runtime.c",
+      "bytes": 31455,
+      "sha256": "c8cd0edb5e7d3703b156d218f23004509f216679ff39e8f895daf3f086e6abd5",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_hd_crop.c",
+      "local": "src/z8core/ai-af/z8_hd_crop.c",
+      "bytes": 18955,
+      "sha256": "7c4f31a28ce74c7dc9d3c43035e2420120234abdcec8f46d85455201a0494e21",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_c2_hd.c",
+      "local": "src/z8core/ai-af/z8_c2_hd.c",
+      "bytes": 44306,
+      "sha256": "91f9682a6d3d8044c1d69ad290bbff953fa3e701ceb5260869ffc49f099ab852",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_ai_async_loader.c",
+      "local": "src/z8core/ai-af/z8_ai_async_loader.c",
+      "bytes": 77843,
+      "sha256": "7b97fbfe0ce98cb6b1c4f4c18c7430d253030198bb25df3f49445447ea56d707",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_route_b_loader.c",
+      "local": "src/z8core/ai-af/z8_route_b_loader.c",
+      "bytes": 27211,
+      "sha256": "184dca5540b111634673efe28f0091908925d53820582165a7105d281c20b9bc",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_ipu_oneshot_snap.c",
+      "local": "src/z8core/ai-af/z8_ipu_oneshot_snap.c",
+      "bytes": 15520,
+      "sha256": "abcafa8855713eb6d4b806cd574a3239959af4ebb147b857f224457386736409",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_allinone_probe.c",
+      "local": "src/z8core/ai-af/z8_allinone_probe.c",
+      "bytes": 59196,
+      "sha256": "f51388acf3af60323f7c3fe3a0220b236d4a1c31cdbbc94e9aa0a2c4ebabf99c",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/m1/z8_m1_u384_arm64.c",
+      "local": "src/z8core/ai-af/m1/z8_m1_u384_arm64.c",
+      "bytes": 142867,
+      "sha256": "d531135ac543a41b9becccae88281eddf70f469c55484cbfd9f48cad760c2786",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/m1/z8_auto_hd_decode.c",
+      "local": "src/z8core/ai-af/m1/z8_auto_hd_decode.c",
+      "bytes": 51394,
+      "sha256": "3e9214e502a89747f849daf84c28fad281c9cde485eb2d32790550e73f05e76d",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_facenp_neon.c",
+      "local": "src/z8core/ai-af/z8_facenp_neon.c",
+      "bytes": 21233,
+      "sha256": "f369d1d0f7274d60e558a8ae2f9b7c7971a083ecd70472394737b880b3af319f",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/z8_hd_crop_neon.c",
+      "local": "src/z8core/ai-af/z8_hd_crop_neon.c",
+      "bytes": 10800,
+      "sha256": "999ac3a1c55d5a83be20842ef81df415c3f79f97f192ce0d55ae2f1daa635501",
+      "role": "compiled_source"
+    },
+    {
+      "upstream": "modules/ai-af/include/z8_async_af_telem.h",
+      "local": "src/z8core/ai-af/include/z8_async_af_telem.h",
+      "bytes": 10790,
+      "sha256": "a521a72aad6d6cc75b67d437a14f38afa7f920f59913c84e8c71e52b16a98d4b",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/include/z8_subject_select_abi.h",
+      "local": "src/z8core/ai-af/include/z8_subject_select_abi.h",
+      "bytes": 47551,
+      "sha256": "a5550dc9606a67668fafd2814300d855e4373ed9885aaa31070d5dc031796394",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/m1/z8_auto_hd_decode.h",
+      "local": "src/z8core/ai-af/m1/z8_auto_hd_decode.h",
+      "bytes": 4459,
+      "sha256": "30ced57a0ebe4fc9925125e57c440739dab0a2a426367f7c39b89241295f397f",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/m1/z8_m1_u384_arm64.h",
+      "local": "src/z8core/ai-af/m1/z8_m1_u384_arm64.h",
+      "bytes": 25898,
+      "sha256": "38cafd9c7ca38974c3b4c82399af3932b069e14f8b0fe9fba5ce33345f09c75b",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/m1/z8_m1_u384_slot36_abi.h",
+      "local": "src/z8core/ai-af/m1/z8_m1_u384_slot36_abi.h",
+      "bytes": 4181,
+      "sha256": "2d4f9fa1da33b8ae98857ded2a4c3027689dc011a5b3c62c654ef52df2d32730",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_af_b1_abi.h",
+      "local": "src/z8core/ai-af/z8_af_b1_abi.h",
+      "bytes": 34563,
+      "sha256": "e41512b0c98ca2e4876695b9257ae73a8fdf0877af4ef7e355df8d1ddb637c55",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_ai_async_loader.h",
+      "local": "src/z8core/ai-af/z8_ai_async_loader.h",
+      "bytes": 4085,
+      "sha256": "0da00d4d06165557fe9ff2b005b59a8fb82997bccac54ac82bb130047581be45",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_ai_hub_abi.h",
+      "local": "src/z8core/ai-af/z8_ai_hub_abi.h",
+      "bytes": 30631,
+      "sha256": "b88e3c8bca7ee90621eca322ce562ab7b5ef00cfb901565edd80317b78140946",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_ai_res_guard.h",
+      "local": "src/z8core/ai-af/z8_ai_res_guard.h",
+      "bytes": 38779,
+      "sha256": "a4b1d6349dbc7a3cfb2865892c13ac393a2f3986aa09e14ea01bd7e8c9463347",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_allinone_probe.h",
+      "local": "src/z8core/ai-af/z8_allinone_probe.h",
+      "bytes": 2249,
+      "sha256": "3a715102402ce7e2811ff0c18af8c7c0f2f52f433a12734e56122b5ccf7cfd1f",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_c2_hd.h",
+      "local": "src/z8core/ai-af/z8_c2_hd.h",
+      "bytes": 11907,
+      "sha256": "c70653bd8d9ef8f2e163475810e23c2d35a38bbc4bdf68848f07f279f024828d",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_cv_thresh_abi.h",
+      "local": "src/z8core/ai-af/z8_cv_thresh_abi.h",
+      "bytes": 17328,
+      "sha256": "b31b4ec2fb56a821bf3dcc554b699a9b89d1965393c2c33320231d3a38f33a64",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_face_geom_v2.h",
+      "local": "src/z8core/ai-af/z8_face_geom_v2.h",
+      "bytes": 17905,
+      "sha256": "9dc5a2d511333cd458be15b225cfa6d3a2315f0a3a0171d930b04cf089215944",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_facenp_abi.h",
+      "local": "src/z8core/ai-af/z8_facenp_abi.h",
+      "bytes": 14868,
+      "sha256": "917f843bb21df3bbe25b30eb4020c6cf87eac8e4f09ddd7e91255906b8f5d79f",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_facenp_runtime.h",
+      "local": "src/z8core/ai-af/z8_facenp_runtime.h",
+      "bytes": 7573,
+      "sha256": "5be813503580c7156a6f303a967128257ed81f857664561c1be547648fe60a2a",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_hd_crop.h",
+      "local": "src/z8core/ai-af/z8_hd_crop.h",
+      "bytes": 10544,
+      "sha256": "d558ae3a6c51c5cf83e3055235098ca244d0d37725e872ec88d13e71547acc4e",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_ipu_oneshot_snap.h",
+      "local": "src/z8core/ai-af/z8_ipu_oneshot_snap.h",
+      "bytes": 3694,
+      "sha256": "baf496d4019e333665de7f07778f84b365f86f7e3945871a6a86cb9c87cf1a8b",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_l2_ring_trace_abi.h",
+      "local": "src/z8core/ai-af/z8_l2_ring_trace_abi.h",
+      "bytes": 13596,
+      "sha256": "10413338baced3f2ae5673550959990de1f972c68e1ef46e198f6233ccaddc4a",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_route_b_loader.h",
+      "local": "src/z8core/ai-af/z8_route_b_loader.h",
+      "bytes": 7470,
+      "sha256": "68d38f2063379ea5e90974ffce692c256aaede605b011fb5186ee7c2ef73e88d",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_subject_policy_abi.h",
+      "local": "src/z8core/ai-af/z8_subject_policy_abi.h",
+      "bytes": 14389,
+      "sha256": "ac6eaedadfc5c79c64910686ea7de2c3d48002e0c9adf05784efc9977a74b68e",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/ai-af/z8_subject_policy_v2_abi.h",
+      "local": "src/z8core/ai-af/z8_subject_policy_v2_abi.h",
+      "bytes": 6252,
+      "sha256": "137420ea45dfff8cfdf1c76d9c8d6d2dd56903636a90d1bb4a0ba46350be86fd",
+      "role": "header"
+    },
+    {
+      "upstream": "core/include/z8_af_photo_layout.h",
+      "local": "src/core/include/z8_af_photo_layout.h",
+      "bytes": 359,
+      "sha256": "b42d59357259108943fe450801b3d67d6c7542d082e0f5b93f47f05b8b39695a",
+      "role": "header"
+    },
+    {
+      "upstream": "core/include/z8_ai_ui_abi.h",
+      "local": "src/core/include/z8_ai_ui_abi.h",
+      "bytes": 29456,
+      "sha256": "c856dfb9519d80febfff8fa2e1ff564993941599b8b42cdb0e2a6e37f199b1fc",
+      "role": "header"
+    },
+    {
+      "upstream": "core/include/z8_bird_af.h",
+      "local": "src/core/include/z8_bird_af.h",
+      "bytes": 1101,
+      "sha256": "2049aae2781e062a1f9b50e5da5e3ed78bb9b891d2292a38f04a8dd3160c5167",
+      "role": "header"
+    },
+    {
+      "upstream": "core/include/z8_nf_shared.h",
+      "local": "src/core/include/z8_nf_shared.h",
+      "bytes": 14826,
+      "sha256": "6c1499c9e991497ce4e8cbeb3cf279981b37344c544d774eb3ef9b8c365a2ec0",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/face-priority/include/z8_faceprio_abi.h",
+      "local": "src/z8core/face-priority/include/z8_faceprio_abi.h",
+      "bytes": 38443,
+      "sha256": "cf5a145277025d37486d13c36b9a4dcc45774ceec68d4ae7c44dafcf327325cf",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/face-priority/integration/z8_face_c2_zoom.h",
+      "local": "src/z8core/face-priority/integration/z8_face_c2_zoom.h",
+      "bytes": 15791,
+      "sha256": "4d75afcda186c8f764adfe024e16ad9aab52a618914c06eb79f2c4cf9fb255be",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/face-priority/reid_engine/z8_reid_types.h",
+      "local": "src/z8core/face-priority/reid_engine/z8_reid_types.h",
+      "bytes": 10182,
+      "sha256": "968801489ab86759ca8c56df362657458de509d6023e720514459ec97cd421a9",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/face-priority/xm6_neupro/z8_xm6_reid_abi.h",
+      "local": "src/z8core/face-priority/xm6_neupro/z8_xm6_reid_abi.h",
+      "bytes": 18318,
+      "sha256": "61a0db8a145da5155c9e06698f00b2c801f0d55d79fc1062b5ca6687decfdbd1",
+      "role": "header"
+    },
+    {
+      "upstream": "modules/usb-diag/el1/z8_nf_ptp.h",
+      "local": "src/z8core/usb-diag/el1/z8_nf_ptp.h",
+      "bytes": 6172,
+      "sha256": "f56a9b6268a60cf7cedab9fb6c8c7f24b60b2a9e9d9a933a3e69990803f21a25",
+      "role": "header"
+    }
+  ]
+}

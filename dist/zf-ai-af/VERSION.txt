@@ -1,0 +1,17 @@
+zf-ai-af v12 (2027-01-01)
+plugin_id: zf-ai-af
+dist_path: dist/zf-ai-af/zf-ai-af.wlm
+doc_path: doc/zf-ai-af/README.md
+runbook_path: doc/zf-ai-af/RUNBOOK.md
+report_path: doc/zf-ai-af/01-port-report.md
+source_path: source/zf-ai-af
+card_path_on_camera: A:\FENESTRA\zf-ai-af.wlm
+root_page_title: AI AF Strategy v1
+wlm_bytes: 117411
+wlm_sha256: 4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
+upstream_ref: YCX81/z8-extended modules/ai-af commit 6cd9846e854aca7760653dfca06279d20bd9af1d (GPL-3.0-only)
+status: DEVICE CONFIRMED USER-REPORTED (2027-01-01); offline validate_package + 518 host assertions + 13 offline checks + QEMU v12 PASS
+device_tested: zf-ai-af.wlm (sha256 4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165, 117411 B) user-reported on Nikon Zf C3.01 2027-01-01; evidence=source/zf-ai-af/evidence/camera-test-20270101-v12.json
+known_limitations: (1) L4 per-frame AF geometry correctness and long-duration/other-scene stability not verified; (2) stability improvement is a single-scene, user-reported, unblinded qualitative observation; (3) L4 grid rectangle unknown; current sync passes NULL and uses coordinate-mismatch/DX fallback; (4) shadow-page leaf publish is a single CAS, not strict BBM; (5) L4 is session-only and resets to Off on reboot; (6) Wave 2 AI Eye and Core 2 HD Sub-NPU are intentionally removed in v12.

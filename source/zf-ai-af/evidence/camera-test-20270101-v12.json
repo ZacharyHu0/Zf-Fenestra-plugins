@@ -1,0 +1,54 @@
+{
+  "schema": "zf-ai-af-camera-test/v1",
+  "date": "2027-01-01",
+  "version_tested": "zf-ai-af v12 (2027-01-01)",
+  "card_wlm_sha256": "4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165",
+  "card_wlm_bytes": 117411,
+  "source": "user-reported observations in chat (not measured by agent); no tool/agent interaction with camera",
+  "user_reports_verbatim": [
+    "取景计数（L4 Off）：打开取景 3–5 秒，回插件页看 Status：B1 增长，P 增长；P 705 B1 429.",
+    "单变量打开 L4 Writeback，Bridge 变 Hooks OK SP+B1+L4；实机测试，status p 4336 b1 2351 l4 188，这几个数字都会增长。",
+    "L4 行为对比（同一场景）：Off vs On 比较遮挡/摇镜/短暂丢失时的稳定性明显有提高。",
+    "重启后确认 Bridge 回到 SP+B1、页面无 Wave2/Core2 两行"
+  ],
+  "observations": {
+    "l4_off_default_path": {
+      "bridge": "Hooks OK SP+B1",
+      "status": "P 705 B1 429",
+      "preview_duration_seconds": "3-5",
+      "p_grew": true,
+      "b1_grew": true,
+      "l4_writeback_requested": false
+    },
+    "l4_on_single_variable": {
+      "bridge": "Hooks OK SP+B1+L4",
+      "status": "P 4336 B1 2351 L4 188",
+      "p_grew": true,
+      "b1_grew": true,
+      "l4_grew": true,
+      "l4_sync_hits_last_read": 188,
+      "l4_writeback_requested": true
+    },
+    "behavior_comparison_same_scene": {
+      "off_vs_on": "遮挡/摇镜/短暂丢失时 L4 On 的稳定性明显有提高",
+      "assessment": "user-reported single-scene qualitative observation; not blinded or instrumented"
+    },
+    "after_reboot": {
+      "bridge": "Hooks OK SP+B1",
+      "wave2_core2_rows_present": false,
+      "note": "重启后 L4 会话开关回到 Off；页面无 Wave 2 AI Eye 与 Core 2 HD Sub-NPU 两行"
+    }
+  },
+  "interpretation": {
+    "v12_default_path_and_ui_removal": "Strong user-reported evidence: L4 Off bridge shows Hooks OK SP+B1 and P/B1 grew; after reboot bridge returned to Hooks OK SP+B1 and page has no Wave2/Core2 rows, confirming both the v12 default hook path and the v12 UI row removal on real Zf C3.01.",
+    "l4_writeback_runtime_confirmed": "Strong user-reported evidence: with L4 AF Writeback On, bridge showed Hooks OK SP+B1+L4 and Status P 4336 / B1 2351 / L4 188 with L4 growing. A non-zero real-device L4 count proves the installed L4 gate entered z8_l4_post_copy_sync and hit at least 188 writeback sync events. It does not by itself prove the AF-region geometry is correct in every frame.",
+    "behavior_improvement": "User reports noticeably better stability under occlusion/pan/short loss with L4 On vs Off in the same scene; recorded as qualitative single-scene real-device evidence, not a blinded or statistically controlled measurement.",
+    "l4_grid_rect": "Still unknown: the v10 candidate 0x0A03929D38 was refuted and v12 passes NULL to use the coordinate-mismatch DX fallback.",
+    "not_verified": [
+      "L4 geometry correctness per frame / long-duration stability",
+      "L4 On/Off on other scenes or adverse conditions",
+      "exact page row count screenshot (user confirmed absence of Wave2/Core2 rows only)",
+      "L5 eye mailbox, photo_af_area_mode SettingDB, CVT1 real-device behavior"
+    ]
+  }
+}

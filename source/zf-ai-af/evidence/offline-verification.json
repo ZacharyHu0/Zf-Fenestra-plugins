@@ -1,0 +1,342 @@
+{
+  "schema": "zf-ai-af-offline/v1",
+  "checks": {
+    "package_validate": {
+      "ok": true,
+      "detail": {
+        "package_bytes": 117411,
+        "image_bytes": 234076,
+        "entry_offset": 6572,
+        "segments": 4,
+        "relocations": 36,
+        "required": 4128768,
+        "optional": 0,
+        "header_bytes": 128,
+        "header_flags": 0,
+        "entry_abi": 2,
+        "native_stack_bytes": 0,
+        "user_stack_bytes": 0,
+        "period_ms": 33,
+        "budget_ms": 100,
+        "init_array_offset": 0,
+        "init_array_count": 0,
+        "lifecycle_tier": 0,
+        "lifecycle_tier_name": "resident",
+        "trigger_mask": 0
+      }
+    },
+    "no_wx_segment": {
+      "ok": true,
+      "detail": []
+    },
+    "no_undefined_symbols": {
+      "ok": true,
+      "detail": ""
+    },
+    "required_symbols": {
+      "ok": true,
+      "detail": []
+    },
+    "forbidden_wave2_core2_symbols_absent": {
+      "ok": true,
+      "detail": []
+    },
+    "no_wave2_endpoint_string": {
+      "ok": true,
+      "detail": "forbidden endpoint literal zf.ai-af.wave2 in wlm"
+    },
+    "no_fp_simd_outside_simd_units": {
+      "ok": true,
+      "detail": []
+    },
+    "system_instructions_only_in_bridge": {
+      "ok": true,
+      "detail": []
+    },
+    "commit_gate_sequence": {
+      "ok": true,
+      "detail": {
+        "addr": "0x5824",
+        "size": 56,
+        "words": [
+          "0xd10083ff",
+          "0xa9007bfd",
+          "0xf9000be0",
+          "0x97fffb41",
+          "0xf9400be0",
+          "0xa9407bfd",
+          "0x910083ff",
+          "0xd101c3ff",
+          "0xa9016ffc",
+          "0xa90267fa",
+          "0xa9035ff8",
+          "0xd29ccf10",
+          "0xf2a81f70",
+          "0xd61f0200"
+        ]
+      }
+    },
+    "l4_gate_sequence": {
+      "ok": true,
+      "detail": {
+        "addr": "0x585c",
+        "size": 40,
+        "words": [
+          "0x52800a82",
+          "0xaa1603e0",
+          "0xaa1403e1",
+          "0xd29ab010",
+          "0xf2a82470",
+          "0xd63f0200",
+          "0x97fffd1a",
+          "0xd281a790",
+          "0xf2a81c10",
+          "0xd61f0200"
+        ]
+      }
+    },
+    "no_z8_fixed_address_immediates": {
+      "ok": true,
+      "detail": []
+    },
+    "allocated_section_scan_clean": {
+      "ok": true,
+      "detail": {
+        "missing_sections": []
+      }
+    },
+    "preprocessed_source_no_z8_literals": {
+      "ok": true,
+      "detail": {}
+    }
+  },
+  "failures": [],
+  "package": {
+    "wlm_bytes": 117411,
+    "wlm_sha256": "4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165",
+    "preflight": {
+      "package_bytes": 117411,
+      "image_bytes": 234076,
+      "entry_offset": 6572,
+      "segments": 4,
+      "relocations": 36,
+      "required": 4128768,
+      "optional": 0,
+      "header_bytes": 128,
+      "header_flags": 0,
+      "entry_abi": 2,
+      "native_stack_bytes": 0,
+      "user_stack_bytes": 0,
+      "period_ms": 33,
+      "budget_ms": 100,
+      "init_array_offset": 0,
+      "init_array_count": 0,
+      "lifecycle_tier": 0,
+      "lifecycle_tier_name": "resident",
+      "trigger_mask": 0
+    }
+  },
+  "symbols": {
+    "total_with_size": 269,
+    "text": 176,
+    "missing_required": [],
+    "forbidden_present": []
+  },
+  "disassembly": {
+    "instructions": 28401,
+    "vector_instructions_by_function": {},
+    "neon_functions_present": [],
+    "bad_vector_hits": [],
+    "system_instruction_by_function": {
+      "zf_now_us": 3,
+      "zf_mmu_install_commit_hook": 8,
+      "zf_mmu_install_l4_hook": 8,
+      "zf_map_shadow_page": 23
+    },
+    "system_instruction_hits_outside_bridge": [],
+    "commit_gate": {
+      "addr": "0x5824",
+      "size": 56,
+      "words": [
+        "0xd10083ff",
+        "0xa9007bfd",
+        "0xf9000be0",
+        "0x97fffb41",
+        "0xf9400be0",
+        "0xa9407bfd",
+        "0x910083ff",
+        "0xd101c3ff",
+        "0xa9016ffc",
+        "0xa90267fa",
+        "0xa9035ff8",
+        "0xd29ccf10",
+        "0xf2a81f70",
+        "0xd61f0200"
+      ]
+    },
+    "l4_gate": {
+      "addr": "0x585c",
+      "size": 40,
+      "words": [
+        "0x52800a82",
+        "0xaa1603e0",
+        "0xaa1403e1",
+        "0xd29ab010",
+        "0xf2a82470",
+        "0xd63f0200",
+        "0x97fffd1a",
+        "0xd281a790",
+        "0xf2a81c10",
+        "0xd61f0200"
+      ]
+    },
+    "mrs_msr_hits": [
+      [
+        "0x4108",
+        "mrs",
+        "x9, CNTPCT_EL0",
+        "zf_now_us"
+      ],
+      [
+        "0x410c",
+        "mrs",
+        "x8, CNTFRQ_EL0",
+        "zf_now_us"
+      ],
+      [
+        "0x5128",
+        "mrs",
+        "x8, PAR_EL1",
+        "zf_mmu_install_commit_hook"
+      ],
+      [
+        "0x51fc",
+        "mrs",
+        "x8, PAR_EL1",
+        "zf_mmu_install_commit_hook"
+      ],
+      [
+        "0x5284",
+        "mrs",
+        "x8, PAR_EL1",
+        "zf_mmu_install_l4_hook"
+      ],
+      [
+        "0x534c",
+        "mrs",
+        "x8, PAR_EL1",
+        "zf_mmu_install_l4_hook"
+      ],
+      [
+        "0x5518",
+        "mrs",
+        "x10, PAR_EL1",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x55a8",
+        "mrs",
+        "x24, DAIF",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x55ac",
+        "msr",
+        "DAIFSet, #0xf",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x55d0",
+        "msr",
+        "DAIF, x24",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x56ec",
+        "mrs",
+        "x24, DAIF",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x56f0",
+        "msr",
+        "DAIFSet, #0xf",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x570c",
+        "msr",
+        "DAIF, x24",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x5724",
+        "msr",
+        "DAIF, x24",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x577c",
+        "mrs",
+        "x25, DAIF",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x5780",
+        "msr",
+        "DAIFSet, #0xf",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x57a4",
+        "msr",
+        "DAIF, x25",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x57c0",
+        "msr",
+        "DAIF, x24",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x57e4",
+        "mrs",
+        "x24, DAIF",
+        "zf_map_shadow_page"
+      ],
+      [
+        "0x57e8",
+        "msr",
+        "DAIFSet, #0xf",
+        "zf_map_shadow_page"
+      ]
+    ],
+    "operand_immediate_scan": {
+      "scope": "full 0x0A00000000..0x0AFFFFFFFF or 0x40160000..0x45000000 values in llvm-objdump instruction operands (AArch64 movz/movk split fragments are covered separately by the preprocessed-source scan)",
+      "hits": []
+    },
+    "fixed_address_immediate_hits": []
+  },
+  "allocated_section_scan": {
+    "sections_scanned": {
+      ".rodata": 1027,
+      ".text": 113604,
+      ".data.rel.ro": 272,
+      ".data": 20
+    },
+    "known_z8_rom_literal_count": 226,
+    "known_z8_dram_literal_count": 185,
+    "known_z8_dram_low32_count": 137,
+    "u64_le_dram_range_hits": [],
+    "u64_le_rom_range_hits": [],
+    "known_rom32_value_hits": [],
+    "known_dram_lo32_value_hits": [],
+    "note": "Byte-wise scan of file-backed allocated module content sections only; ELF metadata sections (.dynsym/.gnu.hash/.hash/.dynstr/.rela.dyn/.dynamic) and .bss (zero-initialised) are excluded."
+  },
+  "preprocessed_source_scan": {
+    "units": 5,
+    "units_with_z8_literals_after_string_strip": {},
+    "note": "Clang -E -P output of every compiled wrapper, with C string/char literals removed (these carry only _Static_assert diagnostic text)."
+  }
+}
