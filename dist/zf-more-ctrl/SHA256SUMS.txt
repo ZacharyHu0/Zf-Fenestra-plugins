@@ -1,0 +1,2 @@
+82a47fd7701e5566e67ed4ed36f1ce8ebde85157f6b828087aafd5d95ee72ba3 *zf-more-ctrl.wlm
+25596586487ca96df6d837afe74aeff4c6db6d6e70943fa30e089efae1aef009 *VERSION.txt

@@ -1,0 +1,42 @@
+{
+  "schema": "zf-more-ctrl-qemu-entrydiag/v1",
+  "date": "2027-01-01",
+  "run_tag": "entrydiag2",
+  "card_format": "exFAT",
+  "card_files": [
+    "BOOT.BIN",
+    "S_6891ED.0",
+    "zf-more-ctrl.wlm"
+  ],
+  "module_bytes": 85016,
+  "module_sha256": "82a47fd7701e5566e67ed4ed36f1ce8ebde85157f6b828087aafd5d95ee72ba3",
+  "qemu_seconds": 150,
+  "qemu_process_returncode": 0,
+  "page_title": "ZF More Ctrl diag1",
+  "observed_plugin_page": {
+    "Version": "zf-more-ctrl 1.0.0",
+    "Patches": "ok 303/303 fail 0",
+    "Pages": "shadow 17 pool 22",
+    "Error": "none",
+    "Stage": "done",
+    "Power-off shutter": "Off>",
+    "Lens-change shutter": "Off>"
+  },
+  "entry_snapshot": {
+    "E skip": "flag 0",
+    "E port3": "00002c04 b6=0",
+    "E word": "691e40b9",
+    "E page": "pa a15d96000 eq0"
+  },
+  "screenshots": {
+    "page_top": {
+      "path": "doc/zf-more-ctrl/images/ui-entrydiag-page-top.png",
+      "sha256": "31e603e2bd91e2ee0beb694aafa6d4f4d5d07435036161adddc5cdc9ce0cf654"
+    },
+    "diagnostics": {
+      "path": "doc/zf-more-ctrl/images/ui-entrydiag-diagnostics.png",
+      "sha256": "e62f3a9643bb1651b99a5e7b0135724dc739776e7632e4879cb20fe3fa5ef2ec"
+    }
+  },
+  "boundary": "QEMU only for this diagnostic build. UI page and entry snapshot values were observed in QEMU; QWERTY/Delete functionality and Shutter Shield action were not re-verified; QEMU does not model real camera power-off/resume behavior."
+}
