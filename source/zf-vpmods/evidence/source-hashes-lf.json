@@ -1,0 +1,91 @@
+{
+  "schema": "zf-vpmods-source-hashes-lf/v1",
+  "note": "The local build receipt source_hashes reflect the local working copies (mixed CRLF/LF) and the build-time generated config. The repository stores text files with LF per .gitattributes. This file lists both hashes. Files in changed_by_lf_normalization differ from the local working copy only by CRLF->LF normalization; all other files are byte-identical. zfvp_testcfg.h: the receipt hash is the build_plugin.py-generated build config (variant full, UI 2.5.0) in the build src dir; repository src/zfvp_testcfg.h is the checked-in default template (UI 2.0.0) which build_plugin.py regenerates per variant. shadow_pages.h: build_plugin.py always replaces it in the build src dir with assets_dir/shadow_pages.h (generated header).",
+  "changed_by_lf_normalization": [
+    "src/shadow_pages.h",
+    "tools/package_deliverable.py",
+    "tools/runtime_cave_orig.json"
+  ],
+  "receipt_sha256": "5d8d5b46db32bb8df0b5c90cd291c14ae789a080668550f9a3f4f7f76afe269a",
+  "files": {
+    "src/fenestra_native.c": {
+      "repo_lf_sha256": "0a7b40ab38d44c298e48f1d6114dc1ceb0f6b4fc0e558bd1b30868105e3022f2",
+      "local_working_sha256": "0a7b40ab38d44c298e48f1d6114dc1ceb0f6b4fc0e558bd1b30868105e3022f2",
+      "receipt_sha256": "0a7b40ab38d44c298e48f1d6114dc1ceb0f6b4fc0e558bd1b30868105e3022f2",
+      "matches_receipt": true
+    },
+    "src/shadow_pages.h": {
+      "repo_lf_sha256": "a1ccfb7e9948fa9f3bbc6eaecbd942be3c7842e3a46cfa4d15991a449ee56bc3",
+      "local_working_sha256": "178c43616d187be80dd8823051aaef7699f4ff5c3e17a501c74128b4226fdef4",
+      "receipt_sha256": "178c43616d187be80dd8823051aaef7699f4ff5c3e17a501c74128b4226fdef4",
+      "matches_receipt": false
+    },
+    "src/zfvp_policy.c": {
+      "repo_lf_sha256": "f1ce9076c02aa9e0c1c4d81f34f149ea91a314c2408ee99f69b1c620cf165e49",
+      "local_working_sha256": "f1ce9076c02aa9e0c1c4d81f34f149ea91a314c2408ee99f69b1c620cf165e49",
+      "receipt_sha256": "f1ce9076c02aa9e0c1c4d81f34f149ea91a314c2408ee99f69b1c620cf165e49",
+      "matches_receipt": true
+    },
+    "src/zfvp_policy.h": {
+      "repo_lf_sha256": "1244ae012110166e4543727051138e4db9f71300d58b21b910d3fe46649c9f1f",
+      "local_working_sha256": "1244ae012110166e4543727051138e4db9f71300d58b21b910d3fe46649c9f1f",
+      "receipt_sha256": "1244ae012110166e4543727051138e4db9f71300d58b21b910d3fe46649c9f1f",
+      "matches_receipt": true
+    },
+    "src/zfvp_sha256.c": {
+      "repo_lf_sha256": "a41359e70a43bf1da89a26ad8a3cae1a7a4336de914cc39283b0615ab9cf1bb4",
+      "local_working_sha256": "a41359e70a43bf1da89a26ad8a3cae1a7a4336de914cc39283b0615ab9cf1bb4",
+      "receipt_sha256": "a41359e70a43bf1da89a26ad8a3cae1a7a4336de914cc39283b0615ab9cf1bb4",
+      "matches_receipt": true
+    },
+    "src/zfvp_sha256.h": {
+      "repo_lf_sha256": "20749f667f66a6a32ce3f51899a55d71be6b9ff7648b5c1231bae980a19811ff",
+      "local_working_sha256": "20749f667f66a6a32ce3f51899a55d71be6b9ff7648b5c1231bae980a19811ff",
+      "receipt_sha256": "20749f667f66a6a32ce3f51899a55d71be6b9ff7648b5c1231bae980a19811ff",
+      "matches_receipt": true
+    },
+    "src/zfvp_testcfg.h": {
+      "repo_lf_sha256": "fc90bcf08a5701b719fae52f949977e49759e81ee7b50b822430008d96cba818",
+      "local_working_sha256": "fc90bcf08a5701b719fae52f949977e49759e81ee7b50b822430008d96cba818",
+      "receipt_sha256": "a440e140f59561042f3284a06101f4f578f856933eaccf27063a08c4b49b8efd",
+      "matches_receipt": false
+    }
+  },
+  "tools": {
+    "tools/build_assets.py": {
+      "repo_lf_sha256": "2ecb3cf2b8642376d7b77b06168b5318e6006463b4c276e2775d318b7725dafd",
+      "local_working_sha256": "2ecb3cf2b8642376d7b77b06168b5318e6006463b4c276e2775d318b7725dafd"
+    },
+    "tools/build_plugin.py": {
+      "repo_lf_sha256": "cae242e15db1a4534a277fb6f2a7fdcfa0da97586daf0abb0748dc0cf5378338",
+      "local_working_sha256": "cae242e15db1a4534a277fb6f2a7fdcfa0da97586daf0abb0748dc0cf5378338"
+    },
+    "tools/host_test.c": {
+      "repo_lf_sha256": "299e5a0671c84d5a14445857eb7f6e8b307da5cb71243a31d4cfa9ac9e6a18d1",
+      "local_working_sha256": "299e5a0671c84d5a14445857eb7f6e8b307da5cb71243a31d4cfa9ac9e6a18d1"
+    },
+    "tools/package_deliverable.py": {
+      "repo_lf_sha256": "21e1193f2df71174a8e7dcaf5ff96c6eb39508492ecea494ffc66ea8866e8227",
+      "local_working_sha256": "d4e7d6d655942f8e296497279568ec169c7cd39875db6a85503bb08029ed4c43"
+    },
+    "tools/runtime_cave_orig.json": {
+      "repo_lf_sha256": "f1212458cd08528f927b29f2855e24bab820d4e06a51e36dca94cb8acf9af9c8",
+      "local_working_sha256": "fe52606e87c9d213d25d25079c8ab52a8cdc49850aa8489680cd8efc36c350fe"
+    },
+    "tools/verify_assets.py": {
+      "repo_lf_sha256": "490d97a532696f4e0729e62a69667d7efa05e10cda6b5633f0a69c84a733e4b1",
+      "local_working_sha256": "490d97a532696f4e0729e62a69667d7efa05e10cda6b5633f0a69c84a733e4b1"
+    },
+    "tools/verify_module.py": {
+      "repo_lf_sha256": "e5bb978561390cdcdbd1a310199128079b49683aa3c42f0693fc58463e02c0b7",
+      "local_working_sha256": "e5bb978561390cdcdbd1a310199128079b49683aa3c42f0693fc58463e02c0b7"
+    }
+  },
+  "docs": {
+    "docs/01-port-analysis.md": {
+      "repo_lf_sha256": "04f40eb65ee04d79bb45b4a8dd1ace090af243c58fce46bff6614360f7ca9216",
+      "local_working_sha256": "3cdc5d4c1254587ba22d1c3728654b07d34bbcc8b9564a7e0c9eb4c0522a0234",
+      "note": "repository copy additionally has a 1-block historical-document banner inserted after the H1 title"
+    }
+  }
+}

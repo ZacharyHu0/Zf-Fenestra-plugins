@@ -1,0 +1,29 @@
+zf-vpmods v2.5 (2027-01-01) — Draft PR / 仅作测试用 (TEST ONLY)
+plugin_id: zf-vpmods
+dist_path: dist/zf-vpmods/  (4 files together: zfvpmods.wlm + zfvpmods-shared.nor + zfvpmods-video.nor + zfvpmods-photo.nor)
+doc_path: doc/zf-vpmods/README.md
+runbook_path: doc/zf-vpmods/RUNBOOK.md
+report_path: doc/zf-vpmods/01-port-report.md
+source_path: source/zf-vpmods
+card_path_on_camera: A:\FENESTRA\{zfvpmods.wlm,zfvpmods-shared.nor,zfvpmods-video.nor,zfvpmods-photo.nor}   # exFAT required; all 4 files together
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (stock EG sha256 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
+upstream_ref: QHXWL/zf-mods v0.5.8-beta2 (main commit 1539d147...) mask03 = base-essentials + photo-shooting + video-log
+module: native v4 resident, UI 2.5.0, zfvpmods.wlm 63692 B, sha256 ae8d6e8c96c68d6891e97019de8faf2ea64c054492d96c1d79cbc9d922f8e5cb
+asset_counts: shared 627 + video 2004 + photo 2818 = 5449 FNOR entries (3627 SOLID + 1822 LIVE_DATA), 509 4K pages, byte-protected overlap 0
+dropped_features: 00-platform (20 records; replaced by Fenestra v1.0 Core), 22-battery (18 records; shared code block 0x40916000 9896 B kept for 29-focal-length)
+files:
+  zfvpmods.wlm         63692 B  sha256 ae8d6e8c96c68d6891e97019de8faf2ea64c054492d96c1d79cbc9d922f8e5cb
+  zfvpmods-shared.nor  151617 B  sha256 7d5f843dbd70a0f195e8e9b197485d233695c17bad40e872a09db5769410fe09
+  zfvpmods-video.nor   288237 B  sha256 9780111d1ce410cf64e45fa86200e9f037365b6abf5b7db758e8f138eb0726a1
+  zfvpmods-photo.nor   385539 B  sha256 b3e4aee6171c88203dc08c2796707d15b76ac55e51a4bad6174b0544bec5c876
+changes_vs_2.4: removed 22-battery battery-percent display (18 records; shared code block 0x40916000 kept); other assets unchanged except shared.nor (650->627 entries); UI 2.5.0
+verified: offline verify_assets PASS + verify_module PASS (111 host tests); QEMU v25vid rc=0 (recording-spec page renders); real hardware read-only readback 2027-01-01 (statics + 19 VA samples match; 22-battery sites = stock)
+status: DRAFT PR / TEST ONLY — 3 reproduced open defects + 1 structural risk (see known_open_issues)
+known_open_issues:
+  1) faster H+ 17 fps not effective (menu saves/displays 17 fps, burst still ~12 fps, uneven shutter sound)
+  2) C15/C30: RAW grayed out as NORMAL; speed-pair change (e.g. C20 icon) still runs at C15 15 fps
+  3) power-off then power-on hangs (needs battery pull) and settings do not persist (H+ fps / C15-C30 / release-mode revert)
+  4) structural risk: 00-platform dropped (upstream = Fenestra link81 core + card adapters); possible runtime-callback dependence unproven
+notes: the 3 .nor files are FNOR overlay packs whose payload contains Nikon Zf C3.01 EG-derived bytes (~825 KB total); this is an explicit exception to the repository README statement and is submitted as a Draft PR for maintainer decision. Do NOT apply on a camera as a daily-use plugin.
+license: GPL-3.0-only (plugin source); upstream QHXWL/zf-mods GPL-3.0

@@ -1,0 +1,26 @@
+{
+  "schema": "zf-vpmods-public-rebuild-check/v1",
+  "date": "2027-01-01",
+  "purpose": "Verify that the repository LF snapshot of source/zf-vpmods (src + tools/build_plugin.py) rebuilds zfvpmods.wlm byte-identically",
+  "inputs": {
+    "source_snapshot": "source/zf-vpmods/src (LF normalized) + source/zf-vpmods/tools/build_plugin.py",
+    "fenestra_builder": "Fenestra host/build_sdk_module.py (tag v1.0.0-zf-c301, commit be60ed0cbd80f2053021be73543f084c648e437e)",
+    "assets_dir": "v2.5 assets (shadow_pages.h generated header + 3 .nor; same hashes as dist/zf-vpmods)",
+    "variant": "full",
+    "toolchain": "clang 19.1.1 (x86_64-w64-windows-gnu), Python"
+  },
+  "command": [
+    "python source/zf-vpmods/tools/build_plugin.py --variant full --fenestra-src <fenestra-v1> --assets-dir <v2_5-assets> --output <out>/module --overwrite"
+  ],
+  "result": {
+    "wlm_bytes": 63692,
+    "wlm_sha256": "ae8d6e8c96c68d6891e97019de8faf2ea64c054492d96c1d79cbc9d922f8e5cb",
+    "dist_wlm_bytes": 63692,
+    "dist_wlm_sha256": "ae8d6e8c96c68d6891e97019de8faf2ea64c054492d96c1d79cbc9d922f8e5cb",
+    "identical_to_dist": true
+  },
+  "notes": [
+    "shadow_pages.h is LF-normalized in the repository src snapshot (hash in source-hashes-lf.json); build_plugin.py copies assets_dir/shadow_pages.h into the build src dir, so the header actually compiled was the generated asset header (its hash is recorded in assets_build_receipt.json).",
+    "The generated zfvp_testcfg.h in the build src dir (UI 2.5.0, variant full) is byte-identical to the local v2_5 build."
+  ]
+}
