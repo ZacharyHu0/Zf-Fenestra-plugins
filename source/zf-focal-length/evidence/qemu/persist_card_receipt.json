@@ -1,0 +1,20 @@
+{
+  "note": "card-after-off.raw was modified in place by the t14 (reboot Off) and t15 (toggle back On) QEMU runs; the 4 GiB raw image was deleted after extraction",
+  "listing": [
+    "ROOT 'FENESTRA' {'first': 5, 'length': 32768, 'chars': 8}",
+    "ROOT 'NIKON001.DSC' {'first': 25, 'length': 512, 'chars': 12}",
+    "ROOT 'DCIM' {'first': 26, 'length': 32768, 'chars': 4}",
+    "ROOT 'NIKON' {'first': 27, 'length': 32768, 'chars': 5}",
+    "FENESTRA 'BOOT.BIN' {'first': 6, 'length': 467280, 'chars': 8}",
+    "FENESTRA 'S_6891ED.0' {'first': 21, 'length': 64, 'chars': 10}",
+    "S record: 4658434f4e4631008deb0000010000000300000000000000 2477ec17",
+    "FENESTRA 'zf-focal-length.wlm' {'first': 22, 'length': 9252, 'chars': 19}",
+    "FENESTRA 'PORTS\\x00\\x00\\x00\\x00\\x00\\x00\\x00' {'first': 28, 'length': 64, 'chars': 12}",
+    "FENESTRA 'NVM' {'first': 29, 'length': 32768, 'chars': 3}",
+    "FENESTRA 'INDEX.FXC' {'first': 32, 'length': 216, 'chars': 9}",
+    "FENESTRA 'ZF-FOCAL-PRE' {'first': 34, 'length': 64, 'chars': 12}",
+    "FENESTRA 'B_6891ED.FLG' {'first': 35, 'length': 64, 'chars': 12}",
+    "FENESTRA 'ZF-FOCAL-PREF1.BIN' {'first': 36, 'length': 20, 'chars': 18}",
+    "PREF: 464c504601000000020000000100000083c7c4de"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "checks": {
+    "validate_package_preflight": true,
+    "native_v4_entry_abi2": true,
+    "header_package_v4": true,
+    "required_0x3f0000": true,
+    "resident_tier": true,
+    "identity_zf_c301": true,
+    "card_filename": true,
+    "ui_labels_present": true,
+    "no_other_plugin_ids": true,
+    "stock_eg_sha256": true,
+    "cave_va": true,
+    "state_offset": true,
+    "template_len": true,
+    "gen_cave_runs": true,
+    "header_matches_cave_S": true,
+    "no_sentinel_left": true,
+    "nine_stock_targets_exact": true,
+    "stock_targets_subset": true,
+    "state_addr_pairs_expected": true,
+    "helper_checks_0x061d0005": true,
+    "helper_ult_sites": true,
+    "helper_format_threshold": true,
+    "helper_max_scaled": true,
+    "three_sites": true,
+    "sites_correct_and_reachable": true,
+    "template_in_wlm": true,
+    "site_entries_in_wlm": true,
+    "sites_not_protected": true,
+    "cave_region_free": true,
+    "cave_outside_eg_windows": true,
+    "no_undefined_symbols": true,
+    "no_fp_neon_in_text": true,
+    "id_unique_outside_plugin": true
+  },
+  "info": {
+    "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\plugin\\zf-focal-length\\build\\zf-focal-length\\zf-focal-length.wlm",
+    "wlm_bytes": 9252,
+    "wlm_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+    "card_stem": "zf-focal-length",
+    "card_stem_len": 15,
+    "exfat_note": "stem 15 chars > 8: exFAT card required (FAT32 SFN-mangled names are skipped by v1.0)",
+    "defines": {
+      "FL_CAVE_VA": "0x48300000",
+      "FL_STATE_OFF": "0x800",
+      "FL_PAGE_BYTES": "0x1000",
+      "FL_NOR_MAPPED": "0x40000000",
+      "FL_TEMPLATE_BYTES": "0x320",
+      "FL_SITE_COUNT": "0x3"
+    },
+    "template_sha256": "072b4ea4e1d9768f1881b16387e05936bc90e427b0a89c5cd2777e8f7e97da30",
+    "sites": [
+      {
+        "name": "A",
+        "va": "0x40428af4",
+        "source_offset": "0x428af4",
+        "orig": "0x394c6909",
+        "repl": "0x15fb5d43",
+        "target": "0x48300000",
+        "ok": true
+      },
+      {
+        "name": "B",
+        "va": "0x4044335c",
+        "source_offset": "0x44335c",
+        "orig": "0x54000401",
+        "repl": "0x15faf344",
+        "target": "0x4830006c",
+        "ok": true
+      },
+      {
+        "name": "C",
+        "va": "0x4044342c",
+        "source_offset": "0x44342c",
+        "orig": "0x36080137",
+        "repl": "0x15faf32f",
+        "target": "0x483000e8",
+        "ok": true
+      }
+    ],
+    "protected_range_count": 55,
+    "undefined_symbols": [],
+    "fp_hits": [],
+    "id_clashes": []
+  }
+}

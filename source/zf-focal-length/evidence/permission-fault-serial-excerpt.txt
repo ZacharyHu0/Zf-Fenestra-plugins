@@ -1,0 +1,61 @@
+# Excerpt from QEMU serial log (run-t1..t4, first RX-attribute build): APPLV takes a
+# level-3 permission fault writing FlState through the RX-mapped cave page.
+# Fixed by mapping the cave page RWX (attributes 0xE = (0xC & ~3) | 2).
+
+**** !! exception !! ****
+ Sync error
+ excpno [0] EC = 00000025 : Data abort.
+
+  There may be a problem with data access. See ISS information.
+   ISS : 0x4f
+   ISS WnR[bit6] : 1
+    - Abort caused by an instruction writing to a memory location.
+   ISS DFSC[bit5:0] : 0x0f
+    - Permission fault.
+
+ Engine Ver.03.01.00 - 0
+ 2027/1/1 04:11:37(UTC)
+
+ cpu no     : 1
+ cpu vecno  : 0
+ time       : [0000000000686160h]
+ interrupt  : 0
+ task indp  : 0x0
+ sch id     : 0x00000000(0)
+ run task   : 0x0000010A(266)
+ task       : [APPLV]
+ PC         : 0x048300094
+ SP         : 0xA06F04D90
+ SPSEL      : 0x0
+ PSTATE [80000004h]
+  X[0]      =0000000A028400F0, X[1]      =0000000000000028
+  X[2]      =0000000000000010, X[3]      =0000000000000000
+  X[4]      =0000000000000004, X[5]      =0000000A06F04DAC
+  X[6]      =00000000FFFFFFFF, X[7]      =0000000000000000
+  X[8](XR)  =0000000A0341C9B0, X[9]      =0000000A0341D068
+  X[10]     =0000000000000000, X[11]     =0000000048300800
+  X[12]     =0000000000000001, X[13]     =000000000000003B
+  X[14]     =0000000000000001, X[15]     =0000000A0283DBB0
+  X[16](IP0)=0000000A171FC54C, X[17](IP1)=0000000000000800
+  X[18](PR) =0000000A17127AE0, X[19]     =0000000000000000
+  X[20]     =0000000000000000, X[21]     =0000000000000000
+  X[22]     =0000000000000000, X[23]     =000000000000003F
+  X[24]     =0000000000000003, X[25]     =000000000000015E
+  X[26]     =0000000000000001, X[27]     =0000000A0341D3D9
+  X[28]     =0000000000000001, X[29](FP) =0000000000000000
+  X[30](LR) =000000004043619C
+ ESR =9600004F(ISS:00004F)
+ FAR =0000000048300810
+
+  PC is the address of the program that was executing when the exception occurred.
+  FAR is the faulting address for all synchronous Instruction or Data Abort and PC alignment fault.
+  To find out what is located at those address, look at the map file or text file in the elf folder.
+
+ Outputs stack information in use.
+ stack[sp=0xa06f04d90, 624B]: 
+ [a06f04d90] 0000000a0341d3d9 0000000a06f04e2c
+ [a06f04da0] 0000000000000000 0000000000000001
+ [a06f04db0] 0000000000000001 00000000429e9950
+ [a06f04dc0] 0000000a0341d3d9 000000000000003b
+ [a06f04dd0] 0000000000000037 000000004043619c
+ [a06f04de0] 0000000a0341c9b0 0

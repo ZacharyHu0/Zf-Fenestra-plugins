@@ -1,0 +1,38 @@
+{
+  "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\plugin\\zf-focal-length\\build\\zf-focal-length\\zf-focal-length.wlm",
+  "wlm_bytes": 9252,
+  "wlm_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+  "module": {
+    "id": "zf-focal-length",
+    "file": "zf-focal-length.wlm",
+    "sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+    "bytes": 9252,
+    "required": 4128768,
+    "optional": 0,
+    "enabled": true,
+    "portable": false,
+    "lifecycle_tier": "resident",
+    "trigger_mask": 0
+  },
+  "preflight": {
+    "package_bytes": 9252,
+    "image_bytes": 22160,
+    "entry_offset": 6152,
+    "segments": 4,
+    "relocations": 2,
+    "required": 4128768,
+    "optional": 0,
+    "header_bytes": 128,
+    "header_flags": 0,
+    "entry_abi": 2,
+    "native_stack_bytes": 0,
+    "user_stack_bytes": 0,
+    "period_ms": 33,
+    "budget_ms": 100,
+    "init_array_offset": 0,
+    "init_array_count": 0,
+    "lifecycle_tier": 0,
+    "lifecycle_tier_name": "resident",
+    "trigger_mask": 0
+  }
+}

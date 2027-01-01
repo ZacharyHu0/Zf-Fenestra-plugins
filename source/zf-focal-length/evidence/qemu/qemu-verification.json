@@ -1,0 +1,293 @@
+{
+  "status": "PASS_QEMU",
+  "date": "2027-01-01",
+  "candidate": {
+    "module_id": "zf-focal-length",
+    "file": "zf-focal-length.wlm",
+    "bytes": 9252,
+    "sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+    "root_page_title": "focal length display",
+    "switch_label": "Focal length display"
+  },
+  "qemu": {
+    "binary": "/home/zihao/zf-qemu/.cache/build-evf/qemu-system-aarch64",
+    "machine": "nikon-zf (lens=on, zf-lens-settings=50:100 unless noted)"
+  },
+  "inputs": {
+    "BOOT.BIN": "7be81ff055c0ba41dc7362a5cf422750b2d689ae84a74832b9465875501e3540",
+    "P_6891ED.BIN": "6d0f912165dca3d98ad333a53fca1b95256f22c2e03ac8e05dc4c323aaea2377",
+    "bios.eg.bin": "08ff02279150b0e864a180af99a06181cd7555b979ebe96a810152ebfc22ff09",
+    "stock_eg": "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08"
+  },
+  "verified": [
+    "Native v4 module zf-focal-length.wlm (sha256 above) loads on Fenestra v1.0 Zf card boot; task maps cave page 0x48300000 (RWX attr 0xE) and applies the 3-site camera.nor.redirect batch; readback at 0x40428af4/0x4044335c/0x4044342c equals the replacement B words.",
+    "Live view with the QEMU lens model (50:100): helper stage=6, focal cache 0x1f4 (50.0 mm) -> State.last=500 -> OSD text shows \"50mm\" next to the power-zoom hand icon (stock control without the module shows the icon with no number).",
+    "Lens focal change (zf-lens-settings=85:100): State.last=850 and the OSD shows \"85mm\" (dynamic value).",
+    "WonderLantern lists zf-focal-length; page title \"focal length display\"; rows: Focal length display (FX_UI_SWITCH On), State (\"On 50.0mm st6\"), Diag (\"A1 B9 C1 H10 X1 P0\"), Back.",
+    "Switch to Off: State.enabled=0, State.last=0, b_changes=2; preference file ZF-FOCAL-PREF0.BIN written (FLPF v1 seq1 index0); after leaving the menu live view shows the stock appearance (icon, no number).",
+    "Reboot with the same card (after clearing the abnormal-shutdown flag B_6891ED.FLG, as a normal camera power-off would): module loads with enabled=0 from the preference (P1), patches reapplied, live view without a number.",
+    "Switch back On from the persisted Off state: enabled=1, last=500, preference ZF-FOCAL-PREF1.BIN written (seq2 index1), live view shows \"50mm\" again."
+  ],
+  "negative_or_limits": [
+    "First QEMU attempt patched the cave page with attribute 0xF (RX): the APPLV task took a level-3 permission fault on the first state store (FAR 0x48300810, ESR 0x9600004F). Fixed by mapping the cave page RWX (attr 0xE = (orig & ~3) | 2; native_rtos.c buffer staging uses 2=RWX, 3=RX).",
+    "A reboot right after QMP quit hits Fenestra safe mode because the abnormal-shutdown flag A:\\FENESTRA\\B_6891ED.FLG is left set by the forced exit; deleting that file entry in the card image (equivalent to a normal power-off clearing it) restores the normal module load. This is a QEMU harness artifact, not a module behaviour.",
+    "QEMU uses a synthetic lens/state (one focal value per boot). Real zoom-drag redraw, non-CPU lens fallback (-1), power-zoom precedence, >=1000 mm truncation and movie recording hide/clean-DISP behaviour were not exercised on a camera nor in QEMU.",
+    "QEMU cannot prove real-hardware timing/cache/page-table behaviour; device validation is still required."
+  ],
+  "runs": {
+    "ctrl": {
+      "module_sha256": null,
+      "shots": null,
+      "state": null,
+      "sites": {
+        "site_0": false,
+        "site_1": false,
+        "site_2": false
+      }
+    },
+    "t1": {
+      "module_sha256": "8e1617da6a8fbc2f0921c3a26a378b7959b35abf39e3e450b010ac3ea62b3b4b",
+      "shots": null,
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 0,
+        "a_calls": 0,
+        "b_calls": 0,
+        "c_calls": 0,
+        "b_changes": 0,
+        "stage": 0,
+        "h_calls": 0
+      },
+      "sites": {
+        "site_0": false,
+        "site_1": false,
+        "site_2": false
+      }
+    },
+    "t2": {
+      "module_sha256": "97c02280d64f2724938ca5d883a132c29b970706d8a6d8d71255550c57d23a39",
+      "shots": null,
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 0,
+        "a_calls": 0,
+        "b_calls": 0,
+        "c_calls": 0,
+        "b_changes": 0,
+        "stage": 0,
+        "h_calls": 0,
+        "err_stage": 0,
+        "err_rc": 0
+      },
+      "sites": {
+        "site_0": false,
+        "site_1": false,
+        "site_2": false
+      }
+    },
+    "t3": {
+      "module_sha256": "c7e26761e2661cbea9aff2f170571b8a140023a42957442ab3c32dc7995f5495",
+      "shots": null,
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 0,
+        "a_calls": 0,
+        "b_calls": 0,
+        "c_calls": 0,
+        "b_changes": 0,
+        "stage": 0,
+        "h_calls": 0,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18
+      },
+      "sites": {
+        "site_0": false,
+        "site_1": false,
+        "site_2": false
+      }
+    },
+    "t4": {
+      "module_sha256": "26987f9645c4f39254997966f0ec0bec9ff09f6aecfed961fd2c3d4b7de60b7e",
+      "shots": null,
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 0,
+        "a_calls": 0,
+        "b_calls": 0,
+        "c_calls": 0,
+        "b_changes": 0,
+        "stage": 0,
+        "h_calls": 0,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17297000",
+        "diag_pa_hi": "0xa"
+      },
+      "sites": {
+        "site_0": false,
+        "site_1": false,
+        "site_2": false
+      }
+    },
+    "t5": {
+      "module_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+      "shots": null,
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 500,
+        "a_calls": 1,
+        "b_calls": 122,
+        "c_calls": 1,
+        "b_changes": 1,
+        "stage": 6,
+        "h_calls": 123,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17297000",
+        "diag_pa_hi": "0xa"
+      },
+      "sites": {
+        "site_0": true,
+        "site_1": true,
+        "site_2": true
+      }
+    },
+    "t6-lens85": {
+      "module_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+      "shots": null,
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 850,
+        "a_calls": 1,
+        "b_calls": 96,
+        "c_calls": 1,
+        "b_changes": 1,
+        "stage": 6,
+        "h_calls": 97,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17297000",
+        "diag_pa_hi": "0xa"
+      },
+      "sites": {
+        "site_0": true,
+        "site_1": true,
+        "site_2": true
+      }
+    },
+    "t12ui": {
+      "module_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+      "shots": [
+        "wl",
+        "page",
+        "picker",
+        "picker_off",
+        "off",
+        "lv_after_off"
+      ],
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 0,
+        "last_signed": 0,
+        "a_calls": 1,
+        "b_calls": 9,
+        "c_calls": 1,
+        "b_changes": 2,
+        "stage": 6,
+        "h_calls": 10,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17297000",
+        "diag_pa_hi": "0xa"
+      },
+      "sites": {
+        "site_0": true,
+        "site_1": true,
+        "site_2": true
+      }
+    },
+    "t13persist": {
+      "module_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+      "shots": null,
+      "state": null,
+      "sites": {
+        "site_0": false,
+        "site_1": false,
+        "site_2": false
+      }
+    },
+    "t14persist": {
+      "module_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+      "shots": null,
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 0,
+        "last_signed": 0,
+        "a_calls": 0,
+        "b_calls": 0,
+        "c_calls": 0,
+        "b_changes": 0,
+        "stage": 0,
+        "h_calls": 0,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17252000",
+        "diag_pa_hi": "0xa"
+      },
+      "sites": {
+        "site_0": true,
+        "site_1": true,
+        "site_2": true
+      }
+    },
+    "t15on": {
+      "module_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+      "shots": [
+        "wlp",
+        "page_off",
+        "pick_on",
+        "after_on",
+        "lv_on"
+      ],
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 500,
+        "a_calls": 2,
+        "b_calls": 65,
+        "c_calls": 2,
+        "b_changes": 1,
+        "stage": 6,
+        "h_calls": 67,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17252000",
+        "diag_pa_hi": "0xa"
+      },
+      "sites": {
+        "site_0": true,
+        "site_1": true,
+        "site_2": true
+      }
+    }
+  }
+}
