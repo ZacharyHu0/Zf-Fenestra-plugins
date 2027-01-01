@@ -32,11 +32,12 @@
   },
   "doc_files_sha256": {
     "doc/zf-face-priority/01-port-report.md": "2426458f12b856e1fbef5354cdd39d76b657324250eafbf0a4ab99edb9654e5b",
-    "doc/zf-face-priority/README.md": "c7c373f7c45e151cc5c36b6ecba5a2907dfffc69e96b600489993a239718fb64",
+    "doc/zf-face-priority/CONTRIBUTING.md": "ab6a46c2f2a0258c0bc0e86bca40968ca28af9a5953865145a8e7be85a6cf48c",
+    "doc/zf-face-priority/README.md": "eb4358a97293a765b7fd308a25b42c324b76554f07fe75d529ceae4ac45c6a66",
     "doc/zf-face-priority/RUNBOOK.md": "f8ac71d231e549f22ffd746562e2021c67a0e30c769b2ce99b4cb47c036de4f3"
   },
   "source_docs_sha256": {
-    "source/zf-face-priority/README.md": "1b2596f303a48ef3159cb053c0ef211dd54e6477fab386423612c482e2768197",
+    "source/zf-face-priority/README.md": "b492b9d2fa538f5e4633f97dc841f65134905dda9758ddbad6762ba811fab3ac",
     "source/zf-face-priority/PROGRESS.md": "14eaddcf1127bc4134f1944313798b519b4fa7a53bf4352703b9ebc6fc52ca0c",
     "source/zf-face-priority/LICENSE-z8-extended-GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
   },

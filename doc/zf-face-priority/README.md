@@ -8,6 +8,8 @@
 > **卡格式**：卡必须是 **exFAT**。`faceprio.wlm` 文件名长 12 字符，超过 Fenestra v1.0 的 FAT32 ≤8 字符短名规则；FAT32 下会被 SFN 改写为带 `~` 的名字并跳过。  
 > **Blue box 请保持 Off**：蓝框代码在 v2.8/v2.9 有 fault 史，本版未改蓝框；本 PR 不恢复/不建议打开它。
 
+> **希望协助构建/验证这个插件？** 见 [CONTRIBUTING.md](CONTRIBUTING.md)：构建/测试环境、最需要的帮助清单、参与规则与回填模板。
+
 ## 这是什么
 
 把 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/face-priority`（main commit `6cd9846e854aca7760653dfca06279d20bd9af1d`，GPL-3.0-only）适配为 **Fenestra v1.0 Zf C3.01** 原生常驻插件（native v4，`target zf-c301`）：
@@ -125,6 +127,7 @@ v2.14 数据说明阻塞点是“worker 认出了 VIP（gid3）但 gid3 不在 S
 | [`01-port-report.md`](01-port-report.md) | 移植/设计报告：静态证据、门控、补偿/残余风险、离线验收 |
 | [`../../source/zf-face-priority/README.md`](../../source/zf-face-priority/README.md) | 源码目录、构建/测试命令、证据索引、许可 |
 | [`../../source/zf-face-priority/PROGRESS.md`](../../source/zf-face-priority/PROGRESS.md) | 公开进度入口 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 协作指南：构建/测试、需要的帮助（P0 真机验证 / P1 副作用与 FaceInd-only / P2 误匹配与 c0）、PR 与证据规则、回填模板 |
 
 ## 许可
 
