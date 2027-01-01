@@ -1,0 +1,99 @@
+{
+  "base": "plugin/zf-more-ctrl/build/v1/strict_records_full.json (321 records, 33906 B)",
+  "removed_count": 18,
+  "removed_bytes": 92,
+  "kept_count": 303,
+  "kept_bytes": 33814,
+  "removed": [
+    {
+      "va": "0x40d5bd2c",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40d5e64c",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40d5ff2c",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40d65f80",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40d664a4",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40d69690",
+      "len": 8,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40d6b250",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40f08460",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40f0bfa0",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40f0bff0",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40f0c010",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40f135ac",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x40f155fc",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0x41042ea4",
+      "len": 4,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0xa028f0878",
+      "len": 8,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0xa02adab10",
+      "len": 8,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0xa02adab28",
+      "len": 8,
+      "tag": "feat:42"
+    },
+    {
+      "va": "0xa02adab30",
+      "len": 8,
+      "tag": "feat:42"
+    }
+  ]
+}

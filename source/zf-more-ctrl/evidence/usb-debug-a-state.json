@@ -1,0 +1,63 @@
+{
+  "schema": "zf-more-ctrl-usbdebug-read/v1",
+  "timestamp_utc": "2027-01-01T08:19:23.880011+00:00",
+  "user_state_label": "A",
+  "authorized": "\u53ea\u8bfb 0xa035b46b8, 0x0d15100c, 0x40396a98 \u54044\u5b57\u8282",
+  "addresses": {
+    "copy_skip": "0xa035b46b8",
+    "port3_resume": "0xd15100c",
+    "precheck_word": "0x40396a98"
+  },
+  "status_before": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "session": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "reads": {
+    "copy_skip": {
+      "address": "0xa035b46b8",
+      "count": 4,
+      "hex_le": "01000000",
+      "u32_le": 1
+    },
+    "port3_resume": {
+      "address": "0xd15100c",
+      "count": 4,
+      "hex_le": "04680000",
+      "u32_le": 26628
+    },
+    "precheck_word": {
+      "address": "0x40396a98",
+      "count": 4,
+      "hex_le": "6aba1894",
+      "u32_le": 2484648554
+    }
+  },
+  "status_after": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "session": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "session_closed": true,
+  "exit_code": 0
+}

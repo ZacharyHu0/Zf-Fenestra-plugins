@@ -1,0 +1,177 @@
+{
+  "schema": "zf-more-ctrl-verify/v1",
+  "checks": {
+    "package_validate": {
+      "ok": true
+    },
+    "entry_abi_2": {
+      "ok": true
+    },
+    "target_identity": {
+      "ok": true
+    },
+    "lifecycle_resident": {
+      "ok": true
+    },
+    "native_required_capabilities": {
+      "ok": true,
+      "detail": 4128768
+    },
+    "no_wx_segment": {
+      "ok": true,
+      "detail": []
+    },
+    "no_undefined_symbols": {
+      "ok": true,
+      "detail": ""
+    },
+    "symbol_fenestra_native_entry": {
+      "ok": true
+    },
+    "symbol_zfmc_task_main": {
+      "ok": true
+    },
+    "symbol_g_pool": {
+      "ok": true
+    },
+    "symbol_g_task_stack": {
+      "ok": true
+    },
+    "symbol_g_task_record": {
+      "ok": true
+    },
+    "symbol_zfmc_records": {
+      "ok": true
+    },
+    "symbol_zfmc_orig": {
+      "ok": true
+    },
+    "symbol_zfmc_patch": {
+      "ok": true
+    },
+    "symbol_page_replace": {
+      "ok": true
+    },
+    "g_pool_align_4096": {
+      "ok": true,
+      "detail": "0x21000"
+    },
+    "g_pool_size_64_pages": {
+      "ok": true,
+      "detail": 262144
+    },
+    "zfmc_records_size": {
+      "ok": true,
+      "detail": 7272
+    },
+    "record_count": {
+      "ok": true,
+      "detail": 303
+    },
+    "record_bytes": {
+      "ok": true,
+      "detail": 33814
+    },
+    "route_page_records_4": {
+      "ok": true,
+      "detail": [
+        "0x40338a1c",
+        "0x40338aec",
+        "0x40338ee8",
+        "0x403e42b4"
+      ]
+    },
+    "live_records_present": {
+      "ok": true,
+      "detail": 7
+    },
+    "cave_records_present": {
+      "ok": true,
+      "detail": 48
+    },
+    "zfmc_orig_bytes_match_records": {
+      "ok": true,
+      "detail": {
+        "elf_size": 33814,
+        "records_size": 33814
+      }
+    },
+    "zfmc_patch_bytes_match_records": {
+      "ok": true,
+      "detail": {
+        "elf_size": 33814,
+        "records_size": 33814
+      }
+    },
+    "zfmc_records_match_records": {
+      "ok": true,
+      "detail": {
+        "first_mismatches": []
+      }
+    },
+    "no_fp_simd": {
+      "ok": true,
+      "detail": []
+    },
+    "instr_at_s1e1r": {
+      "ok": true
+    },
+    "instr_at_s1e1w": {
+      "ok": true
+    },
+    "instr_dc_cvac": {
+      "ok": true
+    },
+    "instr_ic_ialluis": {
+      "ok": true
+    },
+    "instr_par_el1": {
+      "ok": true
+    },
+    "const_a04d53580": {
+      "ok": true
+    },
+    "const_40172608": {
+      "ok": true
+    },
+    "const_4016f1d0": {
+      "ok": true
+    },
+    "route_table_in_rodata": {
+      "ok": true
+    }
+  },
+  "failures": [],
+  "package": {
+    "wlm_bytes": 85016,
+    "wlm_sha256": "82a47fd7701e5566e67ed4ed36f1ce8ebde85157f6b828087aafd5d95ee72ba3",
+    "entry_abi": 2,
+    "preflight": {
+      "package_bytes": 85016,
+      "image_bytes": 397324,
+      "entry_offset": 80092,
+      "segments": 4,
+      "relocations": 0,
+      "required": 4128768,
+      "optional": 0,
+      "header_bytes": 128,
+      "header_flags": 0,
+      "entry_abi": 2,
+      "native_stack_bytes": 0,
+      "user_stack_bytes": 0,
+      "period_ms": 33,
+      "budget_ms": 100,
+      "init_array_offset": 0,
+      "init_array_count": 0,
+      "lifecycle_tier": 0,
+      "lifecycle_tier_name": "resident",
+      "trigger_mask": 0
+    }
+  },
+  "tables": {
+    "route_page": 4,
+    "cave": 48,
+    "live": 7
+  },
+  "status": "PASS"
+}

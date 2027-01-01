@@ -1,0 +1,45 @@
+{
+  "schema": "zf-more-ctrl-usbdebug-read/v1",
+  "timestamp_utc": "2027-01-01T08:28:32.996824+00:00",
+  "user_state_label": "B",
+  "authorized": "\u53ea\u8bfb 0xa035b46b8 \u7684 4 \u5b57\u8282\uff08copy_skip \u6807\u5fd7\uff09",
+  "address": "0xa035b46b8",
+  "status_before": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "session": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "read": {
+    "address": "0xa035b46b8",
+    "count": 4,
+    "hex_le": "01000000",
+    "u32_le": 1
+  },
+  "status_after": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "session": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "session_closed": true,
+  "exit_code": 0
+}
