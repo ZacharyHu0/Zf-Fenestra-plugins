@@ -1,0 +1,174 @@
+{
+  "schema": "zf-ai-af-qemu-ui-persistence/v1",
+  "date": "2027-01-01",
+  "environment": "WSL ubuntu2404 + Nikon Zf C3.01 QEMU model, 4x cortex-a53, 120 s per phase, offline",
+  "module_wlm_bytes": 118475,
+  "module_wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f",
+  "method": "QMP MCU key navigation: Setup -> WonderLantern -> zf-ai-af -> down 7 rows -> OK toggles Sync AI AF to AF Box. p1 starts with valid AFOPT0.CFG and no AIAF_L4.CFG; p2/p3 rebuild a clean exFAT boot card from the FENESTRA files read out of the previous phase card image (including newly written AIAF_L4.CFG/AFOPT0/1), because QEMU run.py abrupt stop leaves B_6891ED.FLG safe-mode flag. This is not same-image reboot and not physical-device behavior.",
+  "phases": {
+    "p1": {
+      "diag": {
+        "version": 5,
+        "installed": 1,
+        "enabled": 1,
+        "last_error_signed": 0,
+        "b1_gate_calls": 224,
+        "depth_grid_b1_ok": 224,
+        "b1_feature_mask": 15,
+        "l4_requested": 1,
+        "l4_installed": 1,
+        "l4_active": 1,
+        "l4_last_error_signed": 0,
+        "l4_gate_calls": 0,
+        "l4_hook_calls": 0,
+        "l4_sync_hits": 0
+      },
+      "card_after": {
+        "sd": {
+          "l4_cfg": {
+            "bytes": 16,
+            "sha256": "2ac26d45f2270c44671146a60037c616f1f45920239f433bc06f1a0dd0a34782",
+            "hex": "5a464c310100100001000000fd0952f9",
+            "is_regular_16b": true
+          },
+          "afopt0_present": true,
+          "afopt1_present": true,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        },
+        "microsd": {
+          "l4_cfg": null,
+          "afopt0_present": true,
+          "afopt1_present": false,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        }
+      }
+    },
+    "p2": {
+      "diag": {
+        "version": 5,
+        "installed": 1,
+        "enabled": 1,
+        "last_error_signed": 0,
+        "b1_gate_calls": 223,
+        "depth_grid_b1_ok": 223,
+        "b1_feature_mask": 15,
+        "l4_requested": 0,
+        "l4_installed": 1,
+        "l4_active": 0,
+        "l4_last_error_signed": 0,
+        "l4_gate_calls": 120,
+        "l4_hook_calls": 120,
+        "l4_sync_hits": 0
+      },
+      "card_after": {
+        "sd": {
+          "l4_cfg": {
+            "bytes": 16,
+            "sha256": "7f2a974aa39a2cd7a9413680d0ed2b726c5c781aa9fcc96f3f40c31c0ac391ff",
+            "hex": "5a464c3101001000000000006309f835",
+            "is_regular_16b": true
+          },
+          "afopt0_present": true,
+          "afopt1_present": true,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        },
+        "microsd": {
+          "l4_cfg": {
+            "bytes": 16,
+            "sha256": "2ac26d45f2270c44671146a60037c616f1f45920239f433bc06f1a0dd0a34782",
+            "hex": "5a464c310100100001000000fd0952f9",
+            "is_regular_16b": true
+          },
+          "afopt0_present": true,
+          "afopt1_present": true,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        }
+      }
+    },
+    "p3": {
+      "diag": {
+        "version": 5,
+        "installed": 1,
+        "enabled": 1,
+        "last_error_signed": 0,
+        "b1_gate_calls": 190,
+        "depth_grid_b1_ok": 190,
+        "b1_feature_mask": 15,
+        "l4_requested": 0,
+        "l4_installed": 0,
+        "l4_active": 0,
+        "l4_last_error_signed": -1,
+        "l4_gate_calls": 0,
+        "l4_hook_calls": 0,
+        "l4_sync_hits": 0
+      },
+      "card_after": {
+        "sd": {
+          "l4_cfg": {
+            "bytes": 16,
+            "sha256": "7f2a974aa39a2cd7a9413680d0ed2b726c5c781aa9fcc96f3f40c31c0ac391ff",
+            "hex": "5a464c3101001000000000006309f835",
+            "is_regular_16b": true
+          },
+          "afopt0_present": true,
+          "afopt1_present": true,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        },
+        "microsd": {
+          "l4_cfg": {
+            "bytes": 16,
+            "sha256": "7f2a974aa39a2cd7a9413680d0ed2b726c5c781aa9fcc96f3f40c31c0ac391ff",
+            "hex": "5a464c3101001000000000006309f835",
+            "is_regular_16b": true
+          },
+          "afopt0_present": true,
+          "afopt1_present": true,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        }
+      }
+    },
+    "pfail": {
+      "diag": {
+        "version": 5,
+        "installed": 1,
+        "enabled": 1,
+        "last_error_signed": 0,
+        "b1_gate_calls": 243,
+        "depth_grid_b1_ok": 243,
+        "b1_feature_mask": 15,
+        "l4_requested": 0,
+        "l4_installed": 0,
+        "l4_active": 0,
+        "l4_last_error_signed": -1,
+        "l4_gate_calls": 0,
+        "l4_hook_calls": 0,
+        "l4_sync_hits": 0
+      },
+      "card_after": {
+        "sd": {
+          "l4_cfg": {
+            "bytes": 32768,
+            "sha256": "bc8ab1c7e00e9115b0ec768e915cdc3e97656f6db33d42c3d2112592b5f4b3be",
+            "hex": null,
+            "is_regular_16b": false
+          },
+          "afopt0_present": true,
+          "afopt1_present": true,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        },
+        "microsd": {
+          "l4_cfg": {
+            "bytes": 32768,
+            "sha256": "bc8ab1c7e00e9115b0ec768e915cdc3e97656f6db33d42c3d2112592b5f4b3be",
+            "hex": null,
+            "is_regular_16b": false
+          },
+          "afopt0_present": true,
+          "afopt1_present": false,
+          "wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f"
+        }
+      }
+    }
+  },
+  "boundary": "QEMU UI evidence only; does not prove real-device reboot persistence, l4_sync_hits hits or AF geometry. pfail blocks AIAF_L4.CFG with a same-name directory; it does not cover torn writes. Screenshots are under doc/zf-ai-af/images/."
+}

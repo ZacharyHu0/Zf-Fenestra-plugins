@@ -38,6 +38,19 @@ void aiaf_cfg_finalize(ExtAfOptCfg *c, uint32_t seq);
 int  aiaf_cfg_valid(const ExtAfOptCfg *c);
 int  aiaf_cfg_parse(ExtAfOptCfg *out, const uint8_t raw[64]);
 
+/* ---- AIAF_L4.CFG codec: persisted optional AF box sync toggle ---- */
+#define AIAF_L4_CFG_MAGIC   UINT32_C(0x314C465A) /* 'ZFL1' little-endian */
+#define AIAF_L4_CFG_VERSION 1u
+#define AIAF_L4_CFG_BYTES   16u
+
+/* 16 B standalone record: magic/version/size/on/reserved[3]/crc32.
+ * Kept outside AFOPT0/1.CFG so the 64 B ZAF1 v1 layout stays unchanged.
+ * encode returns 1 on success (0 if raw is NULL).
+ * parse returns 1 only for a valid record and writes 0/1 to *out_on; a
+ * missing/corrupt record must be treated as Off by the caller. */
+int aiaf_l4_cfg_encode(uint8_t raw[AIAF_L4_CFG_BYTES], int on);
+int aiaf_l4_cfg_parse(const uint8_t raw[AIAF_L4_CFG_BYTES], int *out_on);
+
 /* Dual-slot AFOPT0.CFG / AFOPT1.CFG selection and alternation (pure).
  * Returns 1 and fills out/slot_out when at least one slot is valid (higher
  * seq wins; equal seq keeps slot 0, matching upstream "tmp.seq > best_seq"). */

@@ -179,6 +179,41 @@ static void test_cfg_parse_pick_slot(void)
     CHECK(aiaf_cfg_write_slot(1u, 1u) == 0u);
 }
 
+static void test_l4_cfg_codec(void)
+{
+    uint8_t raw[AIAF_L4_CFG_BYTES];
+    uint8_t t[AIAF_L4_CFG_BYTES];
+    int on = 7;
+
+    CHECK(AIAF_L4_CFG_BYTES == 16u);
+    CHECK(AIAF_L4_CFG_VERSION == 1u);
+    CHECK(AIAF_L4_CFG_MAGIC == UINT32_C(0x314C465A));
+    CHECK(aiaf_l4_cfg_encode(NULL, 1) == 0);
+    memset(raw, 0xAA, sizeof(raw));
+    CHECK(aiaf_l4_cfg_encode(raw, 0) == 1);
+    CHECK(raw[0] == 'Z' && raw[1] == 'F' && raw[2] == 'L' && raw[3] == '1');
+    CHECK(raw[4] == 1u && raw[5] == 0u && raw[6] == 16u && raw[7] == 0u);
+    CHECK(raw[8] == 0u && raw[9] == 0u && raw[10] == 0u && raw[11] == 0u);
+    CHECK(aiaf_l4_cfg_parse(raw, &on) == 1 && on == 0);
+    CHECK(aiaf_l4_cfg_parse(raw, NULL) == 0);
+    CHECK(aiaf_l4_cfg_parse(NULL, &on) == 0);
+    CHECK(aiaf_l4_cfg_encode(raw, 9) == 1);
+    CHECK(raw[8] == 1u);
+    on = 0;
+    CHECK(aiaf_l4_cfg_parse(raw, &on) == 1 && on == 1);
+
+    /* Any corrupt field fails closed; the output is untouched on rejection. */
+    memcpy(t, raw, sizeof(t)); t[0] ^= 1u; CHECK(aiaf_l4_cfg_parse(t, &on) == 0);
+    memcpy(t, raw, sizeof(t)); t[1] ^= 1u; CHECK(aiaf_l4_cfg_parse(t, &on) == 0);
+    memcpy(t, raw, sizeof(t)); t[4] = 2u; CHECK(aiaf_l4_cfg_parse(t, &on) == 0);
+    memcpy(t, raw, sizeof(t)); t[6] = 15u; CHECK(aiaf_l4_cfg_parse(t, &on) == 0);
+    memcpy(t, raw, sizeof(t)); t[8] = 2u; CHECK(aiaf_l4_cfg_parse(t, &on) == 0);
+    memcpy(t, raw, sizeof(t)); t[9] = 1u; CHECK(aiaf_l4_cfg_parse(t, &on) == 0);
+    memcpy(t, raw, sizeof(t)); t[12] ^= 1u; CHECK(aiaf_l4_cfg_parse(t, &on) == 0);
+    CHECK(on == 1);
+    CHECK(raw[12] != 0u || raw[13] != 0u || raw[14] != 0u || raw[15] != 0u);
+}
+
 static void test_preset_params(void)
 {
     uint32_t prof = 99u, pfm = 0u, bfm = 0u;
@@ -1263,6 +1298,7 @@ int main(void)
     test_cfg_default();
     test_cfg_finalize_and_valid();
     test_cfg_parse_pick_slot();
+    test_l4_cfg_codec();
     test_preset_params();
     test_effective_b1();
     test_menu_actions();

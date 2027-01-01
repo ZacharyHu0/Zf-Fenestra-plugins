@@ -1,4 +1,4 @@
-zf-ai-af v12 (2027-01-01)
+zf-ai-af v13 (2027-01-01)
 plugin_id: zf-ai-af
 dist_path: dist/zf-ai-af/zf-ai-af.wlm
 doc_path: doc/zf-ai-af/README.md
@@ -7,11 +7,14 @@ report_path: doc/zf-ai-af/01-port-report.md
 source_path: source/zf-ai-af
 card_path_on_camera: A:\FENESTRA\zf-ai-af.wlm
 root_page_title: AI AF Strategy v1
-wlm_bytes: 117411
-wlm_sha256: 4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165
+wlm_bytes: 118475
+wlm_sha256: 38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f
 target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
 fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
 upstream_ref: YCX81/z8-extended modules/ai-af commit 6cd9846e854aca7760653dfca06279d20bd9af1d (GPL-3.0-only)
-status: DEVICE CONFIRMED USER-REPORTED (2027-01-01); offline validate_package + 518 host assertions + 13 offline checks + QEMU v12 PASS
-device_tested: zf-ai-af.wlm (sha256 4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165, 117411 B) user-reported on Nikon Zf C3.01 2027-01-01; evidence=source/zf-ai-af/evidence/camera-test-20270101-v12.json
-known_limitations: (1) L4 per-frame AF geometry correctness and long-duration/other-scene stability not verified; (2) stability improvement is a single-scene, user-reported, unblinded qualitative observation; (3) L4 grid rectangle unknown; current sync passes NULL and uses coordinate-mismatch/DX fallback; (4) shadow-page leaf publish is a single CAS, not strict BBM; (5) L4 is session-only and resets to Off on reboot; (6) Wave 2 AI Eye and Core 2 HD Sub-NPU are intentionally removed in v12.
+status: DEVICE CONFIRMED USER-REPORTED (2027-01-01: "这个版本没有问题了"); offline validate_package + 541 host assertions + 13 offline checks + vendor 45 + QEMU UI persistence/failure phases PASS
+supersedes: v12 zf-ai-af.wlm (117411 B, sha256 4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165); v12 removed Wave2/Core2 and had a session-only L4 toggle
+v13_changes: rename row L4 AF Writeback -> Sync AI AF to AF Box; persist the toggle in standalone A:\FENESTRA\AIAF_L4.CFG (16 B 'ZFL1' v1 CRC32), loaded only after a valid 64 B ZAF1 v1 AFOPT, default Off when missing/corrupt/AFOPT invalid; toggle writes AFOPT then AIAF_L4.CFG and changes runtime only when both succeed; AFOPT layout unchanged for v12 rollback
+known_limitations: (1) L4 per-frame AF geometry correctness and long-duration/other-scene stability not verified; (2) user confirmation was only "这个版本没有问题了" with no per-item counts/screenshots supplied; (3) L4 grid rectangle unknown; sync passes NULL and uses coordinate-mismatch/DX fallback; (4) shadow-page leaf publish is a single CAS, not strict BBM; (5) card_write_exact is non-atomic, a failed AIAF_L4.CFG write may leave a corrupt file and next boot fails closed to Off; (6) QEMU p2/p3 boot cards were rebuilt from files extracted from the previous phase's card image because QEMU run.py abrupt stop leaves B_6891ED.FLG; QEMU is not physical-device validation.
+device_tested: user-reported in chat 2027-01-01: "这个版本没有问题了。"; evidence=source/zf-ai-af/evidence/camera-test-20270101-v13.json
+qemu_evidence: source/zf-ai-af/evidence/qemu-ui-persistence.json; source/zf-ai-af/evidence/qemu-v13-ui/README.md

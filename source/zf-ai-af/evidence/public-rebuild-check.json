@@ -15,22 +15,22 @@
   },
   "build": {
     "command_template": "python tools/build_plugin.py --fenestra-src <Fenestra v1.0.0-zf-c301 checkout> --output <build-dir> --overwrite",
-    "built_bytes": 117411,
-    "built_sha256": "4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165",
-    "dist_bytes": 117411,
-    "dist_sha256": "4433a2707dd2e6fd2c5892d1cf0764612a890a6d86df12cb28e1dd2b3aab2165",
+    "built_bytes": 118475,
+    "built_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f",
+    "dist_bytes": 118475,
+    "dist_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f",
     "byte_identical_to_dist": true
   },
   "host_tests": {
-    "assertions": 518,
+    "assertions": 541,
     "failures": 0,
     "result": "PASS"
   },
   "offline_verification": {
     "checks": 13,
     "failures": [],
-    "instructions": 28401,
-    "text_symbols": 176,
+    "instructions": 28660,
+    "text_symbols": 181,
     "result": "PASS"
   },
   "vendor_check": {

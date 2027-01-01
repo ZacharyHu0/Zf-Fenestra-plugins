@@ -18,7 +18,9 @@
  * Fenestra v1.0 side:
  *   - native EL1 v4 module (entry_abi == 2), built for zf-c301;
  *   - settings page under WonderLantern module pages;
- *   - settings persisted to A:\FENESTRA\AFOPT0.CFG / AFOPT1.CFG.
+ *   - settings persisted to A:\FENESTRA\AFOPT0.CFG / AFOPT1.CFG;
+ *   - optional L4 writeback preference persisted to A:\FENESTRA\AIAF_L4.CFG
+ *     (16 B 'ZFL1' v1, separate from the frozen 64 B AFOPT ABI).
  *
  * The Zf C3.01 bridge installs commit + B1 RAM-slot hooks and optional L4
  * post-copy hook. Failure is fail-closed; no NOR/NVM is written.
@@ -100,6 +102,7 @@ extern void aiaf_core_link_anchor(void);
 
 static const char k_cfg_path0[] = "A:\\FENESTRA\\AFOPT0.CFG";
 static const char k_cfg_path1[] = "A:\\FENESTRA\\AFOPT1.CFG";
+static const char k_l4_cfg_path[] = "A:\\FENESTRA\\AIAF_L4.CFG";
 
 /* UI control ids: root 1, rows 2..11 (published ids echoed by FxUiEvent.control). */
 enum {
@@ -277,13 +280,16 @@ static int card_write_exact(const char *path, const void *src, uint32_t bytes)
 /* ------------------------------------------------------------------ */
 /* Settings load/save (dual-slot AFOPT0/1.CFG)                         */
 /* ------------------------------------------------------------------ */
-static int load_cfg_from_card(void)
+static int load_cfg_from_card(int *have_cfg)
 {
     ExtAfOptCfg c0, c1, picked;
     int have0 = 0, have1 = 0;
     uint32_t slot = 0u;
     int r0, r1;
 
+    if (have_cfg) {
+        *have_cfg = 0;
+    }
     r0 = card_read_exact(k_cfg_path0, g_cfg_raw, (uint32_t)sizeof(g_cfg_raw));
     if (r0 < 0) {
         return -1;
@@ -300,6 +306,9 @@ static int load_cfg_from_card(void)
     }
     if (aiaf_cfg_pick(have0 ? &c0 : NULL, have1 ? &c1 : NULL, &picked, &slot)) {
         g_cfg = picked;
+        if (have_cfg) {
+            *have_cfg = 1;
+        }
         atomic_store_explicit(&g_cfg_slot, slot, memory_order_release);
         atomic_store_explicit(&g_cfg_slot_valid, 1u, memory_order_release);
         atomic_store_explicit(&g_cfg_seq, g_cfg.seq, memory_order_release);
@@ -313,30 +322,79 @@ static int load_cfg_from_card(void)
     return 0;
 }
 
-static void save_cfg_to_card(uint32_t seq)
+static int save_cfg_to_card(uint32_t seq)
 {
+    ExtAfOptCfg out;
     uint32_t slot;
     int ok;
-    aiaf_cfg_finalize(&g_cfg, seq);
+    out = g_cfg;
+    aiaf_cfg_finalize(&out, seq);
     slot = aiaf_cfg_write_slot(
         atomic_load_explicit(&g_cfg_slot_valid, memory_order_acquire),
         atomic_load_explicit(&g_cfg_slot, memory_order_acquire));
-    ok = card_write_exact(slot == 0u ? k_cfg_path0 : k_cfg_path1, &g_cfg,
-                          (uint32_t)sizeof(g_cfg));
+    ok = card_write_exact(slot == 0u ? k_cfg_path0 : k_cfg_path1, &out,
+                          (uint32_t)sizeof(out));
     if (ok) {
+        g_cfg = out;
         atomic_store_explicit(&g_cfg_slot, slot, memory_order_release);
         atomic_store_explicit(&g_cfg_slot_valid, 1u, memory_order_release);
         atomic_store_explicit(&g_cfg_seq, seq, memory_order_release);
     }
+    return ok;
+}
+
+static int load_l4_cfg_from_card(void)
+{
+    uint8_t raw[AIAF_L4_CFG_BYTES];
+    int on = 0;
+    if (card_read_exact(k_l4_cfg_path, raw, (uint32_t)sizeof(raw)) == 0) {
+        if (!aiaf_l4_cfg_parse(raw, &on)) {
+            on = 0;
+        }
+    }
+    return on;
+}
+
+static int save_l4_cfg_to_card(int on)
+{
+    uint8_t raw[AIAF_L4_CFG_BYTES];
+    if (!aiaf_l4_cfg_encode(raw, on ? 1 : 0)) {
+        return 0;
+    }
+    return card_write_exact(k_l4_cfg_path, raw, (uint32_t)sizeof(raw));
 }
 
 static void commit_cfg(void)
 {
     uint32_t seq = atomic_fetch_add_explicit(&g_cfg_seq, 1u, memory_order_acq_rel) + 1u;
     atomic_store_explicit(&g_user_changed, 1u, memory_order_release);
-    save_cfg_to_card(seq);
+    if (save_cfg_to_card(seq)) {
+        /* Keep the standalone L4 preference file in sync when AFOPT is saved so
+         * a stale file from a deleted/reset AFOPT cannot reappear after a later
+         * save. */
+        (void)save_l4_cfg_to_card(zf_bridge_l4_requested() ? 1 : 0);
+    }
     zf_bridge_apply_cfg(&g_cfg);
     atomic_store_explicit(&g_ui_dirty, 1u, memory_order_release);
+}
+
+/* Persist the L4 toggle only when BOTH the main AFOPT and the standalone L4
+ * file were written. This prevents a fresh-card / failed-AFOPT case from
+ * showing On now and silently reverting to Off after the next boot. */
+static int commit_l4_toggle(int on)
+{
+    uint32_t seq = atomic_fetch_add_explicit(&g_cfg_seq, 1u, memory_order_acq_rel) + 1u;
+    if (!save_cfg_to_card(seq)) {
+        return 0;
+    }
+    if (!save_l4_cfg_to_card(on)) {
+        return 0;
+    }
+    atomic_store_explicit(&g_user_changed, 1u, memory_order_release);
+    zf_bridge_set_l4_writeback(on);
+    zf_bridge_apply_cfg(&g_cfg);
+    atomic_store_explicit(&g_ui_dirty, 1u, memory_order_release);
+    return 1;
 }
 
 /* ------------------------------------------------------------------ */
@@ -499,7 +557,7 @@ static const char *const k_row_labels[CTL_LAST] = {
     "Occlusion Coast",
     "Part Stability",
     "AF Depth Shrink",
-    "L4 AF Writeback",
+    "Sync AI AF to AF Box",
     "Status",
     "Firmware bridge"
 };
@@ -615,7 +673,8 @@ static void handle_ui_event(const FxUiEvent *e)
         return;
     }
     if (e->control == CTL_L4) {
-        int on = zf_bridge_l4_requested() ? 1 : 0;
+        int current = zf_bridge_l4_requested() ? 1 : 0;
+        int on = current;
         if (activate) {
             on = on ? 0 : 1;
         } else if (change) {
@@ -626,7 +685,9 @@ static void handle_ui_event(const FxUiEvent *e)
         } else {
             return;
         }
-        zf_bridge_set_l4_writeback(on);
+        if (on != current) {
+            (void)commit_l4_toggle(on);
+        }
         atomic_store_explicit(&g_ui_dirty, 1u, memory_order_release);
         return;
     }
@@ -739,16 +800,21 @@ static void ui_task_main(void *arg)
                 if (atomic_load_explicit(&g_user_changed, memory_order_acquire)) {
                     cfg_done = 1;
                     zf_bridge_apply_cfg(&g_cfg);
-                } else if (load_cfg_from_card() == 0) {
-                    cfg_done = 1;
-                    zf_bridge_apply_cfg(&g_cfg);
                 } else {
-                    ++cfg_attempts;
-                    if (cfg_attempts >= 8u) {
-                        aiaf_cfg_default(&g_cfg);
+                    int have_cfg = 0;
+                    if (load_cfg_from_card(&have_cfg) == 0) {
                         cfg_done = 1;
                         zf_bridge_apply_cfg(&g_cfg);
-                        atomic_store_explicit(&g_ui_dirty, 1u, memory_order_release);
+                        zf_bridge_set_l4_writeback(have_cfg ? load_l4_cfg_from_card() : 0);
+                    } else {
+                        ++cfg_attempts;
+                        if (cfg_attempts >= 8u) {
+                            aiaf_cfg_default(&g_cfg);
+                            cfg_done = 1;
+                            zf_bridge_apply_cfg(&g_cfg);
+                            zf_bridge_set_l4_writeback(0);
+                            atomic_store_explicit(&g_ui_dirty, 1u, memory_order_release);
+                        }
                     }
                 }
             }

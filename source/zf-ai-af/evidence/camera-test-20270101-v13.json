@@ -1,0 +1,23 @@
+{
+  "schema": "zf-ai-af-camera-test/v1",
+  "date": "2027-01-01",
+  "version_tested": "zf-ai-af v13 (2027-01-01)",
+  "card_wlm_sha256": "38b0d36ac0be0f123085c0f9970a3d7de7559cd3bf7ab1fa7f2740e77bbde81f",
+  "card_wlm_bytes": 118475,
+  "source": "user-reported in chat (not measured by agent); no tool/agent interaction with camera",
+  "user_reports_verbatim": [
+    "这个版本没有问题了。"
+  ],
+  "observations": {
+    "user_acceptance": "用户确认 v13 在其 Nikon Zf C3.01 上无问题；未提供新的逐项计数、页面截图或分步读数。",
+    "context": "v13 相对 v12 的改动是 L4 开关行改名 Sync AI AF to AF Box、并把该开关持久化到独立 AIAF_L4.CFG；v12 的旧真机记录见 camera-test-20270101-v12.json。"
+  },
+  "interpretation": {
+    "device_acceptance": "User-reported acceptance of v13 on Nikon Zf C3.01. This is a user report, not an agent measurement.",
+    "not_inferred": [
+      "不从这句确认推断具体 On/Off 重启数值、计数或逐项回填内容",
+      "不新增 L4 逐帧 AF 几何或长时稳定性验证结论",
+      "持久化保存/重启/写失败路径的离线仿真证据见 evidence/qemu-v13-ui/；QEMU 结果不是真机行为"
+    ]
+  }
+}

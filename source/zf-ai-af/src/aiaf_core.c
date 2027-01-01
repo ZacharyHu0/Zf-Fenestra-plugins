@@ -132,6 +132,75 @@ int aiaf_cfg_parse(ExtAfOptCfg *out, const uint8_t raw[64])
     return 1;
 }
 
+/* ------------------------------------------------------------------ */
+/* AIAF_L4.CFG codec (16 B 'ZFL1' v1, separate from AFOPT)              */
+/* ------------------------------------------------------------------ */
+int aiaf_l4_cfg_encode(uint8_t raw[AIAF_L4_CFG_BYTES], int on)
+{
+    uint32_t crc;
+    if (!raw) {
+        return 0;
+    }
+    raw[0] = (uint8_t)(AIAF_L4_CFG_MAGIC & 0xFFu);
+    raw[1] = (uint8_t)((AIAF_L4_CFG_MAGIC >> 8) & 0xFFu);
+    raw[2] = (uint8_t)((AIAF_L4_CFG_MAGIC >> 16) & 0xFFu);
+    raw[3] = (uint8_t)((AIAF_L4_CFG_MAGIC >> 24) & 0xFFu);
+    raw[4] = (uint8_t)(AIAF_L4_CFG_VERSION & 0xFFu);
+    raw[5] = (uint8_t)((AIAF_L4_CFG_VERSION >> 8) & 0xFFu);
+    raw[6] = (uint8_t)(AIAF_L4_CFG_BYTES & 0xFFu);
+    raw[7] = (uint8_t)((AIAF_L4_CFG_BYTES >> 8) & 0xFFu);
+    raw[8] = on ? 1u : 0u;
+    raw[9] = 0u;
+    raw[10] = 0u;
+    raw[11] = 0u;
+    raw[12] = 0u;
+    raw[13] = 0u;
+    raw[14] = 0u;
+    raw[15] = 0u;
+    crc = aiaf_crc32(raw, AIAF_L4_CFG_BYTES);
+    raw[12] = (uint8_t)(crc & 0xFFu);
+    raw[13] = (uint8_t)((crc >> 8) & 0xFFu);
+    raw[14] = (uint8_t)((crc >> 16) & 0xFFu);
+    raw[15] = (uint8_t)((crc >> 24) & 0xFFu);
+    return 1;
+}
+
+int aiaf_l4_cfg_parse(const uint8_t raw[AIAF_L4_CFG_BYTES], int *out_on)
+{
+    uint8_t tmp[AIAF_L4_CFG_BYTES];
+    uint32_t want;
+    uint16_t ver;
+    uint16_t bytes;
+    if (!raw || !out_on) {
+        return 0;
+    }
+    if (raw[0] != 'Z' || raw[1] != 'F' || raw[2] != 'L' || raw[3] != '1') {
+        return 0;
+    }
+    ver = (uint16_t)raw[4] | (uint16_t)((uint16_t)raw[5] << 8);
+    bytes = (uint16_t)raw[6] | (uint16_t)((uint16_t)raw[7] << 8);
+    if (ver != (uint16_t)AIAF_L4_CFG_VERSION || bytes != (uint16_t)AIAF_L4_CFG_BYTES) {
+        return 0;
+    }
+    if (raw[8] > 1u || raw[9] != 0u || raw[10] != 0u || raw[11] != 0u) {
+        return 0;
+    }
+    memcpy(tmp, raw, sizeof(tmp));
+    tmp[12] = 0u;
+    tmp[13] = 0u;
+    tmp[14] = 0u;
+    tmp[15] = 0u;
+    want = (uint32_t)raw[12] |
+           ((uint32_t)raw[13] << 8) |
+           ((uint32_t)raw[14] << 16) |
+           ((uint32_t)raw[15] << 24);
+    if (aiaf_crc32(tmp, AIAF_L4_CFG_BYTES) != want) {
+        return 0;
+    }
+    *out_on = raw[8] ? 1 : 0;
+    return 1;
+}
+
 int aiaf_cfg_pick(const ExtAfOptCfg *slot0, const ExtAfOptCfg *slot1,
                   ExtAfOptCfg *out, uint32_t *slot_out)
 {

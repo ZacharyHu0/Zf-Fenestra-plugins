@@ -181,8 +181,9 @@ int zf_bridge_verify_stock_page(const uint8_t page[4096]);
 int zf_bridge_build_shadow_page(uint8_t dst[4096], const uint8_t src[4096],
                                 uintptr_t gate_addr);
 
-/* L4 post-copy hook (default OFF, session-only UI switch; never persisted in
- * ExtAfOptCfg.reserved so the verified v10 config format is unchanged). */
+/* L4 post-copy hook (default OFF at bridge init; v13 UI persists the row
+ * preference in AIAF_L4.CFG and calls zf_bridge_set_l4_writeback() after
+ * AFOPT load; the 64 B ZAF1 v1 AFOPT format is unchanged). */
 int zf_bridge_verify_l4_stock_page(const uint8_t page[4096]);
 int zf_bridge_build_l4_shadow_page(uint8_t dst[4096], const uint8_t src[4096],
                                    uintptr_t gate_addr);

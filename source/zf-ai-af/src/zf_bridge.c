@@ -50,8 +50,9 @@ static uint32_t g_b1_manual_seen = 0u;
 static FxNativePointerHook g_b1_hook;
 #endif
 
-/* v11: B1->L4 post-copy hook state. Default OFF so the verified v10 path is
- * unchanged until the user flips the session-only "L4 AF Writeback" row. */
+/* v11/v13: B1->L4 post-copy hook state. Defaults OFF at bridge init so the
+ * verified v10 path is unchanged until the UI requests it; v13 persists the
+ * preference in AIAF_L4.CFG and restores it after AFOPT load. */
 static uint32_t g_l4_requested = 0u;
 static uint32_t g_l4_installed = 0u;
 static uint32_t g_l4_active = 0u;
