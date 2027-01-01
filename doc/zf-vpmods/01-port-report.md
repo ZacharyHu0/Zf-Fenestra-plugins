@@ -4,6 +4,8 @@
 
 把 QHXWL/zf-mods v0.5.8-beta2（GPL-3.0）的 Video + Photo 功能（mask03 补丁集）移植到 Fenestra v1.0（tag v1.0.0-zf-c301，commit be60ed0cbd80f2053021be73543f084c648e437e）的 Zf C3.01 环境。
 
+本报告对应 zf-vpmods 迁移主线（Draft PR，迁移进行中）：目标是完成 zf-mods 照片 + 视频功能的完整迁移；Draft 表示迁移未完成（未修项见 §4），不是诊断构建。
+
 - zf-mods 上游是直接刷写 EG（把几千条补丁烧进固件）；Fenestra v1.0 的卡上模块走 Core 的 .wlm/.nor 覆盖机制。本移植做的是把 mask03 补丁集变成：1 个 native v4 常驻模块 zfvpmods.wlm + 3 个 FNOR 覆盖包 zfvpmods-shared/video/photo.nor。
 - 选用「路线 A」：不使用 Fenestra FND1 自动覆盖（在该机 Core 上遇到 FX_BOUNDS/FX_INTEGRITY/FX_BUDGET：几千条 FNOR 元数据超过 General 堆实测堆顶约 514 KB），改由模块任务启动后用 camera.card.* 流式读 3 个 .nor，逐条校验原像并自己在内存里应用补丁。
 - 应用顺序：verify（Phase V，cave 窗口外逐条原像校验）→ apply-cave → 11 个空白页（页表 shadow）→ apply-main（DDR 直写 + XIP 57→54 页 shadow + LIVE_DATA）→ 3 个现存页（2 hook 页 + 1 补丁页，先拷贝当前活动页再叠补丁）→ wait-route → done。页池 96 页，v2.5 实用 77 页（54 XIP shadow + 11 blank + 3 existing + 9 L3 拆分表）。
@@ -50,5 +52,5 @@ dist/zf-vpmods/：
 ## 5. 风险与许可
 
 - 上游 zf-mods 为 GPL-3.0；本移植源码 GPL-3.0-only。本仓库根 README 声明不包含 Nikon 固件/密钥；但 dist/zf-vpmods/ 的 3 个 .nor 是包含固件派生字节的 FNOR 覆盖包（约 825 KB），本 Draft PR 按维护者决定包含它们；是否合入/分发由维护者确认。
-- 仅作测试用：启用后可能出现关机挂起、快门不拍照/模式卡死等；恢复方法见 RUNBOOK §5。模块不刷闪存，不改写 BOOT.BIN。
+- 迁移进行中（修完前）：启用后可能出现关机挂起、快门不拍照/模式卡死等；恢复方法见 RUNBOOK §5。模块不刷闪存，不改写 BOOT.BIN。
 - 拆分备选：zf-mods 库按 bank + glue mask 划分，可另做 photo-only（base-essentials + photo-shooting + glue/mask_01）与 video-only（base-essentials + video-log + glue/mask_02）两个变体（两者共用 base 补丁地址，不能同时启用）。

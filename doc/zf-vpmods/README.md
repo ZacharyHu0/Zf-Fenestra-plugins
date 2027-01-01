@@ -1,8 +1,10 @@
 # zf-vpmods — zf-mods Video + Photo 到 Fenestra v1.0（Zf C3.01）
 
-> **状态：Draft PR / 仅作测试用（v2.5，2027-01-01）。存在 3 项已复现未修缺陷 + 1 项结构风险（00-platform 被裁），可能导致关机挂起、快门不拍照/模式卡死等，请先读「已知问题」。**
+> **状态：Draft PR — 迁移进行中（v2.5，2027-01-01）。本插件目标是把 QHXWL/zf-mods 的照片（photo-shooting）与视频（video-log）功能完整迁移到 Fenestra v1.0 Zf C3.01；当前尚未修完，存在 3 项已复现未修缺陷 + 1 项结构风险（00-platform 被裁），可能导致关机挂起、快门不拍照/模式卡死等，修完前请仅作验证使用并先读「已知问题」。**
 
 把 [QHXWL/zf-mods](https://github.com/QHXWL/zf-mods) v0.5.8-beta2 的 Video + Photo（mask03 补丁集：base-essentials + photo-shooting + video-log）移植为 Fenestra v1.0（tag v1.0.0-zf-c301 / commit be60ed0c）Zf C3.01 原生集成模块。
+
+**目标**：完成 zf-mods 的照片（photo-shooting）与视频（video-log）功能迁移。Draft 表示迁移进行中（剩余未修项见「已知问题」），不是诊断构建。
 
 - 成品：[dist/zf-vpmods/](../../dist/zf-vpmods/)（1 个 .wlm + 3 个 .nor，4 个文件一起放 A:\FENESTRA\）
 - 上机步骤与验收：[RUNBOOK.md](RUNBOOK.md)
@@ -37,7 +39,7 @@
    - 22-battery（电池百分比数显）已在 v2.5 按要求移除（维护者已有独立电池插件）；保留 22-battery 名下共享代码块 0x40916000（9,896 B）供 29-focal-length 的分支 0x408f50a8→0x40916078 使用。
    - 之前「ProRes 422 3:2 行从视频拨回照片黑屏→safe mode」在 v2.5（移除 22-battery 后）不再复现（真机确认）。
    - 26-shutter-sound 页补丁 0x40d6f01c 自 v2.4 起真正生效（仅字节生效已验证；快门声行为未单独验证）。
-6. **使用限制与恢复**：仅作测试用，不建议日常启用。出现屏幕不亮/无反应时拔电池、取卡把 zfvpmods.wlm 改名 .disabled；若进 Fenestra safe mode，在菜单里把 Enable 切一次确认（不要手删 B_6891ED.FLG），再正常关机。模块只改内存/页表，不刷闪存。
+6. **使用限制与恢复**：迁移进行中、有未修缺陷，修完前仅作验证用，不建议日常启用。出现屏幕不亮/无反应时拔电池、取卡把 zfvpmods.wlm 改名 .disabled；若进 Fenestra safe mode，在菜单里把 Enable 切一次确认（不要手删 B_6891ED.FLG），再正常关机。模块只改内存/页表，不刷闪存。
 
 ## 包含/不包含
 

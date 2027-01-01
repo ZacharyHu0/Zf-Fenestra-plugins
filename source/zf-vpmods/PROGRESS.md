@@ -1,11 +1,11 @@
 # zf-vpmods — PROGRESS
 
 > 本文件是插件线「QHXWL/zf-mods Video + Photo（mask03）→ Fenestra v1.0 Zf C3.01」的唯一进度入口。
-> 状态：**Draft PR / 仅作测试用**（v2.5，2027-01-01）。使用说明：[../../doc/zf-vpmods/README.md](../../doc/zf-vpmods/README.md)、上机步骤：[../../doc/zf-vpmods/RUNBOOK.md](../../doc/zf-vpmods/RUNBOOK.md)、移植与验证报告：[../../doc/zf-vpmods/01-port-report.md](../../doc/zf-vpmods/01-port-report.md)、早期分析：[docs/01-port-analysis.md](docs/01-port-analysis.md)。
+> 状态：**Draft PR / 迁移进行中**（v2.5，2027-01-01）。使用说明：[../../doc/zf-vpmods/README.md](../../doc/zf-vpmods/README.md)、上机步骤：[../../doc/zf-vpmods/RUNBOOK.md](../../doc/zf-vpmods/RUNBOOK.md)、移植与验证报告：[../../doc/zf-vpmods/01-port-report.md](../../doc/zf-vpmods/01-port-report.md)、早期分析：[docs/01-port-analysis.md](docs/01-port-analysis.md)。
 
 ## 状态
 
-**v2.5（2027-01-01）— Draft PR / 仅作测试用。** 离线校验与 QEMU 通过，真机只读回读已确认补丁字节按预期落地；「视频菜单 → 画面尺寸/帧频」卡死（bug 3）已修复并经真机确认；但仍有 **3 项已复现未修缺陷 + 1 项结构风险**：faster H+ 17fps 不生效、C15/C30 RAW 与速度对不生效、关机再开机挂起（需拔电池）且设置不持久、00-platform 被裁的潜在运行期影响。启用该插件后相机可能关机挂起、快门不拍照/模式卡死；关闭插件（wlm 改名 .disabled）即恢复正常，无持久损坏。模块只改内存/页表，不刷写闪存。
+**v2.5（2027-01-01）— Draft PR（迁移进行中）。目标：完成 QHXWL/zf-mods 照片（photo-shooting）与视频（video-log）功能到 Fenestra v1.0 Zf C3.01 的完整迁移。** 离线校验与 QEMU 通过，真机只读回读已确认补丁字节按预期落地；「视频菜单 → 画面尺寸/帧频」卡死（bug 3）已修复并经真机确认；但仍有 **3 项已复现未修缺陷 + 1 项结构风险**：faster H+ 17fps 不生效、C15/C30 RAW 与速度对不生效、关机再开机挂起（需拔电池）且设置不持久、00-platform 被裁的潜在运行期影响。启用该插件后相机可能关机挂起、快门不拍照/模式卡死；关闭插件（wlm 改名 .disabled）即恢复正常，无持久损坏。模块只改内存/页表，不刷写闪存。
 
 ## 当前迭代
 
@@ -58,7 +58,7 @@
    - 若证实 26-shutter-sound 在真机触发该问题 → 先做「移除 26-shutter-sound」A/B 变体；
    - 设置路径：复核 18-hplus-fps / 17-burst 的设置变更通知与运行期查表路径（00-platform 曾提供的 `0x407f39b8` 通知 / `0x407f5000` 查询）。
 3. 修后按 [RUNBOOK.md §4](../../doc/zf-vpmods/RUNBOOK.md) 的完整验收/回归步骤执行（模块页 → H+ 17fps → C15/C30 速度对与 RAW → 关机/开机 3 次且设置保持 → 3:2 Open Gate 防回归 → 拔 USB 测回放）。
-4. 可选拆分诊断变体：photo-only（mask_01）与 video-only（mask_02）共用 base-essentials 补丁地址，不能同时启用。
+4. 可选拆分排查变体：photo-only（mask_01）与 video-only（mask_02）共用 base-essentials 补丁地址，不能同时启用。
 
 ## 上机状态
 

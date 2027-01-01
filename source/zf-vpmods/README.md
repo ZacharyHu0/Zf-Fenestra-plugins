@@ -6,7 +6,7 @@
 - 使用说明（含已知问题）：[../../doc/zf-vpmods/README.md](../../doc/zf-vpmods/README.md)
 - 上机步骤/验收：[../../doc/zf-vpmods/RUNBOOK.md](../../doc/zf-vpmods/RUNBOOK.md)
 - 移植与验证报告：[../../doc/zf-vpmods/01-port-report.md](../../doc/zf-vpmods/01-port-report.md)
-- 状态：**Draft PR / 仅作测试用**；已真机只读回读验证补丁字节（v2.5 statics + 19 VA 样本全匹配），但仍有 3 项已复现未修缺陷（faster H+ 17fps、C15/C30 RAW+速度对、关机再开机挂起+设置不持久）与 1 项结构风险（00-platform 被裁的潜在影响）。
+- 状态：**Draft PR / 迁移进行中** — 目标是完成 zf-mods 照片（photo-shooting）与视频（video-log）功能的完整迁移；已真机只读回读验证补丁字节（v2.5 statics + 19 VA 样本全匹配），但仍有 3 项已复现未修缺陷（faster H+ 17fps、C15/C30 RAW+速度对、关机再开机挂起+设置不持久）与 1 项结构风险（00-platform 被裁的潜在影响），修完前仅作验证用。
 
 ## 目录
 

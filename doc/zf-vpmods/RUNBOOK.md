@@ -1,6 +1,6 @@
-# zf-vpmods v2.5 — 上机执行说明（Draft PR / 仅作测试用）
+# zf-vpmods v2.5 — 上机执行说明（Draft PR / 迁移进行中）
 
-**版本：zf-vpmods v2.5（2027-01-01）— 目标 Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01。仅作测试用；已知 3 项已复现未修缺陷 + 1 项结构风险（见 README「已知问题」）。**
+**版本：zf-vpmods v2.5（2027-01-01）— Draft PR / 迁移进行中（目标：完成 zf-mods 照片 + 视频功能迁移；Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01）。当前有 3 项已复现未修缺陷 + 1 项结构风险（见 README「已知问题」），修完前仅作验证用。**
 
 ## 1. 需要哪些文件（4 个全部替换；shared.nor 为 627 条）
 
@@ -24,7 +24,7 @@
 5. 插卡开机；等最多约 60–90 秒（读卡校验完成前别按键）。
 6. 检查 Fenestra → ZF VP Mods：Version 应为 zfvpmods 2.5.0；Pages blank 11/11 | existing 3/3；Hooks menu_page ok; menu_text ok；Error none；Stage done。
 7. 复测已知修复：视频菜单 → 画面尺寸/帧频，应正常打开并显示分辨率/帧率列表（不卡死）。
-8. 测试完请把 zfvpmods.wlm 改名 .disabled（当前版本有已知稳定性问题：关机再开机可能需拔电池、H+/C15/C30 设置不生效）。
+8. 修完前验证完请把 zfvpmods.wlm 改名 .disabled（当前版本有已知稳定性问题：关机再开机可能需拔电池、H+/C15/C30 设置不生效）。
 
 ## 3. 结果需要什么
 

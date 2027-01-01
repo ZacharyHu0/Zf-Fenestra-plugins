@@ -1,4 +1,4 @@
-zf-vpmods v2.5 (2027-01-01) — Draft PR / 仅作测试用 (TEST ONLY)
+zf-vpmods v2.5 (2027-01-01) — Draft PR / 迁移进行中 (migration in progress: zf-mods Photo + Video -> Fenestra v1.0)
 plugin_id: zf-vpmods
 dist_path: dist/zf-vpmods/  (4 files together: zfvpmods.wlm + zfvpmods-shared.nor + zfvpmods-video.nor + zfvpmods-photo.nor)
 doc_path: doc/zf-vpmods/README.md
@@ -19,7 +19,7 @@ files:
   zfvpmods-photo.nor   385539 B  sha256 b3e4aee6171c88203dc08c2796707d15b76ac55e51a4bad6174b0544bec5c876
 changes_vs_2.4: removed 22-battery battery-percent display (18 records; shared code block 0x40916000 kept); other assets unchanged except shared.nor (650->627 entries); UI 2.5.0
 verified: offline verify_assets PASS + verify_module PASS (111 host tests); QEMU v25vid rc=0 (recording-spec page renders); real hardware read-only readback 2027-01-01 (statics + 19 VA samples match; 22-battery sites = stock)
-status: DRAFT PR / TEST ONLY — 3 reproduced open defects + 1 structural risk (see known_open_issues)
+status: DRAFT PR (migration in progress) — goal: complete zf-mods Photo + Video feature migration; 3 reproduced open defects + 1 structural risk remain (see known_open_issues); verify-only until fixed
 known_open_issues:
   1) faster H+ 17 fps not effective (menu saves/displays 17 fps, burst still ~12 fps, uneven shutter sound)
   2) C15/C30: RAW grayed out as NORMAL; speed-pair change (e.g. C20 icon) still runs at C15 15 fps
