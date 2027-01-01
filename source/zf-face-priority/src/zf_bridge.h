@@ -195,6 +195,9 @@ typedef struct zf_bridge_ctx {
     _Atomic uint32_t inj_attempts;    /* verified injections since reset/mode change */
     _Atomic uint32_t inj_last_cmd;    /* last source snapshot cmd read in REID commit */
     _Atomic uint32_t inj_last_reason; /* last gate result; UNSET = no REID commit yet */
+    _Atomic uint32_t inj_rej_head;    /* count of r5 (no active HeadInd) rejects */
+    _Atomic uint32_t inj_rej_src_cmd; /* count of r6 (source cmd != 0) rejects */
+    _Atomic uint32_t inj_cmd_mask;    /* bit n set when source switch_cmd n seen in REID commit */
 } zf_bridge_ctx_t;
 
 void zf_bridge_reset(zf_bridge_ctx_t *ctx);
@@ -332,6 +335,9 @@ typedef struct zf_bridge_inj_diag {
     uint32_t attempts;
     uint32_t last_cmd;
     uint32_t last_reason;
+    uint32_t rej_head;
+    uint32_t rej_src_cmd;
+    uint32_t cmd_mask;
 } zf_bridge_inj_diag_t;
 
 void zf_bridge_inj_status(const zf_bridge_ctx_t *ctx, zf_bridge_inj_diag_t *out);

@@ -1,7 +1,7 @@
 {
   "schema": "zf-faceprio-source-hashes-lf/v1",
   "date": "2027-01-01",
-  "note": "SHA-256 of every file under source/zf-face-priority/src as committed (LF-normalized text per .gitattributes).",
+  "note": "SHA-256 of every file under source/zf-face-priority/src (80, LF-normalized) and tools (4, LF-normalized) as committed.",
   "files": 80,
   "source_hashes": {
     "src/compat/string.h": "0a403494dcab881b6a5c266ee13aa9ecc362727d3c973678e6dd5d71c797b193",
@@ -9,7 +9,7 @@
     "src/faceprio_core.h": "8337f3bdd1f8bb6d47a181b55ec4a7f7f907bad52343dc2ada1b28274c70d780",
     "src/faceprio_core_link.c": "631b5945412cff38abf09e3e8d33b36931d49ac14a9c27d6321a4396a4cc81ef",
     "src/faceprio_port_config.h": "8aea78842613de55ce16c3f994ad9092e3a11adcb37ec2b438378f803d6148d2",
-    "src/fenestra_native.c": "f3c95b2db7386e003ac682644b16f7dc7c1e2dd48820438e718440a82cd0cc62",
+    "src/fenestra_native.c": "544aad1f709782d0aeca239b42f88744ecfaab6479fe35da6ad183a1cf937eca",
     "src/units/scalar_p0_reid_body_fsm.c": "4cc85f90d2e84328479c41a0d920827e86072c6c8f5306a05efc62441fd7cc39",
     "src/units/scalar_p0_vault_auto_migrate.c": "46e493ea25fcb1335db33981a83018229b4667fbe9c3b6da90b14a4091e7a2c1",
     "src/units/scalar_z8_a1a_reid.c": "15e322c1e676096c3196c3f4fcaad9fa77bd1f7ea862cc38e55b8e3812ba1a4e",
@@ -66,8 +66,8 @@
     "src/zf_box.h": "0792a780def52edb4005ceb2e8daf9430cc87540d10ab59543ea839ebc7808c3",
     "src/zf_box_io.c": "59c9009ef6f336cdc8b2082faabd7aeb969542bbf7e518d5de5867b6cdf06007",
     "src/zf_box_io.h": "c4021aceacc3b77da2e3bfd017cd60981fb7ab7965a132111a4f949ed0008eda",
-    "src/zf_bridge.c": "230f7799aebef3856df292f782ced90610e70228d339284878504a511a22e09a",
-    "src/zf_bridge.h": "2c27896d355bc6eea3c4b847f19bea7fdf82dd517e68444e0ae2c3944a3e4214",
+    "src/zf_bridge.c": "3dacaadbf62a451872dc55b83ab62c6d8e7579b758eeb5b0577a9fbb67ac8c57",
+    "src/zf_bridge.h": "6e0e58eb14becdad72a48e0c2a08ee53b0b4b85c35f36e07e0363bdeea84d9d0",
     "src/zf_card_io.c": "41bb1ee398d9068695aacca330e30dbf0e285d9ca51f6d46ece3af25a4cf8f03",
     "src/zf_card_io.h": "5acc9da033ec67e2b508b9d56bb8d3c57f79875f5ae03f2b51a3abff86236b51",
     "src/zf_face_engine.c": "6c031af63d16f951310d33e4a8a3524003e95f398eb27889455c6581ede29804",
@@ -84,5 +84,12 @@
     "src/zf_frame_io.h": "49b8353f4c0f21ba7186861067e1a81a16b65bdaea32897bb50c457f924b3f0d",
     "src/zf_reid.c": "b15e97d445b2f16e45550d23f190e077cdc2a4bce48721a7e4b10290e00fbb1c",
     "src/zf_reid.h": "753cc5c4f795fc49f080b3d46ad94f113dd9f33f49d5d71835d3f3ced203f76f"
+  },
+  "tools_files": 4,
+  "tools_hashes": {
+    "tools/build_plugin.py": "f8983892b5c71f09952b070b12ac21a5c367c54f92c63121fbf746c6214838bf",
+    "tools/host_neon_stubs.c": "b28919d8b025e7bcf8169b8ad7171c1360eeb7808d59f863b7751194e47fda3f",
+    "tools/host_test.c": "09e8b3a1a9b309c7ac51370c27d1c63f038d1862fa3c9b9c405983e46720de1d",
+    "tools/run_host_tests.py": "87fa82549d39fa9fdd77944a5692e4e7be273b9d21acb9b7cfaf9a9bef24d752"
   }
 }

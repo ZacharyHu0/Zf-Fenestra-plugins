@@ -1,0 +1,98 @@
+{
+  "schema": "zf-faceprio-camera-test/v1",
+  "date": "2027-01-01",
+  "version_tested": "2.15",
+  "reporter": "user-reported camera test with nine HEIC photos (not measured by an agent); IMG_3331 excluded as old/wrong upload",
+  "photo_sequence_final": [
+    "P1 = after face registration (IMG_3333/3334)",
+    "P2 = scene 1 VIP + other people (IMG_3335/3336)",
+    "P3 = scene 2 VIP absent, multiple people (IMG_3337/3338)",
+    "P4 = scene 3 VIP alone (IMG_3339/3340)"
+  ],
+  "sequence_note": "User corrected the earlier ordering; this final sequence supersedes prior questionnaire wording about Mode switching/two groups.",
+  "environment": {
+    "mode": "Registered VIP",
+    "sensitivity": "Standard",
+    "blue_box": "Off",
+    "models": "A1A+ L5+ 71ms (visible in photos)",
+    "registered_faces_row_observed": "Standard1/8 (gallery ... (truncated; v2.15 text-buffer prefix bug)"
+  },
+  "stages": [
+    {
+      "stage": "P1",
+      "images": [
+        "IMG_3333.HEIC",
+        "IMG_3334.HEIC"
+      ],
+      "phase": "after face registration",
+      "firmware_bridge": "t68m58s196a0w9g2",
+      "reid_diag": "c68 x0 f0 b83.5",
+      "inj_diag_v2_15": "k0 i0 r5",
+      "white_box": "not part of priority proof",
+      "decoded": "68/196 matches; w9 ALREADY_PRIMARY gid2; no injection (i0); r5 = last evaluated target had no active HeadInd"
+    },
+    {
+      "stage": "P2",
+      "images": [
+        "IMG_3335.HEIC",
+        "IMG_3336.HEIC"
+      ],
+      "phase": "scene 1 VIP + other people",
+      "firmware_bridge": "t154m83s443a0w13e... (age clipped by value column)",
+      "reid_diag": "c270 x0 f0 b88.0",
+      "inj_diag_v2_15": "k1 i314 r2",
+      "white_box": "VIP (user-confirmed: white box/focus moved to VIP)",
+      "decoded": "i314 = 314 injections passed every gate and post-write readback; last menu snapshot w13/r2/k1 is stale state when menu opened, not fresh-frame w9/w10; strong support consistent with v2.15 design, not proof that every native cmd6 selects VIP"
+    },
+    {
+      "stage": "P3",
+      "images": [
+        "IMG_3337.HEIC",
+        "IMG_3338.HEIC"
+      ],
+      "phase": "scene 2 VIP absent, multiple people",
+      "firmware_bridge": "t28m6s201a0w13e25",
+      "reid_diag": "c181 x0 f0 b56.7",
+      "inj_diag_v2_15": "k0 i0 r2",
+      "white_box": "not a priority proof; VIP absent",
+      "decoded": "6/28 ticks matched (~21%) even though VIP was absent; b56.7% above Standard 46% threshold; i0 no injection; r2 consistent with stale mailbox; false-match risk remains in v2.16 (thresholds unchanged)"
+    },
+    {
+      "stage": "P4",
+      "images": [
+        "IMG_3339.HEIC",
+        "IMG_3340.HEIC"
+      ],
+      "phase": "scene 3 VIP alone",
+      "firmware_bridge": "t80m78s251a0w9g2",
+      "reid_diag": "c106 x0 f0 b88.0",
+      "inj_diag_v2_15": "k0 i35 r7",
+      "white_box": "VIP (single person, natural primary)",
+      "decoded": "78/80 matches; 35 verified injections, last r7 single-person already selected; not a priority proof"
+    }
+  ],
+  "excluded_images": [
+    {
+      "image": "IMG_3331.HEIC",
+      "exif_time": "11:46:01",
+      "content": "old v2.11 UI unavailable; Retry screenshot",
+      "reason": "user confirmed old/wrong upload; predates v2.12+ builds"
+    }
+  ],
+  "observed_ui_bug": {
+    "row": "Registered faces (control 5)",
+    "displayed": "Standard1/8 (gallery ... (truncated)",
+    "root_cause": "v2.15 build_row_text(CTL_REGISTERED) reused char text[] still holding Sensitivity=\"Standard\" and appended digits via text_u32 without clearing first; full buffer became \"Standard1/8 (gallery OK)\"",
+    "v2_16_fix": "text_set(out, cap, \"\") at start of CTL_REGISTERED case"
+  },
+  "other_observations": [
+    "no UI unavailable; Retry in these photos (16-control long-term UI safety still not proven)",
+    "REID diag x0 f0 in all stages (no fallback/alignment failures)",
+    "previous v2.14 c0 x0 f0 b- anomaly did not recur (non-zero c values; still not explained)"
+  ],
+  "caveats": [
+    "User-reported observations/photos are not agent measurements.",
+    "P2 is strong support consistent with v2.15 design, not proof that every native cmd6 selects VIP or that VIP entered committed SelectionList.",
+    "v2.15 results do not mean v2.16 has been tested on camera."
+  ]
+}

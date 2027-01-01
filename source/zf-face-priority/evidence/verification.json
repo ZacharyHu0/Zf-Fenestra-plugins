@@ -1,60 +1,73 @@
 {
   "schema": "zf-faceprio-public-verification/v1",
-  "version": "2.15.0",
+  "version": "2.16.0",
   "date": "2027-01-01",
-  "status": "DRAFT PR - offline build + host tests + AArch64 compile + core UI harness + static/disassembly/address scan checks only; NOT flashed or tested on camera",
+  "status": "DRAFT PR - v2.16 offline build + host tests + AArch64 compile + core/module UI harness + static/disassembly/address scan checks only; v2.16 NOT flashed or tested on camera (v2.15 has user-reported camera feedback)",
   "wlm": {
     "path": "dist/zf-face-priority/faceprio.wlm",
-    "bytes": 127660,
-    "sha256": "58661ffd3502bed456cc287f8adac89b3cd3d7d05d5f174e46f94a44e8cdc42f"
+    "bytes": 128024,
+    "sha256": "9a123e3b7c7f5951dfc89780aad6f1ef2e1f806b40fcfe95b463561dc6ca8b5e"
   },
   "dist_files_sha256": {
+    "faceprio.wlm": "9a123e3b7c7f5951dfc89780aad6f1ef2e1f806b40fcfe95b463561dc6ca8b5e",
+    "VERSION.txt": "b83913bbb7d717cacde47e7837b9ccf94bf2c38b320c95bb80c36566bca6d5e6",
+    "SHA256SUMS.txt": "b28856fc737b1b4f7db38ea64eb6e44be48fd682ecc95d7bcdbae0cdba21442e",
     "card_files/NIKON/FACEID/ARCINT8.BIN": "fc3789145b7dd440e0da70647de20e82d432c3a74fd88342c42ca264e0b4e276",
     "card_files/NIKON/FACEID/L5NET.BIN": "3c7c777d9eee2206fe34c93bba866190d1766bd3cbd31e3ba8b95a5363322c2a",
-    "faceprio.wlm": "58661ffd3502bed456cc287f8adac89b3cd3d7d05d5f174e46f94a44e8cdc42f",
-    "model_source_license/EXCEPTIONS.md": "6c056b69c5dda838d841ac572805e14cec4ab8d8a047924f2cb21e575e2dcf0b",
     "model_source_license/LICENSE": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd",
-    "model_source_license/NOTICE.md": "926b5e81427ba6f6f53aef30ca83e9c5419b306ccfba8ed584820d1451eb7c99",
-    "SHA256SUMS.txt": "7a381d166623d0820925988fcf251706cd9448c87c80296c2c90c305b96c2db1",
-    "VERSION.txt": "b74df74317c4a8c1e5d5bb3b8ce202bd1d9fc833e501c4a4346ba3c8cc857513"
+    "model_source_license/EXCEPTIONS.md": "6c056b69c5dda838d841ac572805e14cec4ab8d8a047924f2cb21e575e2dcf0b",
+    "model_source_license/NOTICE.md": "926b5e81427ba6f6f53aef30ca83e9c5419b306ccfba8ed584820d1451eb7c99"
   },
   "evidence_files_sha256": {
     "a64-compile.txt": "7fcee8b2e07c02b37b6329692c0beba86ee943daf63114442e08208415961c64",
-    "address-scan.txt": "d6a84f6090cf0983fec316b05c4d90636281aac1851205ce4ef9af781322a4ae",
-    "build_receipt.json": "57a444e63cdc996cf63f36bcdaff7386cd50a59bd357e635c82edb0d2103fcaa",
+    "address-scan.txt": "4f45f46418081edad55b5c869d2ea1bcbdded354abf73e2de864afc3457c8951",
+    "build_receipt.json": "362a987b67f6620ac3c4c0accb4eb0e0c49b54e8b0fac6bc4df46ef7f8f4d017",
     "camera-test-20270101-v2.14.json": "f913df0cd462a650aa2992aa587d70f66fc6a6099256c06b61064e06287dbee6",
-    "disasm.txt": "a2747ce484041a7936613c54a37e17c287c8b1b9396b51254822cf04083c1921",
+    "camera-test-20270101-v2.15.json": "e90a731fc80bd01ff4ed71e77194be1fb8ce01d0dcfddd30cbbc51322db0c0f5",
+    "disasm.txt": "0946d8aacaa52d25536d85bf4fe3703a4367b113bf92e10c406eca296e105f91",
     "host-tests.txt": "241ddce7b82cf2b9d5adaeeba337e3e689a9516213639d682ac902e7f843d0aa",
-    "module.json": "cd92b6a7812f28297f01733a6e2917ce491dfa9b44ce6e5cf344c456eeca4ec5",
-    "public-rebuild-check.json": "0df4700a0c1fdbd730e6fb06e15a4e36a10d1f85af4dd9915069ec2ae2ee0fb3",
-    "source-hashes-lf.json": "d42b3ab57b51118d74697f7080e0090c8791da863fd4bacda55d65fe65f90379",
-    "ui-harness.txt": "ca879664f8e40584ca38ed3dd346014d27c982eb0737943070e1c1a96083f159"
+    "module.json": "6c0f656d666e96343b9a2a36202f056d0c30f9f084e2855996b99ef64ac5261c",
+    "public-rebuild-check.json": "1f09165c7f31cfdf029f9dd1c68f0fee412ae3dae024a80a4707ea8736a36a64",
+    "source-hashes-lf.json": "c16f56e774914d7ee4b04825365dfa23f87ea8e8151bc3998e69c12f6f738d0b",
+    "ui-harness.txt": "912fa58811c4bb150ffcda362a2c4686837b027d24a8fd3974639d38ac81e5e3"
   },
   "doc_files_sha256": {
-    "doc/zf-face-priority/01-port-report.md": "2426458f12b856e1fbef5354cdd39d76b657324250eafbf0a4ab99edb9654e5b",
-    "doc/zf-face-priority/CONTRIBUTING.md": "ab6a46c2f2a0258c0bc0e86bca40968ca28af9a5953865145a8e7be85a6cf48c",
-    "doc/zf-face-priority/README.md": "eb4358a97293a765b7fd308a25b42c324b76554f07fe75d529ceae4ac45c6a66",
-    "doc/zf-face-priority/RUNBOOK.md": "f8ac71d231e549f22ffd746562e2021c67a0e30c769b2ce99b4cb47c036de4f3"
+    "doc/zf-face-priority/01-port-report.md": "c7c7881f42ed3ff2171294c282f5974ca11fee28a749ea29a5099737d3981616",
+    "doc/zf-face-priority/CONTRIBUTING.md": "1718201a270f8b1b328f4fa53f2916f97825bda20a22a65705aa3523897be926",
+    "doc/zf-face-priority/README.md": "b21e68de4c41d5317f221ba70ecebf674fb5cdd69b1f4c9dce96e63f1926753f",
+    "doc/zf-face-priority/RUNBOOK.md": "6905abf019f45123b0b3e148cd6be3ccda1a3509515cdc39e9af94593fa755d4"
   },
   "source_docs_sha256": {
-    "source/zf-face-priority/README.md": "b492b9d2fa538f5e4633f97dc841f65134905dda9758ddbad6762ba811fab3ac",
-    "source/zf-face-priority/PROGRESS.md": "14eaddcf1127bc4134f1944313798b519b4fa7a53bf4352703b9ebc6fc52ca0c",
+    "source/zf-face-priority/README.md": "92885e501c0d07e2d282f49f83abaf61d55611537ac363aee5a7a8faf4b0a38a",
+    "source/zf-face-priority/PROGRESS.md": "2512780ff25e9a501a233dc04625d56362305e79988c141fa1113971c7f1b0af",
     "source/zf-face-priority/LICENSE-z8-extended-GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "tools_sha256": {
+    "tools/build_plugin.py": "f8983892b5c71f09952b070b12ac21a5c367c54f92c63121fbf746c6214838bf",
+    "tools/host_neon_stubs.c": "b28919d8b025e7bcf8169b8ad7171c1360eeb7808d59f863b7751194e47fda3f",
+    "tools/host_test.c": "09e8b3a1a9b309c7ac51370c27d1c63f038d1862fa3c9b9c405983e46720de1d",
+    "tools/run_host_tests.py": "87fa82549d39fa9fdd77944a5692e4e7be273b9d21acb9b7cfaf9a9bef24d752"
   },
   "build": {
     "receipt": "evidence/build_receipt.json",
     "module_json": "evidence/module.json",
-    "image_bytes": 613132,
+    "image_bytes": 613532,
     "segments": 4,
     "relocations": 67,
     "source_files_hashed": 80,
     "source_mismatches": 0,
     "public_lf_rebuild_matches_dist": true,
-    "module_elf_sha256": "a6c9f28a88c3961e0d67c3d7103000711f3342a9a6d432badfd4cf6203eaf988"
+    "module_elf_sha256": "fcef092821a207a89836f480ceb559de02901d8a477f782bcb524abe719125ae"
   },
   "host_tests": {
     "file": "evidence/host-tests.txt",
-    "result": "checks=21784 tests=26 failed=0"
+    "result": "checks=21784 tests=26 failed=0",
+    "new_v2_16_assertions": [
+      "inj_cmd_mask=1 after first injection then =5 after source cmd 2 reject",
+      "rej_src_cmd=1 on r6 source cmd!=0 reject",
+      "rej_head=1 on r5 FaceInd-only reject",
+      "reset/set_mode/NULL clear new fields"
+    ]
   },
   "aarch64_compile": {
     "file": "evidence/a64-compile.txt",
@@ -63,7 +76,9 @@
   },
   "ui_harness": {
     "file": "evidence/ui-harness.txt",
-    "result": "PASS: 16 controls, no pager, View face page slot 14"
+    "core_result": "PASS: 16 controls, no pager, Priority slot page 7 rows, View face page slot 14",
+    "module_result": "PASS: real fenestra_native.c put_all_controls host path; order unchanged; Sensitivity=[Standard]; Registered faces=[1/8 (gallery OK)] (no Standard prefix, not truncated); INJ diag=[k0i314r0x15h2s7]",
+    "v2_15_comparator_result": "same harness against frozen v2.15 source: Registered faces=[Standard1/8 (gallery OK)]; INJ diag=[k0 i314 r0]"
   },
   "disasm": {
     "file": "evidence/disasm.txt",
@@ -72,44 +87,66 @@
   },
   "address_scan": {
     "file": "evidence/address-scan.txt",
-    "allocated_section_bytes": 600925,
+    "allocated_section_bytes": 601001,
     "candidates_checked": 146,
     "z8_specific_hits": 0
   },
-  "source_changes_vs_2_14": [
+  "source_changes_vs_2_15": [
     "src/fenestra_native.c",
     "src/zf_bridge.c",
     "src/zf_bridge.h"
   ],
-  "unchanged_since_2_14": [
+  "unchanged_since_2_15": [
     "promotion policy functions (swap_to_primary/apply_extreme_policy/apply_gid_policy/manual_yield)",
     "sensitivity thresholds",
     "REID age window [-2,+8]",
+    "HeadInd / source cmd==0 / single-person skip gates",
+    "write/restore protocol and prev-track compensation",
     "View face/thumbnail path",
     "Blue box 4 files and box_task_main"
   ],
-  "device_feedback_tested_version": "2.14",
-  "device_feedback_evidence": "evidence/camera-test-20270101-v2.14.json",
+  "change_summary_v2_16": "Only two changes vs v2.15: (1) fenestra_native.c CTL_REGISTERED calls text_set(out, cap, \"\") before formatting, fixing the Standard prefix/truncation seen in v2.15 photos; (2) zf_bridge ctx/diag add inj_rej_head (r5 count), inj_rej_src_cmd (r6 count, initial and pre-write recheck), inj_cmd_mask (bit n set when source switch_cmd n observed in REID prepare after mode check, n<32); reset/set_mode/NULL clear, inj_status reports; INJ diag becomes compact k<last>i<attempts>r<last>x<mask_hex>h<r5_count>s<r6_count> (no spaces; v2.15 was k<last> i<attempts> r<last>). No change to gates, thresholds, promotion policy functions, age window, View face/thumbnails, or Blue box.",
+  "device_feedback_tested_versions": [
+    "2.13",
+    "2.14",
+    "2.15"
+  ],
+  "device_feedback_evidence": {
+    "v2.14": "evidence/camera-test-20270101-v2.14.json",
+    "v2.15": "evidence/camera-test-20270101-v2.15.json"
+  },
+  "camera_test_v2_15_summary": {
+    "P1_registration": "bridge t68m58s196a0w9g2 / REID c68 x0 f0 b83.5 / INJ(v2.15) k0 i0 r5",
+    "P2_VIP_with_others": "bridge t154m83s443a0w13e... / REID c270 x0 f0 b88.0 / INJ k1 i314 r2; user confirmed white box/focus moved to VIP; i314 verified injections; last menu snapshot stale (not fresh-frame w9/w10); strong support, not proof every cmd6 selects VIP",
+    "P3_VIP_absent_multi": "bridge t28m6s201a0w13e25 / REID c181 x0 f0 b56.7 / INJ k0 i0 r2; 6/28~21% false matches, b56.7% > Standard 46%; no injection",
+    "P4_VIP_alone": "bridge t80m78s251a0w9g2 / REID c106 x0 f0 b88.0 / INJ k0 i35 r7; 78/80 matches; not a priority proof",
+    "ui_bug_observed": "Registered faces displayed Standard1/8 (gallery ... due to v2.15 text-buffer prefix bug; fixed in v2.16",
+    "excluded_image": "IMG_3331 old v2.11 UI unavailable; Retry screenshot, user confirmed old/wrong upload"
+  },
   "compensation": "When saved_cmd==0, zf_bridge_inj_finish() copies 0x100 B (64 u32) from SS main-track 0x0A04A08830 to prev-track snapshot 0x0A04A0F778, replacing the stock cmd0 copy that cmd6 zero-fills (mirrors Z8 fp_sync_ss_post_direct_gid AUTO_KEEP branch). Source switch_cmd is re-checked immediately before writing.",
   "uncompensated_side_effects": [
-    "Since switch_cmd!=0, stock clears 0x288 B at 0x0A04A0F980 (16x0x28 history table). Its only readers/writers are FUN_410bebfc/FUN_410beee8 reached via FUN_410be918 from FUN_410bac08 on msg 5/6/7; FUN_410b7910 does not call them later in the same 0x04150009 callback, so the table stays empty until that input handler runs again. v2.15 does not restore it; every injected frame triggers the clear.",
-    "FUN_40e21778 (called by FUN_40e25dd8) consumes one-shot flag DAT_a0397f1a0; stock cmd0 would convert to cmd4 when set, injected cmd6 consumes it without that conversion. v2.15 does not restore it."
+    "Since switch_cmd!=0, stock clears 0x288 B at 0x0A04A0F980 (16x0x28 history table). Its only readers/writers are FUN_410bebfc/FUN_410beee8 reached via FUN_410be918 from FUN_410bac08 on msg 5/6/7; FUN_410b7910 does not call them later in the same 0x04150009 callback, so the table stays empty until that input handler runs again. v2.15/v2.16 do not restore it; every injected frame triggers the clear.",
+    "FUN_40e21778 (called by FUN_40e25dd8) consumes one-shot flag DAT_a0397f1a0; stock cmd0 would convert to cmd4 when set, injected cmd6 consumes it without that conversion. v2.15/v2.16 do not restore it."
   ],
   "not_verified_on_device": [
-    "whether native cmd6 makes target gid enter the committed SelectionList and moves the AF white box to the VIP",
-    "normal source switch_cmd distribution (INJ diag k value)",
+    "v2.16 root-page Registered faces text rendering and compact INJ diag readability on camera",
+    "fresh-frame w9/w10 evidence for P2 (menu last snapshot w13/r2/k1 is stale); proof every cmd6 selects VIP / VIP enters committed SelectionList",
+    "normal source switch_cmd distribution (INJ diag k/x/s); r5/r6 frequencies",
     "FaceInd-only VIP behavior (deliberately skipped; r5) pending Zf cmd6 safety assessment",
     "concurrent source snapshot writers FUN_40e23730/FUN_40e25c20/FUN_40e21b60 race probability and impact",
     "impact of uncompensated cmd!=0 side effects (0x288 B history table clear; DAT_a0397f1a0 consumption)",
-    "v2.14 reid diag c0 x0 f0 b- vs t/m discrepancy (cause unresolved)",
-    "Loose sensitivity false match on VIP-absent multi-face scene (2/197, not addressed)"
+    "VIP-absent false matches: v2.15 P3 6/28~21%, b56.7% > Standard 46% (thresholds/confirmation unchanged)",
+    "v2.14 reid diag c0 x0 f0 b- vs t/m discrepancy (unresolved; not seen in v2.15 photos)",
+    "16-control long-term UI stability (no UI unavailable; Retry in v2.15 photos, not a long-duration test)"
   ],
   "known_issues": [
-    "DRAFT PR only; do not merge before on-camera validation.",
+    "DRAFT PR only; do not merge before on-camera validation of v2.16.",
+    "v2.15 P2 is strong support, not proof every native cmd6 selects VIP; missing fresh-frame w9/w10.",
+    "P3 false-match risk in VIP-absent multi-face scenes (6/28, b56.7%) not addressed in v2.16.",
     "BLUE BOX MUST STAY OFF (known fault risk from v2.8/v2.9; unchanged).",
     "FACEMDL.BIN and FACEGAL2.BIN are required on card but not included in repository.",
     "ARCINT8.BIN/L5NET.BIN are third-party models (CC BY-NC-SA 4.0 + photography exception); keep model_source_license.",
     "Card must be exFAT; faceprio.wlm is 12 chars and violates FAT32 <=8 short-name rule."
   ],
-  "notes": "Local original build receipt used mixed CRLF/LF source hashes and local absolute paths; public evidence/build_receipt.json is a path-normalized receipt from rebuilding the LF-normalized public source snapshot. The rebuilt faceprio.wlm is byte-identical to dist (see public-rebuild-check.json)."
+  "notes": "Public evidence/build_receipt.json is a path-normalized receipt from rebuilding the LF-normalized public source snapshot. The rebuilt faceprio.wlm is byte-identical to dist (see public-rebuild-check.json). Local original evidence used mixed CRLF/LF hashes and is not included."
 }

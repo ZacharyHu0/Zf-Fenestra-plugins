@@ -372,6 +372,30 @@ static void text_u32(char *dst, uint32_t cap, uint32_t value)
     }
 }
 
+static void text_hex32(char *dst, uint32_t cap, uint32_t value)
+{
+    static const char digits[16] = "0123456789ABCDEF";
+    char tmp[8];
+    uint32_t n = 0u;
+    if (!dst || cap == 0u) {
+        return;
+    }
+    if (value == 0u) {
+        text_append(dst, cap, "0");
+        return;
+    }
+    while (value > 0u && n < sizeof(tmp)) {
+        tmp[n++] = digits[value & 0xFu];
+        value >>= 4;
+    }
+    while (n > 0u) {
+        char one[2];
+        one[0] = tmp[--n];
+        one[1] = '\0';
+        text_append(dst, cap, one);
+    }
+}
+
 static void text_i32(char *dst, uint32_t cap, int32_t value)
 {
     uint32_t mag;
@@ -1038,6 +1062,7 @@ static void build_row_text(uint32_t id, char *out, uint32_t cap)
         break;
     case CTL_REGISTERED: {
         uint32_t gs = atomic_load_explicit(&g_gal_state, memory_order_relaxed);
+        text_set(out, cap, "");
         text_u32(out, cap, atomic_load_explicit(&g_registered, memory_order_relaxed));
         text_append(out, cap, "/8 (gallery ");
         text_append(out, cap, (gs == ZF_GAL_OK) ? "OK)" : ((gs == ZF_GAL_OLD) ? "old)" : "none)"));
@@ -1267,14 +1292,20 @@ static void build_row_text(uint32_t id, char *out, uint32_t cap)
         } else {
             text_u32(out, cap, idg.last_cmd);
         }
-        text_append(out, cap, " i");
+        text_append(out, cap, "i");
         text_u32(out, cap, idg.attempts);
-        text_append(out, cap, " r");
+        text_append(out, cap, "r");
         if (idg.last_reason == ZF_BR_INJ_UNSET) {
             text_append(out, cap, "-");
         } else {
             text_u32(out, cap, idg.last_reason);
         }
+        text_append(out, cap, "x");
+        text_hex32(out, cap, idg.cmd_mask);
+        text_append(out, cap, "h");
+        text_u32(out, cap, idg.rej_head);
+        text_append(out, cap, "s");
+        text_u32(out, cap, idg.rej_src_cmd);
         break;
     }
     default:
@@ -1660,6 +1691,9 @@ typedef struct reid_ui_sig {
     uint32_t inj_attempts;
     uint32_t inj_last_cmd;
     uint32_t inj_last_reason;
+    uint32_t inj_rej_head;
+    uint32_t inj_rej_src_cmd;
+    uint32_t inj_cmd_mask;
 } reid_ui_sig_t;
 
 static int reid_ui_sig_changed(void)
@@ -1721,6 +1755,9 @@ static int reid_ui_sig_changed(void)
         cur.inj_attempts = idg.attempts;
         cur.inj_last_cmd = idg.last_cmd;
         cur.inj_last_reason = idg.last_reason;
+        cur.inj_rej_head = idg.rej_head;
+        cur.inj_rej_src_cmd = idg.rej_src_cmd;
+        cur.inj_cmd_mask = idg.cmd_mask;
     }
     cur.reid_crops = atomic_load_explicit(&g_reid_crops, memory_order_relaxed);
     cur.reid_fallback = atomic_load_explicit(&g_reid_fallback, memory_order_relaxed);

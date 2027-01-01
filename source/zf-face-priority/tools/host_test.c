@@ -3060,10 +3060,12 @@ static int test_bridge_inject(void)
     zf_bridge_reset(&ctx);
     zf_bridge_inj_status(&ctx, &dg);
     CHECK(dg.attempts == 0u && dg.last_cmd == ZF_BR_INJ_UNSET &&
-          dg.last_reason == ZF_BR_INJ_UNSET);
+          dg.last_reason == ZF_BR_INJ_UNSET && dg.rej_head == 0u &&
+          dg.rej_src_cmd == 0u && dg.cmd_mask == 0u);
     zf_bridge_inj_status(NULL, &dg);
     CHECK(dg.attempts == 0u && dg.last_cmd == ZF_BR_INJ_UNSET &&
-          dg.last_reason == ZF_BR_INJ_UNSET);
+          dg.last_reason == ZF_BR_INJ_UNSET && dg.rej_head == 0u &&
+          dg.rej_src_cmd == 0u && dg.cmd_mask == 0u);
     zf_bridge_inj_status(&ctx, NULL);
 
     src_cmd = 0u; src_slot = 7; src_gid = 0;
@@ -3096,7 +3098,8 @@ static int test_bridge_inject(void)
           st.saved_gid == 0);
     CHECK(src_gid == 2 && src_cmd == 6u && src_slot == 7);
     zf_bridge_inj_status(&ctx, &dg);
-    CHECK(dg.attempts == 1u && dg.last_cmd == 0u && dg.last_reason == ZF_BR_INJ_OK);
+    CHECK(dg.attempts == 1u && dg.last_cmd == 0u && dg.last_reason == ZF_BR_INJ_OK &&
+          dg.rej_head == 0u && dg.rej_src_cmd == 0u && dg.cmd_mask == 1u);
     ss_cmd = 6u; ss_slot = 0; ss_gid = 2; ss_reason = 2u;
     zf_bridge_inj_finish(&v, &st);
     CHECK(st.armed == 0);
@@ -3111,7 +3114,8 @@ static int test_bridge_inject(void)
     CHECK(zf_bridge_inj_prepare(&ctx, (uint32_t)Z8_FP_MODE_REID, &g_br_db, 1, &v, &st) == 0);
     CHECK(src_cmd == 2u && src_gid == 9 && st.armed == 0);
     zf_bridge_inj_status(&ctx, &dg);
-    CHECK(dg.last_reason == ZF_BR_INJ_SRC_CMD && dg.last_cmd == 2u && dg.attempts == 1u);
+    CHECK(dg.last_reason == ZF_BR_INJ_SRC_CMD && dg.last_cmd == 2u && dg.attempts == 1u &&
+          dg.rej_src_cmd == 1u && dg.cmd_mask == 5u);
     src_cmd = 0u; src_gid = 0;
 
     /* stale mailbox / different db pointer -> r2 */
@@ -3150,7 +3154,7 @@ static int test_bridge_inject(void)
     g_br_db.banks[Z8_CAT_HEAD_IND].parts[2].expired_flag = 1u;
     CHECK(zf_bridge_inj_prepare(&ctx, (uint32_t)Z8_FP_MODE_REID, &g_br_db, 1, &v, &st) == 0);
     zf_bridge_inj_status(&ctx, &dg);
-    CHECK(dg.last_reason == ZF_BR_INJ_NO_HEAD);
+    CHECK(dg.last_reason == ZF_BR_INJ_NO_HEAD && dg.rej_head == 1u);
     g_br_db.banks[Z8_CAT_HEAD_IND].parts[2].expired_flag = 0u;
 
     /* finish does not clobber a concurrent source writer (mismatch -> leave) */
@@ -3184,7 +3188,8 @@ static int test_bridge_inject(void)
     zf_bridge_reset(&ctx);
     zf_bridge_inj_status(&ctx, &dg);
     CHECK(dg.attempts == 0u && dg.last_cmd == ZF_BR_INJ_UNSET &&
-          dg.last_reason == ZF_BR_INJ_UNSET);
+          dg.last_reason == ZF_BR_INJ_UNSET && dg.rej_head == 0u &&
+          dg.rej_src_cmd == 0u && dg.cmd_mask == 0u);
     {
         zf_bridge_ctx_t *g = zf_bridge_global();
         zf_bridge_reset(g);

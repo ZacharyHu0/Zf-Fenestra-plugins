@@ -100,6 +100,9 @@ void zf_bridge_reset(zf_bridge_ctx_t *ctx)
     atomic_store_explicit(&ctx->inj_attempts, 0u, memory_order_relaxed);
     atomic_store_explicit(&ctx->inj_last_cmd, ZF_BR_INJ_UNSET, memory_order_relaxed);
     atomic_store_explicit(&ctx->inj_last_reason, ZF_BR_INJ_UNSET, memory_order_relaxed);
+    atomic_store_explicit(&ctx->inj_rej_head, 0u, memory_order_relaxed);
+    atomic_store_explicit(&ctx->inj_rej_src_cmd, 0u, memory_order_relaxed);
+    atomic_store_explicit(&ctx->inj_cmd_mask, 0u, memory_order_relaxed);
 }
 
 int zf_bridge_list_valid(const z8_selection_list_t *sl)
@@ -519,6 +522,9 @@ int zf_bridge_inj_prepare(zf_bridge_ctx_t *ctx, uint32_t mode,
         br_inj_set_reason(ctx, ZF_BR_INJ_BAD_MODE);
         return 0;
     }
+    if (src_cmd < 32u) {
+        atomic_fetch_or_explicit(&ctx->inj_cmd_mask, 1u << src_cmd, memory_order_relaxed);
+    }
     if (!br_inj_mailbox_fresh(ctx, db, &gid)) {
         br_inj_set_reason(ctx, ZF_BR_INJ_MAILBOX);
         return 0;
@@ -546,10 +552,12 @@ int zf_bridge_inj_prepare(zf_bridge_ctx_t *ctx, uint32_t mode,
      * in its indexed callees, but gate on an active HeadInd for the first
      * on-camera round and report FaceInd-only as r5. */
     if (!br_part_is_active(db, grp, (uint32_t)Z8_CAT_HEAD_IND)) {
+        atomic_fetch_add_explicit(&ctx->inj_rej_head, 1u, memory_order_relaxed);
         br_inj_set_reason(ctx, ZF_BR_INJ_NO_HEAD);
         return 0;
     }
     if (src_cmd != 0u) {
+        atomic_fetch_add_explicit(&ctx->inj_rej_src_cmd, 1u, memory_order_relaxed);
         br_inj_set_reason(ctx, ZF_BR_INJ_SRC_CMD);
         return 0;
     }
@@ -568,6 +576,7 @@ int zf_bridge_inj_prepare(zf_bridge_ctx_t *ctx, uint32_t mode,
     /* Re-check immediately before writing: a manual command arriving during
      * the 26-group scan must not be pre-empted for this frame. */
     if (*view->src_cmd != 0u) {
+        atomic_fetch_add_explicit(&ctx->inj_rej_src_cmd, 1u, memory_order_relaxed);
         br_inj_set_reason(ctx, ZF_BR_INJ_SRC_CMD);
         return 0;
     }
@@ -647,11 +656,17 @@ void zf_bridge_inj_status(const zf_bridge_ctx_t *ctx, zf_bridge_inj_diag_t *out)
         out->attempts = 0u;
         out->last_cmd = ZF_BR_INJ_UNSET;
         out->last_reason = ZF_BR_INJ_UNSET;
+        out->rej_head = 0u;
+        out->rej_src_cmd = 0u;
+        out->cmd_mask = 0u;
         return;
     }
     out->attempts = atomic_load_explicit(&ctx->inj_attempts, memory_order_acquire);
     out->last_cmd = atomic_load_explicit(&ctx->inj_last_cmd, memory_order_acquire);
     out->last_reason = atomic_load_explicit(&ctx->inj_last_reason, memory_order_acquire);
+    out->rej_head = atomic_load_explicit(&ctx->inj_rej_head, memory_order_acquire);
+    out->rej_src_cmd = atomic_load_explicit(&ctx->inj_rej_src_cmd, memory_order_acquire);
+    out->cmd_mask = atomic_load_explicit(&ctx->inj_cmd_mask, memory_order_acquire);
 }
 
 
@@ -911,6 +926,9 @@ void zf_bridge_set_mode(uint32_t mode)
         atomic_store_explicit(&g_bridge.inj_attempts, 0u, memory_order_relaxed);
         atomic_store_explicit(&g_bridge.inj_last_cmd, ZF_BR_INJ_UNSET, memory_order_relaxed);
         atomic_store_explicit(&g_bridge.inj_last_reason, ZF_BR_INJ_UNSET, memory_order_relaxed);
+        atomic_store_explicit(&g_bridge.inj_rej_head, 0u, memory_order_relaxed);
+        atomic_store_explicit(&g_bridge.inj_rej_src_cmd, 0u, memory_order_relaxed);
+        atomic_store_explicit(&g_bridge.inj_cmd_mask, 0u, memory_order_relaxed);
     }
 }
 void zf_bridge_set_stopping(uint32_t stopping)
