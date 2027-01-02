@@ -1,12 +1,12 @@
 {
   "wlm": "plugin/zf-focal-length/build/zf-focal-length/zf-focal-length.wlm",
-  "wlm_bytes": 9752,
-  "wlm_sha256": "c0152d5e6bc2fef6d7b99b31209b0485ce99d64552d5232fd43fa7b5ff552b2e",
+  "wlm_bytes": 9736,
+  "wlm_sha256": "1794deaac7b0bab3911e3b178d56cde3483d74841529633abdd10b10f475cb0a",
   "module": {
     "id": "zf-focal-length",
     "file": "zf-focal-length.wlm",
-    "sha256": "c0152d5e6bc2fef6d7b99b31209b0485ce99d64552d5232fd43fa7b5ff552b2e",
-    "bytes": 9752,
+    "sha256": "1794deaac7b0bab3911e3b178d56cde3483d74841529633abdd10b10f475cb0a",
+    "bytes": 9736,
     "required": 4128768,
     "optional": 0,
     "enabled": true,
@@ -15,9 +15,9 @@
     "trigger_mask": 0
   },
   "preflight": {
-    "package_bytes": 9752,
-    "image_bytes": 22656,
-    "entry_offset": 6384,
+    "package_bytes": 9736,
+    "image_bytes": 22640,
+    "entry_offset": 6368,
     "segments": 4,
     "relocations": 2,
     "required": 4128768,

@@ -1,11 +1,11 @@
 # zf-focal-length 设计、Fenestra v1.0 特性利用与验证
 
-> 日期：2027-01-01（v1）；2027-01-02 追加 v2（§9）。与 [01-port-analysis.md](01-port-analysis.md) 配套：01 讲上游补丁是什么，本篇讲本插件怎么实现、为什么这样实现、验证到什么程度。
-> **版本状态**：v1（9,252 B，sha256 `c11b86bf…`）真机已确认基础显示；**v2（9,752 B，sha256 `c0152d5e…`）** 新增定焦默认隐藏开关与记忆，离线 37/37 + QEMU 通过、真机待确认。
+> 日期：2027-01-01（v1）；2027-01-02 追加 v2（§9）与 v3（§10）。与 [01-port-analysis.md](01-port-analysis.md) 配套：01 讲上游补丁是什么，本篇讲本插件怎么实现、为什么这样实现、验证到什么程度。
+> **版本状态**：v1（9,252 B，sha256 `c11b86bf…`）真机已确认基础显示；v2（9,752 B，`c0152d5e…`）新增定焦隐藏开关，**被真机否证**（接定焦仍显示、Diag L-，见 §10.1）；**v3（9,736 B，sha256 `1794deaa…`）** 改读原厂焦段缓存全局修复 mode 2 判定，离线 37/37 + QEMU 通过，**真机已实测可用（DEVICE CONFIRMED，2027-01-02 用户回报「实现了，成功」）**。
 
 ## 1. 交付形态（一句话）
 
-单文件 **native v4 WLM** `A:\FENESTRA\zf-focal-length.wlm`（v1 9,252 B `c11b86bf…`；**v2 9,752 B `c0152d5e…`**），
+单文件 **native v4 WLM** `A:\FENESTRA\zf-focal-length.wlm`（v1 9,252 B `c11b86bf…`；v2 9,752 B `c0152d5e…`；**v3 9,736 B `1794deaa…`**），
 Fenestra v1.0 Zf C3.01 原生 EL1 常驻模块；在 `Setup → WonderLantern → zf-focal-length` 页提供
 **Focal length display** 开关（默认 On）、**Hide on prime lens** 开关（v2，定焦隐藏，默认 On）、`State`、`Diag` 四行（+ Back）。不写固件、不写 Nikon NVM、不依赖外部 `.nor` 文件。
 
@@ -245,4 +245,47 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 - 真机 `card.files` 写卡在正常关机/冷热重启后的落盘行为（QEMU 只做了整机重启循环验证，没有真机冷/热重启之分；写后 close + 回读校验，无单独 flush 子操作）。
 - 非 CPU 镜头保持原行为（helper 在非 CPU 分支返回 -1，不进入镜头分类，State 显示 `Pass-through`）。
 - Diag 不再显示 min/max 代码（避免 UI 截断）；min/max 仍在 State 0x44/0x48（证据 json 记录）。
+
+## 10. v3（2027-01-02）：真机 mode 2 修复 —— 改读原厂焦段缓存全局
+
+> v3 构建：WLM **9,736 B**，sha256 `1794deaac7b0bab3911e3b178d56cde3483d74841529633abdd10b10f475cb0a`；
+> 模板 976 B（0x3d0）sha256 `ed5c376a2041d77d69192f5ffba7f7e7d549231d8e7df72f2b4fee4b684bffb1`；离线校验 37/37 PASS；
+> 交付 `deliverables/zf-focal-length-c301-v3-20270102/`（及同名 zip）。
+
+### 10.1 真机失败（v2 `c0152d5e`）
+
+- 用户反馈：两开关默认 On，接定焦镜头仍显示焦距，Diag `A4 B59 C4 H63 X1 P2 L-` —— `L-` 即 `lens_class=0`，没有进入定焦判定。
+- 只读联机检查（Fenestra USB Debug：`WpdPtp('zf-c301')` + `Client.hello` + `RtosDebug`；先 `job_status`=idle，单会话只读、`writes=0/native_calls=0`；证据 `evidence/device/live-lens-probe-20270102.json`、`live-lens-probe2-20270102.json`、`live-focal-range-globals-20270102.json`）：
+  - 镜头 NIKKOR Z 40mm f/2（buffer 11 内含 ASCII 名称）；`[0xa04706b44]`（stock lens mode）= **2**（QEMU 合成镜头时为 1）；
+  - `[0xa046f8500]=0x5510`（bit0=0）、`[0xa046f8504]=0x17b0`（bit0=0）；v2 读的 buffer 4 两槽（0xa047004b4/0xa047005b8）前 0x30 字节全 0 → 0x1fb/0x1fc 读不到；
+  - `0xa046fa540` 记录头 `55 00 03 00 03 00 00 28 00 2f 00 2e 00 ...`，byte[9]=0x2f（bit7=0）；正常 setter `0x41067930` 用 `2 - (byte[9]>>7)` 设 mode；
+  - focal cache `0xa0297ba84=400`（40.0mm）；**`0xa0297ba90=400`、`0xa0297ba94=400`**（相等 → 定焦）。
+- 根因：字段 getter `0x41067d10` 的表项分 mode：字段 0x1fb/0x1fc（tag=2）只在 mode==1 有效；真机 Z 镜头为 mode=2 时返回 0 → class 0 → 不隐藏。QEMU 合成镜头走 mode=1，所以此前没有暴露。
+
+### 10.2 原厂对应与 v3 修法
+
+- 反汇编 `0x4103c3cc`：在同一段状态计算中，默认分支（`[x29]>4` 及 case 0/2/4）用字段 0x1fb → 全局 `0xa0297ba90`、0x1fc → `0xa0297ba94`；case 1 分支用字段 0x95/0x94 → `0xa0297ba90`、0x93/0x92 → `0xa0297ba94`（同一 0.1mm 换算公式）。**推断说明**：开关选择子 `[x29]` 与 `[0xa04706b44]`(mode) 的直接关系未追溯；成立的事实是 case 1 所用字段 0x95/0x94、0x93/0x92 都是 tag=1（仅 mode!=1 有效），且真机 mode=2 时读值 40/0 与全局 400/400 吻合。
+- 真机 live 值：mode 2 字段位于 buffer 10（基址 `0xa046fc540 + (flag4&1)*0x51e3 + 0xbb`）：0x95=buf10+0x6=40、0x94=buf10+0x4=0；0x93=buf10+0xa=40、0x92=buf10+0x8=0；0x12d/0x12c（buffer 12）=40/0 → focal cache 400。
+- v3 cave helper：删掉 mode/buffer 读法，直接读 `[0xa0297ba90]`(lo) 与 `[0xa0297ba94]`(hi)（0.1 mm）：
+  - lo==hi>0 且 ≤99990 → class 2 定焦（hide_prime=1 时隐藏，stage 7）；
+  - lo!=hi → class 1 变焦（显示）；
+  - 任一为 0/超界 → class 0 未知（不隐藏）。
+- 与 mode 无关：QEMU mode 1 与真机 mode 2 都由原厂更新同一对全局；不再依赖字段表/槽位/flag。`verify.py` 检查改为 `prime_class_range_globals`（0xa0297ba90/94 常量）。
+- 真机只读第二轮确认（用户换上变焦镜头，单会话只读；`evidence/device/live-focal-range-globals-zoom-20270102.json`）：mode=2，`0xa0297ba90=240`（24.0mm）、`0xa0297ba94=1200`（120.0mm）→ **lo≠hi → class 1 变焦（显示）**。定焦 40mm（400/400 等值 → 定焦隐藏）与变焦（240/1200 不等 → 显示）均已在真机只读确认。
+
+### 10.3 v3 QEMU 回归（最终构建 `1794deaa`；收据 `evidence/qemu/v3-verification.json`）
+
+| 运行 | 结果 |
+| --- | --- |
+| run-v3-default-off | 全新卡：focal_lo=focal_hi=500；页面 State `Active (hide on prime)`、Diag P0 Lp；Hide 切 Off → State `Active`、P1；2 次 MENU → 取景显示 50mm；state hide_prime=0 class=2 stage=6 last=500 |
+| run-v3-reboot-off-on | 同卡重启恢复 Off（page State Active）；切回 On → P2；退出取景隐藏；state hide_prime=1 stage=7 last=0 class=2 |
+| run-v3-reboot-on-zoom | 重启恢复 On：页面 State `Active (hide on prime)`、Diag P2 Lp；取景隐藏；GDB 断点在 `0x483002f8` 置 w11=240 w12=700 并跳至 `0x483002fc`（注入 lo!=hi）→ class=1 min=240 max=700 stage=6 last=500，取景显示 50mm（hide_prime=1） |
+| run-v3-pass-through | 主开关 Focal length display 切 Off：页面 Hide 仍 On、State `Pass-through`、Diag Lp；退出取景原厂外观；state enabled=0 hide_prime=1 |
+
+截图：`docs/images/ui-page-v3-default.png`（默认页：State `Active (hide on prime)`）、`docs/images/liveview-v3-zoombp.png`（注入 240/700 后显示 50mm）。
+
+### 10.4 真机状态
+
+- **v3 真机实测通过（DEVICE CONFIRMED，2027-01-02 用户回报「实现了，成功」）**：定焦默认隐藏、变焦照常显示、重启记忆均已确认。
+- 依据：v1 基础显示已实测可用；v2 被真机否证（定焦未隐藏、Diag L-）；v3 按真机只读证据修复（定焦 40mm：mode 2、lo=hi=400；变焦：mode 2、lo=240、hi=1200）。
 

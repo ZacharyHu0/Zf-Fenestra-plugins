@@ -1,0 +1,142 @@
+{
+  "date": "2027-01-02",
+  "device": "Nikon Zf C3.01",
+  "purpose": "read-only live lens buffer probe (user authorized 联机检查)",
+  "ops": [
+    "hello",
+    "job_status",
+    "read"
+  ],
+  "writes": 0,
+  "native_calls": 0,
+  "hello": {
+    "protocol": 2,
+    "firmware": "C 3.01",
+    "payload_limit": 262144,
+    "capabilities": 511,
+    "job_control": true,
+    "model": "Nikon Zf"
+  },
+  "job_status_before": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "reads": {
+    "mode_block": {
+      "va": "0xa04706b44",
+      "aligned_start": "0xa04706b40",
+      "size": 16,
+      "hex": "02000000010100000000000000000000",
+      "aligned_hex": "0000000002000000010100000000000000000000000000000f00000000000000"
+    },
+    "buf_flag": {
+      "va": "0xa046f8500",
+      "aligned_start": "0xa046f8500",
+      "size": 4,
+      "hex": "b8350000",
+      "aligned_hex": "b8350000ea0e00000000000000000000"
+    },
+    "slot0": {
+      "va": "0xa047004b4",
+      "aligned_start": "0xa047004b0",
+      "size": 48,
+      "hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "aligned_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "slot1": {
+      "va": "0xa047005b8",
+      "aligned_start": "0xa047005b0",
+      "size": 48,
+      "hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "aligned_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "lens_proto": {
+      "va": "0xa046e6d1c",
+      "aligned_start": "0xa046e6d10",
+      "size": 4,
+      "hex": "01000000",
+      "aligned_hex": "00000000000000000000000001000000"
+    },
+    "focal_cache": {
+      "va": "0xa0297ba84",
+      "aligned_start": "0xa0297ba80",
+      "size": 4,
+      "hex": "90010000",
+      "aligned_hex": "00000000900100009001000090010000"
+    },
+    "G_31a": {
+      "va": "0xa0341ccca",
+      "aligned_start": "0xa0341ccc0",
+      "size": 1,
+      "hex": "00",
+      "aligned_hex": "0000ffffffffffffffff000090010000"
+    },
+    "G_58": {
+      "va": "0xa0341ca08",
+      "aligned_start": "0xa0341ca00",
+      "size": 4,
+      "hex": "5e010000",
+      "aligned_hex": "00000002000700015e01000000000000"
+    },
+    "view_P": {
+      "va": "0xa033749d0",
+      "aligned_start": "0xa033749d0",
+      "size": 8,
+      "hex": "587e84020a000000",
+      "aligned_hex": "587e84020a0000000000000000000000"
+    },
+    "obj_Q": {
+      "va": "0xa03401c20",
+      "aligned_start": "0xa03401c20",
+      "size": 8,
+      "hex": "c0b302170a000000",
+      "aligned_hex": "c0b302170a0000000000000000000000"
+    }
+  },
+  "decoded": {
+    "mode_u32": 2,
+    "mode_block_4words": [
+      2,
+      257,
+      0,
+      0
+    ],
+    "gate_byte_0xa04706b49": 1,
+    "buf_flag_u32": 13752,
+    "buf_flag_bit0": 0,
+    "slot0_off10_14_15": [
+      0,
+      0,
+      0
+    ],
+    "slot1_off10_14_15": [
+      0,
+      0,
+      0
+    ],
+    "active_slot_by_flag": 0,
+    "active_off10_14_15": [
+      0,
+      0,
+      0
+    ],
+    "slot0_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "slot1_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "lens_proto_u32": 1,
+    "focal_cache_u32": 400,
+    "G_31a_byte": 0,
+    "G_58_u32": 350,
+    "view_P_u64": "0xa02847e58",
+    "obj_Q_u64": "0xa1702b3c0"
+  }
+}

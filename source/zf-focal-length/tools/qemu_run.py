@@ -193,7 +193,9 @@ def main():
                                 except Exception:
                                     pass
                             res['thread'] = thsel
-                            bp = 0x48300318
+                            # break after both stock focal-range globals are loaded
+                            # (0x483002f8 mov w13,wzr), inject lo=240 hi=700 and skip it
+                            bp = 0x483002f8
                             if thsel:
                                 r.cmd('Hg' + thsel)
                                 res['bp_set'] = r.cmd(f'Z0,{bp:x},4')
@@ -205,9 +207,9 @@ def main():
                                         r.cmd('Hg' + m.group(1))
                                     rg = r.regs()
                                     hit['pc'] = hex(rg[32])
-                                    r.setreg(11, 24)
-                                    r.setreg(12, 183)
-                                    r.setreg(32, 0x48300320)
+                                    r.setreg(11, 240)
+                                    r.setreg(12, 700)
+                                    r.setreg(32, 0x483002fc)
                                     res['hits'].append(hit)
                                 # VM is stopped at the 4th hit; previous 3 calls used zoom codes.
                                 qmp(socks / 'qmp.sock', 'screendump', {'filename': str(run / 'zoombp.ppm')})
@@ -229,7 +231,7 @@ def main():
                             res['error'] = str(ex)
                             report['zoom_bp'] = res
                             try:
-                                r.cmd(f'z0,48300318,4')
+                                r.cmd(f'z0,483002f8,4')
                             except Exception:
                                 pass
                             try:
@@ -303,6 +305,7 @@ def main():
                     ('view_P', 0xa033749d0, 8), ('obj_Q', 0xa03401c20, 8),
                     ('lens_proto', 0xa046e6d1c, 4), ('focal_cache', 0xa0297ba84, 4),
                     ('lens_mode', 0xa04706b44, 4), ('lens_buf_flag', 0xa046f8500, 4),
+                    ('focal_lo', 0xa0297ba90, 4), ('focal_hi', 0xa0297ba94, 4),
                     ('G_31a', 0xa0341ccca, 1), ('G_58', 0xa0341ca08, 4),
                     ('G_17c', 0xa0341cb2c, 4), ('G_57', 0xa0341ca07, 1),
                     ('cell_e20', 0xa03e4e120, 4),

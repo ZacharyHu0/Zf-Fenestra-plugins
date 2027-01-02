@@ -9,13 +9,12 @@
  *     global 0xa04d83810; State sits at CAVE_VA + 0x800 in the same mapped
  *     page (no pointer indirection);
  *   - diagnostic counters / helper stage are written into State;
- *   - lens class (prime vs zoom) is read directly from the stock parsed
- *     0x2870 lens buffer (the same bytes the stock lens field getter
- *     0x41067d10 returns for fields 0x1fb shortest / 0x1fc longest focal
- *     code: [0xa04706b44]==1, buffer 4 = 0xa047004b4 + ([0xa046f8500]&1)
- *     * 0x104, min = buf[0x14], max = buf[0x15]); when State.hide_prime is
- *     set and min == max != 0 the live display is suppressed (helper
- *     returns 0, stage 7).
+ *   - lens class (prime vs zoom) is read from stock focal-range globals
+ *     0xa0297ba90 (shortest) / 0xa0297ba94 (longest), both 0.1 mm and
+ *     mode independent (stock 0x4103c3cc fills them in mode 1 via fields
+ *     0x1fb/0x1fc and in mode 2 via fields 0x95/0x94 & 0x93/0x92); when
+ *     State.hide_prime is set and lo == hi > 0 the live display is
+ *     suppressed (helper returns 0, stage 7).
  *
  * Register contract (stock ABI around the patch sites):
  *   A (site 0x40428af4): must preserve x8 (G = 0xa0341c9b0). May clobber
@@ -271,34 +270,30 @@ HL_value:
     cmp     w10, w11
     b.hi    HL_zero
     cbz     w10, HL_zero
-    /* lens class: read the stock parsed 0x2870 lens buffer directly.
-     * Stock lens field getter 0x41067d10(0x1fb/0x1fc) -> 0x410687e0:
-     *   entry tag 2 requires mode [0xa04706b44] == 1 (Z-lens buffers);
-     *   buffer 4 = [0xa046fc540 + 0x3f74] + ([0xa046f8500] & 1) * 0x104
-     *   = 0xa047004b4 + flag * 0x104;
-     *   field 0x1fb -> buf[0x14] (shortest), 0x1fc -> buf[0x15] (longest).
-     * class 0 unknown (mode != 1 or either byte 0), 1 zoom, 2 prime. */
-    movz    x11, #0x6b44
-    movk    x11, #0x0470, lsl #16
-    movk    x11, #0x000a, lsl #32      /* 0xa04706b44 */
-    ldr     w13, [x11]
-    cmp     w13, #1
-    b.ne    LC_unknown
-    movz    x12, #0x8500
-    movk    x12, #0x046f, lsl #16
-    movk    x12, #0x000a, lsl #32      /* 0xa046f8500 */
-    ldr     w12, [x12]
-    and     w12, w12, #1
-    movz    x13, #0x04b4
-    movk    x13, #0x0470, lsl #16
-    movk    x13, #0x000a, lsl #32      /* 0xa047004b4 */
-    add     x13, x13, x12, lsl #8      /* flag * 0x100 */
-    add     x13, x13, x12, lsl #2      /* flag * 0x4 -> flag * 0x104 */
-    ldrb    w11, [x13, #0x14]          /* shortest focal code (0x1fb) */
-    ldrb    w12, [x13, #0x15]          /* longest focal code (0x1fc) */
+    /* lens class: stock focal-range globals (mode independent).
+     *   0xa0297ba90 = shortest focal (0.1 mm)
+     *   0xa0297ba94 = longest focal  (0.1 mm)
+     * Stock 0x4103c3cc updates both from field 0x1fb/0x1fc when mode==1
+     * and from fields 0x95/0x94 & 0x93/0x92 when mode!=1 (mode 2 on real
+     * Z lenses); -1/0 = unavailable. class 0 unknown (either 0 or out of
+     * range), 1 zoom (lo != hi), 2 prime (lo == hi > 0). */
+    movz    x11, #0xba90
+    movk    x11, #0x0297, lsl #16
+    movk    x11, #0x000a, lsl #32      /* 0xa0297ba90 */
+    ldr     w11, [x11]                 /* shortest (0.1 mm) */
+    movz    x12, #0xba94
+    movk    x12, #0x0297, lsl #16
+    movk    x12, #0x000a, lsl #32      /* 0xa0297ba94 */
+    ldr     w12, [x12]                 /* longest (0.1 mm) */
     mov     w13, wzr                   /* class 0 unknown */
     cbz     w11, LC_store
     cbz     w12, LC_store
+    movz    w13, #0x8696
+    movk    w13, #0x0001, lsl #16      /* 99990 = 9999.0 mm bound */
+    cmp     w11, w13
+    b.hi    LC_unknown
+    cmp     w12, w13
+    b.hi    LC_unknown
     mov     w13, #1                    /* zoom */
     cmp     w11, w12
     b.ne    LC_store

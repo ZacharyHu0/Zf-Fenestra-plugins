@@ -17,8 +17,9 @@
  *     behaviour); FlState.hide_prime makes the helper suppress the number
  *     when the lens reports shortest == longest focal code (prime lens;
  *     helper reads the stock parsed 0x2870 lens buffer directly, the same
- *     bytes the stock field getter 0x41067d10 returns for fields 0x1fb /
- *     0x1fc). State row text: "Pass-through" (stock behaviour / no focal
+ *     range globals 0xa0297ba90 / 0xa0297ba94, 0.1 mm, mode independent;
+ *     stock 0x4103c3cc fills them in mode 1 from fields 0x1fb/0x1fc and
+ *     in mode 2 from fields 0x95/0x94 & 0x93/0x92). State row text: "Pass-through" (stock behaviour / no focal
  *     computed / non-CPU stock path) or "Active" (display controlled by the
  *     plugin), with " (hide on prime)" appended while a prime lens is
  *     actively hidden (full "hide on prime lens" does not fit the row);
@@ -61,8 +62,8 @@ typedef struct {
     volatile uint32_t diag_pa_hi;   /* 0x38 physical address high */
     volatile uint32_t hide_prime;   /* 0x3c 1 = hide the display on prime lenses */
     volatile uint32_t lens_class;   /* 0x40 helper: 0 unknown, 1 zoom, 2 prime */
-    volatile uint32_t min_code;     /* 0x44 helper: shortest focal code (field 0x1fb) */
-    volatile uint32_t max_code;     /* 0x48 helper: longest focal code (field 0x1fc) */
+    volatile uint32_t min_code;     /* 0x44 helper: shortest focal (0.1 mm, 0xa0297ba90) */
+    volatile uint32_t max_code;     /* 0x48 helper: longest focal (0.1 mm, 0xa0297ba94) */
 } FlState;
 _Static_assert(offsetof(FlState, enabled) == 0x04u, "cave state layout");
 _Static_assert(offsetof(FlState, last) == 0x08u, "cave state layout");

@@ -1,0 +1,61 @@
+{
+  "date": "2027-01-02",
+  "purpose": "read-only live probe 3: stock focal-range globals",
+  "ops": [
+    "hello",
+    "job_status",
+    "read"
+  ],
+  "writes": 0,
+  "native_calls": 0,
+  "hello": {
+    "protocol": 2,
+    "firmware": "C 3.01",
+    "payload_limit": 262144,
+    "capabilities": 511,
+    "job_control": true,
+    "model": "Nikon Zf"
+  },
+  "job_status_before": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 535,
+    "task": 312,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "generation": 4,
+    "restart_required": false,
+    "timeout_ms": 8000,
+    "kind": 1
+  },
+  "read": {
+    "va": "0xa0297ba80",
+    "size": 48,
+    "hex": "000000009001000090010000900100009001000090010000010000000000000000000000923a00000000000000000000"
+  },
+  "decoded": {
+    "0xa0297ba84_focal": 400,
+    "0xa0297ba88": 400,
+    "0xa0297ba8c": 400,
+    "0xa0297ba90_lo": 400,
+    "0xa0297ba94_hi": 400,
+    "0xa0297ba98": 1,
+    "0xa0297ba9c": 0,
+    "all_words": [
+      0,
+      400,
+      400,
+      400,
+      400,
+      400,
+      1,
+      0,
+      0,
+      14994,
+      0,
+      0
+    ]
+  }
+}

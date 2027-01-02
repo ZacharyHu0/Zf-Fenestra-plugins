@@ -1,64 +1,56 @@
 # zf-focal-length — PROGRESS
 
 > 本文件是插件线「QHXWL/zf-mods 29-focal-length（Live focal length）→ Fenestra v1.0 Zf C3.01」的唯一进度入口。
-> 分析与设计：[docs/01-port-analysis.md](docs/01-port-analysis.md)、[docs/02-design-and-verification.md](docs/02-design-and-verification.md)（v2 见 §9，界面截图见 §9.4.2 与 docs/images/）。
+> 分析与设计：[docs/01-port-analysis.md](docs/01-port-analysis.md)、[docs/02-design-and-verification.md](docs/02-design-and-verification.md)（v2 见 §9，v3 真机修复与实测见 §10）。
 
 ## 状态
 
-**v2（2027-01-02，最终构建 `c0152d5e`）离线校验 37/37 + QEMU 通过，真机待测**（v1 基础显示已由用户 2027-01-01 真机确认）。
-单文件 native v4 插件 `FENESTRA/zf-focal-length.wlm`（**9,752 B，sha256 `c0152d5e…`**），
-页面 `focal length display` 提供 **Focal length display**（默认 On）与 **Hide on prime lens**（v2，定焦隐藏，默认 On）两个开关 + State/Diag 行；
-State 显示 `Pass-through` / `Active` / `Active (hide on prime)`；定焦/变焦判定直接读原厂已解析 0x2870 镜头缓冲区（原厂字段 0x1fb/0x1fc 同源）；
-选择写在卡上双槽 pref（v2 flags），冷/热重启后恢复；界面与取景截图已归档到 `docs/images/`。
+**v3（2027-01-02，最终构建 `1794deaa`）已实测可用（DEVICE CONFIRMED，用户 2027-01-02 回报「实现了，成功」）**；离线 37/37 PASS + QEMU PASS。
+单文件 native v4 插件 `FENESTRA/zf-focal-length.wlm`（**9,736 B，sha256 `1794deaa…`**），
+页面 `focal length display`：**Focal length display**、**Hide on prime lens**（默认 On）两开关 + State/Diag；
+定焦/变焦判定读原厂焦段缓存全局 `0xa0297ba90` / `0xa0297ba94`（0.1 mm，与 mode 无关）。
+GitHub 更新已于用户 2027-01-02 明确授权后推送（见下方记录）。
 
 ## 当前迭代
 
-- **版本**：v2（2027-01-02），最终构建 `c0152d5e`
+- **版本**：v3（2027-01-02），最终构建 `1794deaa` — **已实测可用**
 - **模块 id / 卡文件名 / 列表名**：`zf-focal-length` / `zf-focal-length.wlm` / `zf-focal-length`（15 字符 → **需 exFAT 卡**）
 - **根页面标题**：`focal length display`；行：`Focal length display`(SWITCH) / `Hide on prime lens`(SWITCH) / `State` / `Diag` / `Back`
-- **交付**：`deliverables/zf-focal-length-c301-v2-20270102/`（同名 zip `deliverables/zf-focal-length-c301-v2-20270102.zip`，13,075 B，sha256 `79bc55491ba769f1424df204b42ff9856bf5c8c4da0f7afae3ecc00a2bc000cf`）
-- **产物**：`FENESTRA/zf-focal-length.wlm`，**9,752 B**，sha256 `c0152d5e6bc2fef6d7b99b31209b0485ce99d64552d5232fd43fa7b5ff552b2e`；模板 992 B sha256 `a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98`
-- **源码 / 构建**：`src/v1.0/zf_focal.c`、`src/v1.0/cave.S`、`src/v1.0/focal_patch.h`（生成）；`tools/build.py`（`--native --id zf-focal-length --target zf-c301 --required 0x3f0000 --optimize z`）
+- **交付**：`deliverables/zf-focal-length-c301-v3-20270102/`（同名 zip，12,130 B，sha256 `386b2b5b58fe21a711e68ce91c2178c1d0d5a08d09170ecdbc917f534720636d`）
+- **产物**：`FENESTRA/zf-focal-length.wlm`，**9,736 B**，sha256 `1794deaac7b0bab3911e3b178d56cde3483d74841529633abdd10b10f475cb0a`；模板 976 B sha256 `ed5c376a2041d77d69192f5ffba7f7e7d549231d8e7df72f2b4fee4b684bffb1`
 - **目标**：Fenestra v1.0.0-zf-c301；Nikon Zf C3.01（identity `6891edd2…fe08`）
-- **上游**：QHXWL/zf-mods `main`（`scripts/library/features/29-focal-length.json`；`docs/features/focal-length.md`）
+- **上游**：QHXWL/zf-mods `main`（`29-focal-length`）
 
 ## 已完成
 
 | 能力 | 证据 |
 | --- | --- |
-| v1 上游 5 条记录解码（3 站点 + 904 B 洞穴 + 1760 B 数据块）+ stock 侧 Ghidra 语境 | `evidence/upstream_decode.json`、`docs/01-port-analysis.md` |
-| v1 洞穴汇编（A/B/C 蹦床 + helper，State @0x48300800）+ 站点编码生成 | `src/v1.0/cave.S`、`tools/gen_cave.py` |
-| v1 native v4 模块（`core.memory`/`rtos.mappings`/`core.machine`/`core.translation`/`camera.nor.redirect`/`card.files` + FX_S_UI） | `src/v1.0/zf_focal.c`、`evidence/build_receipt.json` |
-| v1 离线校验 33 项全 PASS；QEMU 端到端（50mm/85mm、开关 Off、持久化重启与再开启）；负结果（RX 属性 permission fault）留档 | `evidence/verify_receipt.json`、`evidence/qemu/qemu-verification.json`、`docs/02` §6 |
-| **v1 真机实测（用户 2027-01-01）**：变焦/定焦均显示焦距；无触点镜头显示已设定焦段 | `docs/02` §8、v1 交付包 |
-| v1 GitHub 发布：main `3d160d5b…`（dist/doc/source 三目录 + 根 README） | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
-| **v2 定焦隐藏判定**：原厂依据（镜头名格式化 `FUN_4103b2b4` 用 0x1fb/0x1fc 比较 `%gmm`/`%g-%gmm`；getter 0x41067d10→409689ec 表项映射 buf4 +0x14/+0x15；mode [0xa04706b44]==1；buf4 基址 0xa047004b4+flag*0x104）；cave 改为纯全局直读、无 BL/无栈帧 | `docs/02` §9.2、`src/v1.0/cave.S`、`tools/verify.py`（`no_bl_in_cave`、`prime_class_direct_buffer`） |
-| **v2 界面文案（用户要求）**：State 显示 `Pass-through` / `Active` / `Active (hide on prime)`（完整 28 字符会被 UI 截断，故用 22 字符后缀）；Diag 末尾 `Lp/Lz/L-`（去掉超宽的 min/max，仍写 State 0x44/0x48）；界面/取景截图存 `docs/images/` 与 `docs/02` §9.4.2 | `src/v1.0/zf_focal.c`、`docs/images/`、`docs/02` §9.1/§9.4.2 |
-| **v2 最终构建离线校验 37/37 PASS**（含 UI 新标签、State 文案、直读常量、State 新偏移、无 BL、无 FP/未定义符号） | `evidence/verify_receipt.json`（9,752 B，`c0152d5e…`） |
-| **v2 最终构建 QEMU 验证**：hp16 新卡默认（State `Active (hide on prime)`、Diag P0 Lp、选择器打开高亮当前值 On、直接 OK 不翻转、up+OK 切 Off → State `Active`/P1、取景 50mm）；hp17 重启恢复 Off → 切回 On → 隐藏；hp18 重启保持 On（State `Active (hide on prime)`/P2、取景隐藏）+ GDB 断点注入 24/183 → class1/stage6/last500 显示 50mm；hp19 主开关 Focal length display 切 Off → 页面 State `Pass-through`/P1 Lp、Hide 仍 On、取景恢复原厂外观、pref0 flags=2（enabled=0, hide_prime=1） | `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`、`run-hp16-final-default/`、`run-hp17-final-reboot-off/`、`run-hp18-final-reboot-on-zoom/`、`run-hp19-pass-through/` |
-| v2 负结果留档：QEMU nikon-zf 模型强制 zf_profile={true,50,100} 且 zf_lens_profile_reply 写 payload[20]=[24]=[25]=code(focal) → 0x2870 永远 80/80；周期轮询 <1s 写回解析缓冲，直接内存补丁（hp4 单槽/hp5 双槽）无效 | `run-hp4-zoompatch/`、`run-hp5-zoompatch/`、`docs/02` §9.4.1 |
-| v2 交付包目录 + 同名 zip + 三节执行说明（文件/操作/回填） | `deliverables/zf-focal-length-c301-v2-20270102/`、`.zip`（13,075 B sha256 `79bc5549…`） |
-| v2 中间推送：main `647ba04`（v2 初版构建 8c1c8b7e）+ `9898b7f`（push 记录） | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
-| **v2 最终发布**：main `8c00d48`（最终构建 `c0152d5e` 的 dist/doc/source 更新 + docs/images 最终界面截图 + State/Diag 文案；远端 WLM 回读 9,752 B sha256 `c0152d5e…`） | gh api 回读、`tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
-| **v2 Pass-through 补测并发布**：main `81faaaf`（hp19 主开关切 Off → 页面 State `Pass-through` 截图入库；文档/证据同步） | gh api 回读、`run-hp19-pass-through/` |
+| v1：上游解码、洞穴汇编、native v4 模块、离线 33/33、QEMU 端到端、**真机实测可用（2027-01-01 用户回报：变焦/定焦可用，无触点显示设定焦段）** | `docs/02` §1–§8、v1 交付包 |
+| v2：定焦隐藏开关（默认 On）+ State `Pass-through`/`Active`/`Active (hide on prime)` + Diag `Lp/Lz/L-` + 卡上双槽 pref v2；离线 37/37 + QEMU 通过 | `docs/02` §9、`deliverables/zf-focal-length-c301-v2-20270102/` |
+| **v2 真机失败（2027-01-02 用户回报）**：两开关默认 On，接定焦仍显示焦距，Diag `A4 B59 C4 H63 X1 P2 L-`（lens_class=0 → 未隐藏） | 用户回报；根因见下行 |
+| **真机只读诊断（Fenestra USB Debug，单会话只读，writes=0/native_calls=0）**：定焦 NIKKOR Z 40mm f/2：mode=2、`0xa0297ba90=400`、`0xa0297ba94=400`（40.0mm 相等）；换上变焦镜头：mode=2、`0xa0297ba90=240`（24.0mm）、`0xa0297ba94=1200`（120.0mm 不等） | `evidence/device/live-lens-probe-20270102.json`、`live-lens-probe2-20270102.json`、`live-focal-range-globals-20270102.json`、`live-focal-range-globals-zoom-20270102.json` |
+| **根因**：v2 读字段 0x1fb/0x1fc（getter 表 tag=2，仅 mode==1 有效）；真机 Z 镜头 mode=2 时返回 0 → class 0。QEMU 合成镜头 mode=1 未暴露 | `docs/02` §10.1 |
+| **v3 修复**：反汇编 `0x4103c3cc` 定位原厂焦段缓存全局 `0xa0297ba90` / `0xa0297ba94`（默认分支用 0x1fb/0x1fc；case 1 分支用 0x95/0x94 与 0x93/0x92——选择子 `[x29]` 与 mode 的直接关系未追溯属推断，但 case 1 字段均 tag=1/仅 mode!=1 有效，真机 mode=2 读值 40/0 与全局 400/400 吻合）；cave 改为直接读两个全局并比较（等值>0 定焦，不等变焦，取不到不隐藏） | `src/v1.0/cave.S`、`docs/02` §10.2、`tools/verify.py`（`prime_class_range_globals`） |
+| **v3 离线校验 37/37 PASS** | `evidence/verify_receipt.json`（9,736 B，`1794deaa…`） |
+| **v3 QEMU 验证**：`v3-default-off` 新卡默认 500/500、State `Active (hide on prime)`/P0 Lp、切 Off→`Active`/P1、取景 50mm；`v3-reboot-off-on` 重启恢复 Off→切回 On→隐藏；`v3-reboot-on-zoom` 重启保持 On + 断点注入 lo=240/hi=700 → class1 显示 50mm；`v3-pass-through` 主开关 Off → State `Pass-through`、取景原厂外观 | `evidence/qemu/v3-verification.json`、`run-v3-*/` |
+| **v3 真机实测通过（DEVICE CONFIRMED，2027-01-02 用户回报「实现了，成功」）**：定焦默认隐藏、变焦显示、重启记忆均已确认 | 本文件「上机状态」、`docs/02` §10.4 |
+| v3 交付包目录 + zip（12,130 B `386b2b5b…`）+ 三节执行说明 + 界面截图（`docs/images/` v3 全套：默认页/选择器/Hide Off/重启 Off-On/Pass-through/定焦隐藏/变焦注入/取景） | `deliverables/zf-focal-length-c301-v3-20270102/`、`.zip` |
+| （历史）v1/v2 推送：v1 `3d160d5`；v2 期间 `647ba04`/`9898b7f`/`8c00d48`/`12cba63`/`81faaaf`/`bbafc2c` | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
 
 ## 未完成 / 边界
 
-1. **v2 功能待真机确认**：定焦默认隐藏、Hide 开关 Off/On、State/Diag 文案、冷/热重启记忆（QEMU 已测整机重启循环；真机 `card.files` 落盘、冷/热重启与真实镜头 min/max 上报需实测）。
-2. 变焦分支在 QEMU 只能靠 GDB 断点注入（模型强制 80/80）；真机变焦镜头仍须实测——若某变焦镜头 min==max 会被误判为定焦。
-3. 直读缓冲区只在 QEMU 80/80 上与旧 getter 对照一致；不等值路径由断点注入验证 cave 分支（非原厂解析器自然产生）。
-4. v1 已记录细项仍未单独真机确认：≥1000 mm 整毫米截断、Power Zoom 镜头优先、电影录制中隐藏 / clean DISP 页隐藏。
-5. 真机 cache/TLB/页表与多核时序（QEMU 不能代表）；与 zf-mf-conf 等模块同卡共存未跑。
-6. 「Reset all settings 回 On」不成立：设置存卡上 pref 文件，Nikon 重置不触碰。
-7. 设置项位置与上游不同：按 Fenestra 惯例放 `Setup → WonderLantern → zf-focal-length` 页。
-8. 未更新根 `AGENTS.md` 插件表（等用户确认）。
+1. v1 遗留细项未真机单独确认：≥1000 mm 整毫米截断、Power Zoom 优先、录制中隐藏 / clean DISP 页隐藏。
+2. QEMU 变焦分支为 GDB 断点注入 lo=240/hi=700（非原厂自然产生）；真机变焦已用只读读值确认 lo=240/hi=1200，并且 v3 真机实测通过。
+3. 「Reset all settings 回 On」不成立；设置项位置在 WonderLantern 插件页（与上游不同）。
+4. 未更新根 `AGENTS.md` 插件表。
 
 ## 下一步
 
-1. 用户真机测试 v2 最终交付包（`deliverables/zf-focal-length-c301-v2-20270102/`，按 README.txt 三节）：确认页面显示 `Active (hide on prime)`/两开关/Diag Lp；定焦默认隐藏、切 Off 显示、重启记忆、变焦照常显示；回填 State/Diag 截图与现象。
-2. 真机回填后再更新插件状态与仓库 README 的测试状态（v2 最终已推 GitHub main `81faaaf`）。
+1. 已交付并实测确认；后续用户回报细项或改动时再更新。
+2. GitHub 更新记录：v3 最终推送见 `docs/02` 与交付记录（本次已获用户 2027-01-02 明确授权推送）。
 
 ## 上机状态
 
-- **v1**：**已实测可用（DEVICE CONFIRMED，2027-01-01 用户回报）**：实测通过，变焦、定焦镜头都可用；无触点（非 CPU）镜头显示为设定的焦段。
-- **v2（当前最终构建 c0152d5e）**：**真机待测**（离线 37/37 PASS + QEMU PASS；QEMU 变焦分支为断点注入代码验证）。本轮验证无相机连接、无 PTP、无刷写；证据在 `evidence/`。
+- **v1**：**已实测可用（DEVICE CONFIRMED，2027-01-01 用户回报）**：变焦、定焦都可用；无触点镜头显示设定焦段。
+- **v2**：**真机失败（2027-01-02 用户回报）**：定焦仍显示，Diag `L-`（class 0）→ 已定位 mode=2 根因并由 v3 修复。
+- **v3（当前最终构建 1794deaa）**：**已实测可用（DEVICE CONFIRMED，2027-01-02 用户回报「实现了，成功」）**：定焦默认隐藏、变焦显示、重启记忆确认通过；离线 37/37 PASS + QEMU PASS。本轮联机检查仅用 Fenestra USB Debug 做只读内存读取（writes=0、native_calls=0，先查 job_status=idle，未改相机状态）。

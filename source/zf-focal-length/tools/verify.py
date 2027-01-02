@@ -166,12 +166,10 @@ def main() -> int:
     checks["helper_ult_sites"] = ("w10, #0x1f" in text_all) and ("w8, #0x1f" in text_all)
     checks["helper_format_threshold"] = "#0x2710" in text_all
     checks["helper_max_scaled"] = "#0x8696" in text_all and "#1, lsl #16" in text_all
-    checks["prime_class_direct_buffer"] = (
-        "mov x11, #0x6b44" in text_all and "movk x11, #0x470, lsl #16" in text_all and
-        "mov x12, #0x8500" in text_all and "movk x12, #0x46f, lsl #16" in text_all and
-        "mov x13, #0x4b4" in text_all and "movk x13, #0x470, lsl #16" in text_all and
-        "add x13, x13, x12, lsl #8" in text_all and "add x13, x13, x12, lsl #2" in text_all and
-        "ldrb w11, [x13, #0x14]" in text_all and "ldrb w12, [x13, #0x15]" in text_all)
+    checks["prime_class_range_globals"] = (
+        "mov x11, #0xba90" in text_all and "movk x11, #0x297, lsl #16" in text_all and
+        "mov x12, #0xba94" in text_all and "movk x12, #0x297, lsl #16" in text_all and
+        "ldr w11, [x11]" in text_all and "ldr w12, [x12]" in text_all)
     checks["prime_hide_state_offsets"] = all("#0x" + h in text_all for h in ("3c", "40", "44", "48"))
 
     # sites

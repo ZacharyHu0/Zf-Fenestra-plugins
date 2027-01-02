@@ -1,0 +1,193 @@
+{
+  "date": "2027-01-02",
+  "plugin": "zf-focal-length",
+  "build": {
+    "version": "v3",
+    "wlm_bytes": 9736,
+    "wlm_sha256": "1794deaac7b0bab3911e3b178d56cde3483d74841529633abdd10b10f475cb0a",
+    "template_bytes": 976,
+    "template_sha256": "ed5c376a2041d77d69192f5ffba7f7e7d549231d8e7df72f2b4fee4b684bffb1",
+    "verify_checks": 37,
+    "verify_passed": true
+  },
+  "root_cause_v2_device_failure": {
+    "report": "v2 c0152d5e on real Zf + NIKKOR Z 40mm f/2: prime listed but focal still shown; Diag L- (lens_class 0)",
+    "live_reads": [
+      "evidence/device/live-lens-probe-20270102.json",
+      "evidence/device/live-lens-probe2-20270102.json",
+      "evidence/device/live-focal-range-globals-20270102.json"
+    ],
+    "finding": "real lens runs stock lens mode [0xa04706b44]=2 (normal setter 0x41067930: 2 - (byte[0xa046fa549]>>7); live byte9=0x2f bit7=0); v2 read mode==1-only fields 0x1fb/0x1fc (tag 2) so both returned 0 -> class 0. QEMU synthetic lens runs mode=1, hiding this.",
+    "mode2_fields": "field getter table pair B: 0x95/0x94 -> buffer 10 (0xa046fc540 + (flag4&1)*0x51e3 + 0xbb) offsets 6/4 = 40/0; 0x93/0x92 -> offsets 10/8 = 40/0; 0x12d/0x12c -> buffer 12 offsets 0xc/0xa = 40/0 (focal now).",
+    "stock_globals": "stock 0x4103c3cc fills 0xa0297ba90 (shortest) / 0xa0297ba94 (longest), 0.1 mm units, from 0x1fb/0x1fc in mode 1 or 0x95/0x94 & 0x93/0x92 in mode 2; live read: 0xa0297ba84=400, 0xa0297ba90=400, 0xa0297ba94=400 (40.0 mm prime, equal)."
+  },
+  "v3_fix": "cave helper reads 0xa0297ba90 (lo) and 0xa0297ba94 (hi), 0.1 mm; class 2 prime if lo==hi>0 (<=99990), class 1 zoom if lo!=hi, class 0 unknown (0/out of range) -> no hide. Mode independent; no buffer/mode access. Live device read-only confirmation: prime 40mm lo=hi=400; zoom lo=240 hi=1200 (mode=2).",
+  "qemu_runs": {
+    "run-v3-default-off": {
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 500,
+        "a_calls": 1,
+        "b_calls": 59,
+        "c_calls": 2,
+        "b_changes": 1,
+        "stage": 6,
+        "h_calls": 60,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17297000",
+        "diag_pa_hi": "0xa",
+        "hide_prime": 0,
+        "lens_class": 2,
+        "min_code": 500,
+        "max_code": 500
+      },
+      "note": "fresh card: page State Active (hide on prime), Diag P0 Lp; Hide picker open; up+OK -> Off: State Active, P1; live 50mm; globals focal_lo/hi=500/500",
+      "screens": [
+        "page_default.png",
+        "hide_open.png",
+        "page_hide_off.png",
+        "lv_off.png"
+      ]
+    },
+    "run-v3-reboot-off-on": {
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 0,
+        "a_calls": 1,
+        "b_calls": 61,
+        "c_calls": 2,
+        "b_changes": 2,
+        "stage": 7,
+        "h_calls": 62,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17252000",
+        "diag_pa_hi": "0xa",
+        "hide_prime": 1,
+        "lens_class": 2,
+        "min_code": 500,
+        "max_code": 500
+      },
+      "note": "reboot restored hide_prime=0 (page_off); toggle On -> P2; live hidden; final hide_prime=1 stage7 last0",
+      "screens": [
+        "page_off.png",
+        "pick_open.png",
+        "pick_on.png",
+        "page_on.png",
+        "lv_on.png"
+      ]
+    },
+    "run-v3-reboot-on-zoom": {
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 1,
+        "last_signed": 500,
+        "a_calls": 1,
+        "b_calls": 62,
+        "c_calls": 3,
+        "b_changes": 1,
+        "stage": 6,
+        "h_calls": 63,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17252000",
+        "diag_pa_hi": "0xa",
+        "hide_prime": 1,
+        "lens_class": 1,
+        "min_code": 240,
+        "max_code": 700
+      },
+      "zoom_bp": {
+        "hits": [
+          {
+            "stop": "T05thread:p01.01;",
+            "pc": "0x483002f8"
+          },
+          {
+            "stop": "T05thread:p01.01;",
+            "pc": "0x483002f8"
+          },
+          {
+            "stop": "T05thread:p01.01;",
+            "pc": "0x483002f8"
+          },
+          {
+            "stop": "T05thread:p01.01;",
+            "pc": "0x483002f8"
+          }
+        ],
+        "thread": "p01.01",
+        "bp_set": "OK",
+        "state_at_hit": {
+          "enabled": 1,
+          "last_signed": 500,
+          "a_calls": 1,
+          "b_calls": 62,
+          "stage": 6,
+          "hide_prime": 1,
+          "lens_class": 1,
+          "min_code": 240,
+          "max_code": 700
+        },
+        "bp_rm": "OK"
+      },
+      "note": "reboot restored On: page State Active (hide on prime), Diag P2 Lp; live hidden; GDB bp at 0x483002f8 sets w11=240 w12=700 and skips to 0x483002fc -> class1 min240 max700 stage6 last500; live shows 50mm",
+      "screens": [
+        "page_on_reboot.png",
+        "lv_hidden.png",
+        "zoombp.png"
+      ]
+    },
+    "run-v3-pass-through": {
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 0,
+        "last_signed": 0,
+        "a_calls": 0,
+        "b_calls": 41,
+        "c_calls": 1,
+        "b_changes": 0,
+        "stage": 7,
+        "h_calls": 41,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17252000",
+        "diag_pa_hi": "0xa",
+        "hide_prime": 1,
+        "lens_class": 2,
+        "min_code": 500,
+        "max_code": 500
+      },
+      "note": "main switch Off: State Pass-through, hide still On, Diag P? Lp; live stock view; pref flags=2",
+      "screens": [
+        "enabled_open.png",
+        "page_disabled.png",
+        "lv_stock.png"
+      ]
+    }
+  },
+  "pref_note": "v3 keeps v2 20B FLPF flags record (bit0 enabled, bit1 hide_prime); v1 records auto-migrate.",
+  "live_zoom_confirmation": {
+    "evidence": "evidence/device/live-focal-range-globals-zoom-20270102.json",
+    "procedure": "single read-only session over Fenestra USB Debug (hello, job_status idle, 2 aligned reads); user swapped to zoom lens while connected",
+    "decoded": {
+      "mode_u32_0xa04706b44": 2,
+      "focal_0xa0297ba84": 240,
+      "lo_0xa0297ba90": 240,
+      "hi_0xa0297ba94": 1200,
+      "lo_eq_hi": false
+    },
+    "conclusion": "real zoom lens: mode=2, lo=240 (24.0mm) != hi=1200 (120.0mm) -> v3 class 1 zoom (display); real prime 40mm: lo=hi=400 -> class 2 prime (hide on prime)"
+  }
+}

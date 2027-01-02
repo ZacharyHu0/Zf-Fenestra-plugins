@@ -1,0 +1,74 @@
+{
+  "date": "2027-01-02",
+  "purpose": "read-only live probe: focal-range globals with zoom lens (user confirmed swapped)",
+  "ops": [
+    "hello",
+    "job_status",
+    "read"
+  ],
+  "writes": 0,
+  "native_calls": 0,
+  "hello": {
+    "protocol": 2,
+    "firmware": "C 3.01",
+    "payload_limit": 262144,
+    "capabilities": 511,
+    "job_control": true,
+    "model": "Nikon Zf"
+  },
+  "job_status_before": {
+    "capabilities": 3,
+    "phase": 0,
+    "state": "idle",
+    "job": 0,
+    "task": 0,
+    "result": null,
+    "produced": 0,
+    "dropped": 0,
+    "generation": 0,
+    "restart_required": false,
+    "timeout_ms": 0,
+    "kind": 0
+  },
+  "read_focal_block": {
+    "va": "0xa0297ba80",
+    "size": 48,
+    "hex": "00000000f0000000f0000000b0040000f0000000b0040000010000000100000000000000778100000000000000000000"
+  },
+  "read_mode_block": {
+    "va": "0xa04706b40",
+    "size": 16,
+    "hex": "00000000020000000101000000000000"
+  },
+  "decoded": {
+    "focal_0xa0297ba84": 240,
+    "w88": 240,
+    "w8c": 1200,
+    "lo_0xa0297ba90": 240,
+    "hi_0xa0297ba94": 1200,
+    "w98": 1,
+    "w9c": 1,
+    "all_words": [
+      0,
+      240,
+      240,
+      1200,
+      240,
+      1200,
+      1,
+      1,
+      0,
+      33143,
+      0,
+      0
+    ],
+    "mode_u32_0xa04706b44": 2,
+    "mode_block_words": [
+      0,
+      2,
+      257,
+      0
+    ],
+    "lo_eq_hi": false
+  }
+}
