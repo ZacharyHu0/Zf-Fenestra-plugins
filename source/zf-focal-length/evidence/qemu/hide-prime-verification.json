@@ -148,14 +148,44 @@
         "lv_hidden.png",
         "zoombp.png"
       ]
+    },
+    "run-hp19-pass-through": {
+      "note": "fresh final-build card: Focal length display picker On highlighted; up+OK -> Off: page Hide still On, State \"Pass-through\", Diag P1 Lp; exit 2x MENU -> stock live view (no number); pref0 seq1 flags=2 (enabled=0, hide_prime=1); state enabled=0 hide_prime=1 last=0",
+      "state": {
+        "magic": "0x464c5a46",
+        "enabled": 0,
+        "last_signed": 0,
+        "a_calls": 0,
+        "b_calls": 43,
+        "c_calls": 1,
+        "b_changes": 0,
+        "stage": 7,
+        "h_calls": 43,
+        "err_stage": 0,
+        "err_rc": 0,
+        "progress": 18,
+        "diag_attrs": "0xc",
+        "diag_pa_lo": "0x17297000",
+        "diag_pa_hi": "0xa",
+        "hide_prime": 1,
+        "lens_class": 2,
+        "min_code": 80,
+        "max_code": 80
+      },
+      "screens": [
+        "page_default.png",
+        "enabled_picker.png",
+        "page_disabled.png",
+        "lv_stock.png"
+      ]
     }
   },
   "picker_default_check": {
     "conclusion": "Switch picker opens with the current value highlighted; pressing OK without moving confirms the current value and does not flip it or write prefs",
     "evidence": [
       "run-hp16-final-default: enabled_open/enabled_after, hide_open/hide_after_ok (P0, state enabled=1 hide_prime=1 until explicit up+OK)",
-      "run-hp13-pickdefault (earlier v2 build): direct OK on both pickers kept enabled=1 hide_prime=1, no pref files",
-      "run-hp14-pickerdirect (earlier v2 build): fresh page down->OK opens Hide picker with On highlighted",
+      "run-hp17-final-reboot-off: pick_open (Off highlighted for Off) / pick_on (On after down)",
+      "run-hp13-pickdefault / run-hp14-pickerdirect (earlier v2 build): direct OK kept enabled=1 hide_prime=1, no pref files; down->OK on fresh page showed On highlighted",
       "note: run-hp9-hideoff/hide_picker.png showed Off highlighted in one older-build capture; not reproduced in hp13/hp14/hp16/hp17 paths; treated as non-representative"
     ]
   },
@@ -178,8 +208,17 @@
         "flags": 3,
         "enabled": 1,
         "hide_prime": 1
+      },
+      "pref0_off_case": {
+        "magic": "FLPF",
+        "version": 2,
+        "sequence": 1,
+        "flags": 2,
+        "enabled": 0,
+        "hide_prime": 1
       }
-    }
+    },
+    "ZF-FOCAL-PREF0_OFF_CASE": "464c5046020000000100000002000000803dc150"
   },
   "earlier_v2_builds_superseded": {
     "d8c11df8": "first hide-prime build using BL 0x41067d10 (superseded by direct buffer read)",

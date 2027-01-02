@@ -16,7 +16,7 @@ State 显示 `Pass-through` / `Active` / `Active (hide on prime)`；定焦/变�
 - **版本**：v2（2027-01-02），最终构建 `c0152d5e`
 - **模块 id / 卡文件名 / 列表名**：`zf-focal-length` / `zf-focal-length.wlm` / `zf-focal-length`（15 字符 → **需 exFAT 卡**）
 - **根页面标题**：`focal length display`；行：`Focal length display`(SWITCH) / `Hide on prime lens`(SWITCH) / `State` / `Diag` / `Back`
-- **交付**：`deliverables/zf-focal-length-c301-v2-20270102/`（同名 zip `deliverables/zf-focal-length-c301-v2-20270102.zip`，13,014 B，sha256 `6ccee6c0c12f8b86624595969586a6ca338bb3451e04b47d57d961108a056404`）
+- **交付**：`deliverables/zf-focal-length-c301-v2-20270102/`（同名 zip `deliverables/zf-focal-length-c301-v2-20270102.zip`，13,075 B，sha256 `79bc55491ba769f1424df204b42ff9856bf5c8c4da0f7afae3ecc00a2bc000cf`）
 - **产物**：`FENESTRA/zf-focal-length.wlm`，**9,752 B**，sha256 `c0152d5e6bc2fef6d7b99b31209b0485ce99d64552d5232fd43fa7b5ff552b2e`；模板 992 B sha256 `a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98`
 - **源码 / 构建**：`src/v1.0/zf_focal.c`、`src/v1.0/cave.S`、`src/v1.0/focal_patch.h`（生成）；`tools/build.py`（`--native --id zf-focal-length --target zf-c301 --required 0x3f0000 --optimize z`）
 - **目标**：Fenestra v1.0.0-zf-c301；Nikon Zf C3.01（identity `6891edd2…fe08`）
@@ -35,9 +35,9 @@ State 显示 `Pass-through` / `Active` / `Active (hide on prime)`；定焦/变�
 | **v2 定焦隐藏判定**：原厂依据（镜头名格式化 `FUN_4103b2b4` 用 0x1fb/0x1fc 比较 `%gmm`/`%g-%gmm`；getter 0x41067d10→409689ec 表项映射 buf4 +0x14/+0x15；mode [0xa04706b44]==1；buf4 基址 0xa047004b4+flag*0x104）；cave 改为纯全局直读、无 BL/无栈帧 | `docs/02` §9.2、`src/v1.0/cave.S`、`tools/verify.py`（`no_bl_in_cave`、`prime_class_direct_buffer`） |
 | **v2 界面文案（用户要求）**：State 显示 `Pass-through` / `Active` / `Active (hide on prime)`（完整 28 字符会被 UI 截断，故用 22 字符后缀）；Diag 末尾 `Lp/Lz/L-`（去掉超宽的 min/max，仍写 State 0x44/0x48）；界面/取景截图存 `docs/images/` 与 `docs/02` §9.4.2 | `src/v1.0/zf_focal.c`、`docs/images/`、`docs/02` §9.1/§9.4.2 |
 | **v2 最终构建离线校验 37/37 PASS**（含 UI 新标签、State 文案、直读常量、State 新偏移、无 BL、无 FP/未定义符号） | `evidence/verify_receipt.json`（9,752 B，`c0152d5e…`） |
-| **v2 最终构建 QEMU 验证**：hp16 新卡默认（State `Active (hide on prime)`、Diag P0 Lp、选择器打开高亮当前值 On、直接 OK 不翻转、up+OK 切 Off → State `Active`/P1、取景 50mm）；hp17 重启恢复 Off → 切回 On → 隐藏；hp18 重启保持 On（State `Active (hide on prime)`/P2、取景隐藏）+ GDB 断点注入 24/183 → class1/stage6/last500 显示 50mm | `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`、`run-hp16-final-default/`、`run-hp17-final-reboot-off/`、`run-hp18-final-reboot-on-zoom/` |
+| **v2 最终构建 QEMU 验证**：hp16 新卡默认（State `Active (hide on prime)`、Diag P0 Lp、选择器打开高亮当前值 On、直接 OK 不翻转、up+OK 切 Off → State `Active`/P1、取景 50mm）；hp17 重启恢复 Off → 切回 On → 隐藏；hp18 重启保持 On（State `Active (hide on prime)`/P2、取景隐藏）+ GDB 断点注入 24/183 → class1/stage6/last500 显示 50mm；hp19 主开关 Focal length display 切 Off → 页面 State `Pass-through`/P1 Lp、Hide 仍 On、取景恢复原厂外观、pref0 flags=2（enabled=0, hide_prime=1） | `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`、`run-hp16-final-default/`、`run-hp17-final-reboot-off/`、`run-hp18-final-reboot-on-zoom/`、`run-hp19-pass-through/` |
 | v2 负结果留档：QEMU nikon-zf 模型强制 zf_profile={true,50,100} 且 zf_lens_profile_reply 写 payload[20]=[24]=[25]=code(focal) → 0x2870 永远 80/80；周期轮询 <1s 写回解析缓冲，直接内存补丁（hp4 单槽/hp5 双槽）无效 | `run-hp4-zoompatch/`、`run-hp5-zoompatch/`、`docs/02` §9.4.1 |
-| v2 交付包目录 + 同名 zip + 三节执行说明（文件/操作/回填） | `deliverables/zf-focal-length-c301-v2-20270102/`、`.zip`（13,014 B sha256 `6ccee6c0…`） |
+| v2 交付包目录 + 同名 zip + 三节执行说明（文件/操作/回填） | `deliverables/zf-focal-length-c301-v2-20270102/`、`.zip`（13,075 B sha256 `79bc5549…`） |
 | v2 中间推送：main `647ba04`（v2 初版构建 8c1c8b7e）+ `9898b7f`（push 记录） | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
 | **v2 最终发布**：main `8c00d48`（最终构建 `c0152d5e` 的 dist/doc/source 更新 + docs/images 最终界面截图 + State/Diag 文案；远端 WLM 回读 9,752 B sha256 `c0152d5e…`） | gh api 回读、`tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
 

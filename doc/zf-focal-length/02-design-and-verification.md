@@ -158,7 +158,7 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 - 用户 2027-01-02：「加一个开关，在定焦镜头上关闭焦距显示功能」「在定焦镜头上默认关闭焦距显示功能。这个选择带记忆，冷热重启不丢失」。
 - 新开关 `Hide on prime lens`（FX_UI_SWITCH，id=3，默认 On = `FL_DEFAULT_HIDE_PRIME 1`）。页面五行：
   `Focal length display`(On) / `Hide on prime lens`(On) / `State` / `Diag` / `Back`。
-- State 文本：`Pass-through`（enabled=0，或 helper 未取得焦距：stage 0/1/2/3/5，或非 CPU stage 4 交回 stock 路径）、`Active`（stage 6，插件正在控制显示）、`Active (hide on prime)`（stage 7 且 hide_prime=1，正在隐藏定焦）；初始化失败仍显示 `E<步>:<码>`。
+- State 文本：`Pass-through`（enabled=0，或 helper 未取得焦距：stage 0/1/2/3/5，或非 CPU stage 4 交回 stock 路径）、`Active`（stage 6，插件正在控制显示）、`Active (hide on prime)`（stage 7 且 hide_prime=1，正在隐藏定焦）；初始化失败仍显示 `E<步>:<码>`。`Active`/`Active (hide on prime)` 由 hp16–18 实测渲染，`Pass-through` 由 hp19（切主开关 Off）实测渲染。
   （完整 "Active (hide on prime lens)" 28 字符超出该 UI 文本宽度会截断为 "Active (hide on prime ..."，故后缀采用 22 字符的 "Active (hide on prime)"，开关行本身仍写 "Hide on prime lens"。）
 - helper（`cave.S` `fl_helper`，`HL_value` 段）：focal 读取与边界检查之后，直接读原厂已解析 0x2870 镜头缓冲区的
   最短/最长焦代码，写 State `lens_class`(0x40)/`min_code`(0x44)/`max_code`(0x48)：
@@ -197,11 +197,12 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 | run-hp16-final-default | 全新卡（无 pref）默认界面 + 选择器 + 切 Off | 页面两开关 On、`State Active (hide on prime)`（完整显示）、`Diag … P0 Lp`；两个选择器打开都高亮当前值 `On`，直接按 OK 不翻转（无 pref 写出）；`up+OK` 选 Off → `State Active`、`Diag … P1 Lp`；2 次 MENU → 取景显示 50mm；state: hide_prime=0 enabled=1 class=2 stage=6 last=500 |
 | run-hp17-final-reboot-off | 同卡重启（清 FLG 模拟正常关机）→ 切回 On | 重启后 pref0 seq1 flags=1 恢复 hide_prime=0：页面 `Hide Off`、`State Active`、`Diag P1 Lp`；选择器切回 On → `Diag P2`；2 次 MENU → 取景隐藏；state: hide_prime=1 stage=7 last=0 |
 | run-hp18-final-reboot-on-zoom | 同卡重启（On 持久化）+ 变焦分支 | 重启后 pref1 seq2 flags=3 恢复 hide_prime=1：页面 `Hide On`、`State Active (hide on prime)`、`Diag P2 Lp`；取景隐藏；GDB 断点注入 24/183 → class=1 stage=6 last=500 min=24 max=183，取景显示 **50mm**（hide_prime=1） |
+| run-hp19-pass-through | 主开关 Focal length display 切 Off | 页面 Hide 仍 On、`State Pass-through`、`Diag P1 Lp`；取景恢复原厂外观（无数字）；pref0 seq1 flags=2（enabled=0, hide_prime=1）；state enabled=0 last=0 |
 | run-hp4/hp5-zoompatch | 直接内存补丁制造变焦（负结果） | 写入成功但 <1 s 被原厂周期性 0x2870 轮询写回 80/80；见 §9.4.1 |
 | （历史，已被最终构建取代）run-hp3..hp12 / hp13..hp15 | 旧构建 `8c1c8b7e` / `e4ab345f` | 行为一致；`e4ab345f` 的 28 字符 State 后缀超宽被截断，故缩短为 `Active (hide on prime)` |
 
-- **选择器初始高亮**：run-hp16 在最终构建上验证两个选择器打开时高亮当前值（On）；直接按 OK 确认当前值、不翻转、不写 pref。run-hp13/hp14（较早构建）在全新卡上同样观察到 On 高亮且直接 OK 不翻转；旧 run-hp9 的单张 hide_picker 截图显示 Off 高亮未能复现（按非代表性截图处理，文档/交付包均不以它为准）。
-- 偏好卡记录（最终）：`PREF0 = 464c5046 02000000 01000000 01000000 b3fa4541`（seq1 flags1），`PREF1 = 464c5046 02000000 02000000 03000000 929be4e3`（seq2 flags3）。
+- **选择器初始高亮**：hp13/hp14/hp16/hp17 四轮均观察到选择器打开时高亮当前值（On 或 Off），直接按 OK 只确认当前值、不翻转、不写 pref（hp16 最终构建已复测）。旧 run-hp9 的单张 hide_picker 截图显示 Off 高亮未能复现，按非代表性截图处理，文档/交付包均不以它为准。
+- 偏好卡记录（最终）：`PREF0 = 464c5046 02000000 01000000 01000000 b3fa4541`（seq1 flags1），`PREF1 = 464c5046 02000000 02000000 03000000 929be4e3`（seq2 flags3）；hp19（主开关 Off）`PREF0 = 464c5046 02000000 01000000 02000000 803dc150`（seq1 flags2）。
 
 #### 9.4.1 QEMU 模型限制与变焦分支注入方法（事实）
 
@@ -235,6 +236,8 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 ![取景：变焦分支（断点注入 24/183）显示 50mm](images/liveview-zoom-class-show-50mm.png)
 
 ![取景：重启后 Off 持久化显示 50mm（v2 先前构建，行为同）](images/liveview-reboot-off-50mm.png)
+
+![主开关 Off：State Pass-through、Diag P1 Lp](images/ui-page-pass-through.png)
 
 ### 9.5 边界（v2 仍依赖真机确认）
 

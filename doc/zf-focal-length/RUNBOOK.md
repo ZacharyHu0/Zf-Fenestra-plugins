@@ -56,5 +56,5 @@
 ## 判定标准 / 已知结论
 
 - **v1（2027-01-01 用户真机回报）**：「实测通过，变焦定焦都可用，无触点镜头则显示为设定的焦段」。
-- **v2 QEMU（最终构建 c0152d5e）**：全新卡默认 State `Active (hide on prime)`/P0 Lp、选择器直接 OK 不翻转；Hide 切 Off → State `Active`/P1、显示 50mm；重启恢复 Off → 切回 On → 隐藏；再重启恢复 On（State `Active (hide on prime)`/P2）仍隐藏；变焦分支经 GDB 断点注入 24/183 → class1/stage6/last500 显示 50mm（QEMU nikon-zf 模型强制 0x2870 最短=最长=80/80，自然带不出变焦）。详见 `source/zf-focal-length/evidence/qemu/hide-prime-verification.json` 与 [02 设计/验证报告](02-design-and-verification.md) §9。
+- **v2 QEMU（最终构建 c0152d5e）**：全新卡默认 State `Active (hide on prime)`/P0 Lp、选择器直接 OK 不翻转；Hide 切 Off → State `Active`/P1、显示 50mm；重启恢复 Off → 切回 On → 隐藏；再重启恢复 On（State `Active (hide on prime)`/P2）仍隐藏；主开关 Focal length display 切 Off → State `Pass-through`/P1 Lp、取景恢复原厂外观（pref0 flags=2）；变焦分支经 GDB 断点注入 24/183 → class1/stage6/last500 显示 50mm（QEMU nikon-zf 模型强制 0x2870 最短=最长=80/80，自然带不出变焦）。详见 `source/zf-focal-length/evidence/qemu/hide-prime-verification.json` 与 [02 设计/验证报告](02-design-and-verification.md) §9。
 - v2 待真机确认项：定焦默认隐藏、State/Diag 文案、Hide 开关、冷/热重启记忆、真实变焦镜头行为；v1 遗留细项：≥1000 mm 截断 / PZ / 录像隐藏。

@@ -70,6 +70,7 @@
   - `Hide on prime lens` 切 Off（up+OK）：`State Active`、`Diag … P1 Lp`；退出菜单取景显示 **50mm**。
   - 同卡重启：`pref0 seq1 flags=1` 恢复 `hide_prime=0`，State Active / P1 Lp；切回 On → P2；退出菜单取景隐藏。
   - 再重启：`pref1 seq2 flags=3` 恢复 `hide_prime=1`，`State Active (hide on prime)` / P2 Lp，取景隐藏。
+  - 主开关 `Focal length display` 切 Off：页面 Hide 仍 On、`State Pass-through`、`Diag … P1 Lp`；退出菜单取景恢复原厂外观（无数字）；`pref0 seq1 flags=2`（enabled=0, hide_prime=1）。
   - **变焦分支**：QEMU 的 nikon-zf 模型强制 `zf_profile={true,50,100}` 且 `zf_lens_profile_reply` 把 0x2870 的 payload[20]/[24]/[25] 都写为 `code(focal)`（80/80），自然带不出 min!=max；用 GDB 断点在 helper 读字节处注入 24/183（模型声明的 10–1000 mm 默认变焦代码）→ `class=1, stage=6, last=500`，即使 `hide_prime=1` 取景仍显示 **50mm**。
   - 负结果：直接内存补丁会被原厂周期性 0x2870 轮询写回（`run-hp4/hp5`），留档于收据。
 - **v1 真机（用户回报 2027-01-01）**：变焦、定焦镜头均可用；无触点镜头显示为设定的焦段。
@@ -85,6 +86,7 @@
 | ![Off 后取景](images/liveview-hide-off-prime-50mm.png) | 切 Off 后定焦显示 `50mm` |
 | ![重启保持 Off](images/ui-page-reboot-off.png) | 重启后保持 Off：`State Active`、`Diag P1 Lp` |
 | ![重启 Off 取景](images/liveview-reboot-off-50mm.png) | 重启后 Off 持久化显示 `50mm`（v2 先前构建，行为同） |
+| ![主开关 Off Pass-through](images/ui-page-pass-through.png) | 主开关 Off：`State Pass-through`、`Diag P1 Lp`；取景恢复原厂外观 |
 | ![重启保持 On](images/ui-page-reboot-on.png) | 重启后保持 On：`State Active (hide on prime)`、`Diag P2 Lp` |
 | ![定焦隐藏](images/liveview-prime-hidden.png) | 定焦隐藏（默认/重启 On）：只有手掌图标、无数字 |
 | ![变焦分支显示](images/liveview-zoom-class-show-50mm.png) | 变焦分支（断点注入 24/183）：显示 `50mm` |
