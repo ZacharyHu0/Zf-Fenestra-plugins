@@ -11,11 +11,16 @@
  *     applies ONE atomic camera.nor.redirect batch of three 4-byte DDR spans
  *     (pinned original/replacement SHA-256) redirecting the stock focal-length
  *     display code into the cave;
- *   - the WonderLantern page "focal length display" owns the On/Off switch
- *     (default On). The switch value is written into FlState.enabled, which
- *     the cave trampolines read on every stock call; disabled = exact stock
- *     behaviour. The choice is persisted in two card records under
- *     A:\\FENESTRA\\ (card.files), never in Nikon NVM.
+ *   - the WonderLantern page "focal length display" owns two switches:
+ *     "Focal length display" (default On) and "Hide on prime lens" (default
+ *     On). FlState.enabled gates the cave trampolines (0 = exact stock
+ *     behaviour); FlState.hide_prime makes the helper suppress the number
+ *     when the lens reports shortest == longest focal code (prime lens;
+ *     helper reads the stock parsed 0x2870 lens buffer directly, the same
+ *     bytes the stock field getter 0x41067d10 returns for fields 0x1fb /
+ *     0x1fc). The choices
+ *     are persisted in two card records under A:\\FENESTRA\\ (card.files),
+ *     never in Nikon NVM.
  *
  * The cave code only reads stock state and never writes stock globals.
  * Zf C3.01 stock firmware addresses only (identity pinned in entry).
@@ -42,7 +47,7 @@ typedef struct {
     volatile uint32_t b_calls;      /* 0x10 B trampoline helper calls */
     volatile uint32_t c_calls;      /* 0x14 C trampoline calls */
     volatile uint32_t b_changes;    /* 0x18 cached value stores */
-    volatile uint32_t stage;        /* 0x1c helper stage (1 view,2 Q,3 S,4 non-CPU,5 zero,6 ok) */
+    volatile uint32_t stage;        /* 0x1c helper stage (1 view,2 Q,3 S,4 non-CPU,5 zero,6 ok,7 prime hidden) */
     volatile uint32_t h_calls;      /* 0x20 helper calls */
     volatile uint32_t err_stage;    /* 0x24 module init failure stage (0 none) */
     volatile uint32_t err_rc;       /* 0x28 module init failure FxResult */
@@ -50,6 +55,10 @@ typedef struct {
     volatile uint32_t diag_attrs;   /* 0x30 translate attributes of the cave buffer page */
     volatile uint32_t diag_pa_lo;   /* 0x34 physical address low */
     volatile uint32_t diag_pa_hi;   /* 0x38 physical address high */
+    volatile uint32_t hide_prime;   /* 0x3c 1 = hide the display on prime lenses */
+    volatile uint32_t lens_class;   /* 0x40 helper: 0 unknown, 1 zoom, 2 prime */
+    volatile uint32_t min_code;     /* 0x44 helper: shortest focal code (field 0x1fb) */
+    volatile uint32_t max_code;     /* 0x48 helper: longest focal code (field 0x1fc) */
 } FlState;
 _Static_assert(offsetof(FlState, enabled) == 0x04u, "cave state layout");
 _Static_assert(offsetof(FlState, last) == 0x08u, "cave state layout");
@@ -63,7 +72,11 @@ _Static_assert(offsetof(FlState, err_stage) == 0x24u, "cave state layout");
 _Static_assert(offsetof(FlState, err_rc) == 0x28u, "cave state layout");
 _Static_assert(offsetof(FlState, progress) == 0x2cu, "cave state layout");
 _Static_assert(offsetof(FlState, diag_attrs) == 0x30u, "cave state layout");
-_Static_assert(sizeof(FlState) == 0x3cu, "cave state size");
+_Static_assert(offsetof(FlState, hide_prime) == 0x3cu, "cave state layout");
+_Static_assert(offsetof(FlState, lens_class) == 0x40u, "cave state layout");
+_Static_assert(offsetof(FlState, min_code) == 0x44u, "cave state layout");
+_Static_assert(offsetof(FlState, max_code) == 0x48u, "cave state layout");
+_Static_assert(sizeof(FlState) == 0x4cu, "cave state size");
 #define FL_STATE_MAGIC 0x464c5a46u /* "FZLF" little-endian */
 /* Zf port attribute word: low two bits carry the permission selector
  * (0 = heap RW no-exec, 2 = RWX, 3 = RX; see native_rtos.c buffer staging).
@@ -79,14 +92,19 @@ enum {
     ST_TRANSLATED, ST_MAPPED, ST_ICACHED, ST_PROBED
 };
 
-/* ---- preference record (two slots, checksum, monotonically numbered) */
+/* ---- preference record (two slots, checksum, monotonically numbered)
+ * v1: flags field held "index" 0/1 = enabled only (still accepted: migrated
+ *     so that hide_prime takes FL_DEFAULT_HIDE_PRIME).
+ * v2: flags bit0 = enabled, bit1 = hide_prime. */
 typedef struct {
-    uint32_t magic, version, sequence, index, checksum;
+    uint32_t magic, version, sequence, flags, checksum;
 } FlPref;
 #define FL_PREF_MAGIC 0x46504c46u /* "FLPF" */
+#define FL_PREF_VERSION 2u
+#define FL_DEFAULT_HIDE_PRIME 1u   /* new switch defaults to On */
 static const char *const k_pref_names[2] = { "zf-focal-pref0.bin", "zf-focal-pref1.bin" };
 
-enum { UI_ROOT = 1u << 0, UI_SWITCH = 1u << 1, UI_STATE = 1u << 2, UI_DIAG = 1u << 3 };
+enum { UI_ROOT = 1u << 0, UI_ENABLED = 1u << 1, UI_HIDE = 1u << 2, UI_STATE = 1u << 3, UI_DIAG = 1u << 4 };
 
 #define TASK_PERIOD_TICKS 10u   /* 10 ms */
 #define DIAG_TICKS 50u          /* 500 ms diagnostic refresh */
@@ -104,6 +122,7 @@ static FxUiControl g_ctrl;
 
 typedef struct {
     uint32_t enabled;                   /* shadow of FlState.enabled */
+    uint32_t hide_prime;                /* shadow of FlState.hide_prime */
     uint32_t err_stage, err_rc;         /* first fatal init failure */
     uint32_t patched;
     uint32_t pref_found, pref_seq, pref_slot, pref_err, pref_rc, pref_dirty;
@@ -263,8 +282,17 @@ static FxResult pref_read_slot(uint32_t slot, FlPref *out, uint32_t *present) {
     if (got != (uint32_t)sizeof(FlPref)) return FX_OK;
     FlPref p;
     copy_bytes(&p, buf, (uint32_t)sizeof(p));
-    if (p.magic != FL_PREF_MAGIC || p.version != 1u || p.index > 1u || p.sequence == 0u ||
-        p.checksum != pref_checksum(&p)) return FX_OK;
+    if (p.magic != FL_PREF_MAGIC || p.sequence == 0u || p.checksum != pref_checksum(&p)) return FX_OK;
+    uint32_t flags;
+    if (p.version == 1u && p.flags <= 1u) {
+        flags = p.flags | (FL_DEFAULT_HIDE_PRIME << 1);   /* v1: enabled only; new switch takes default */
+    } else if (p.version == FL_PREF_VERSION && p.flags <= 3u) {
+        flags = p.flags;
+    } else {
+        return FX_OK;
+    }
+    p.version = FL_PREF_VERSION;
+    p.flags = flags;
     *out = p;
     *present = 1u;
     return FX_OK;
@@ -276,6 +304,7 @@ static void load_prefs(void) {
     g.pref_err = 0u;
     g.pref_rc = 0u;
     g.enabled = 1u;                                /* default On */
+    g.hide_prime = FL_DEFAULT_HIDE_PRIME;          /* default On */
     if (!g.files) { g.pref_err = 1u; return; }
     for (uint32_t i = 0u; i < 2u; ++i) {
         FlPref p;
@@ -287,7 +316,8 @@ static void load_prefs(void) {
             g.pref_found = 1u;
             g.pref_seq = p.sequence;
             g.pref_slot = i;
-            g.enabled = p.index;
+            g.enabled = p.flags & 1u;
+            g.hide_prime = (p.flags >> 1) & 1u;
         }
     }
 }
@@ -297,9 +327,9 @@ static void save_prefs(void) {
     uint32_t slot = g.pref_found ? (g.pref_slot ^ 1u) : 0u;
     FlPref p;
     p.magic = FL_PREF_MAGIC;
-    p.version = 1u;
+    p.version = FL_PREF_VERSION;
     p.sequence = g.pref_seq + 1u;
-    p.index = g.enabled;
+    p.flags = (g.enabled & 1u) | ((g.hide_prime & 1u) << 1);
     p.checksum = pref_checksum(&p);
     uint64_t h = 0u;
     FxResult rc = file_open_small(k_pref_names[slot], FX_FILE_WRITE_TRUNCATE, &h);
@@ -313,7 +343,7 @@ static void save_prefs(void) {
     FlPref back;
     uint32_t present = 0u;
     FxResult rv = pref_read_slot(slot, &back, &present);
-    if (rv != FX_OK || !present || back.sequence != p.sequence || back.index != p.index) {
+    if (rv != FX_OK || !present || back.sequence != p.sequence || back.flags != p.flags) {
         g.pref_err = 8u;
         g.pref_rc = (uint32_t)rv;
         return;
@@ -376,6 +406,7 @@ static void setup(void) {
     zero_bytes(st, (uint32_t)sizeof(*st));
     st->magic = FL_STATE_MAGIC;
     st->enabled = g.enabled;
+    st->hide_prime = g.hide_prime;
     g.state = st;
     st->progress = ST_COPIED;
 
@@ -470,6 +501,10 @@ static void state_text(char *out) {
     uint32_t n = txt_put(out, 0u, 127u, g.enabled ? "On" : "Off");
     if (g.enabled && g.state) {
         uint32_t last = g.state->last;
+        if (g.state->stage == 7u && g.hide_prime) {
+            n = txt_put(out, n, 127u, " prime hidden");
+            return;
+        }
         n = txt_put(out, n, 127u, " ");
         if (last == 0xffffffffu) n = txt_put(out, n, 127u, "non-CPU");
         else if (last == 0u) n = txt_put(out, n, 127u, "-");
@@ -501,7 +536,15 @@ static void diag_text(char *out) {
         (void)txt_u32(out, n, 127u, g.pref_rc);
     } else {
         n = txt_put(out, n, 127u, " P");
-        (void)txt_u32(out, n, 127u, g.pref_seq);
+        n = txt_u32(out, n, 127u, g.pref_seq);
+    }
+    uint32_t cls = g.state ? g.state->lens_class : 0u;
+    n = txt_put(out, n, 127u, cls == 2u ? " Lprime" : (cls == 1u ? " Lzoom" : " L-"));
+    if (cls == 1u || cls == 2u) {
+        n = txt_put(out, n, 127u, " ");
+        n = txt_u32(out, n, 127u, g.state->min_code);
+        n = txt_put(out, n, 127u, "/");
+        (void)txt_u32(out, n, 127u, g.state->max_code);
     }
 }
 static FxResult put_control(uint32_t bit) {
@@ -518,18 +561,23 @@ static FxResult put_control(uint32_t bit) {
         return fx_native_ui_put(g_api, c);
     }
     c->parent = 1u;
-    if (bit == UI_SWITCH) {
+    if (bit == UI_ENABLED) {
         c->id = 2u;
         c->kind = FX_UI_SWITCH;
         c->value = g.enabled;
         ctrl_text(c->label, "Focal length display");
-    } else if (bit == UI_STATE) {
+    } else if (bit == UI_HIDE) {
         c->id = 3u;
+        c->kind = FX_UI_SWITCH;
+        c->value = g.hide_prime;
+        ctrl_text(c->label, "Hide on prime lens");
+    } else if (bit == UI_STATE) {
+        c->id = 4u;
         c->kind = FX_UI_ACTION;
         ctrl_text(c->label, "State");
         state_text(c->text);
     } else {
-        c->id = 4u;
+        c->id = 5u;
         c->kind = FX_UI_ACTION;
         ctrl_text(c->label, "Diag");
         diag_text(c->text);
@@ -540,7 +588,8 @@ static void publish_pending_ui(void) {
     for (uint32_t n = 0u; n < 8u && g.ui_pending; ++n) {
         uint32_t bit;
         if (g.ui_pending & UI_ROOT) bit = UI_ROOT;
-        else if (g.ui_pending & UI_SWITCH) bit = UI_SWITCH;
+        else if (g.ui_pending & UI_ENABLED) bit = UI_ENABLED;
+        else if (g.ui_pending & UI_HIDE) bit = UI_HIDE;
         else if (g.ui_pending & UI_STATE) bit = UI_STATE;
         else bit = UI_DIAG;
         FxResult r = put_control(bit);
@@ -561,8 +610,19 @@ static void handle_event(const FxUiEvent *ev) {
             }
             g.pref_dirty = 1u;
         }
-        g.ui_pending |= UI_SWITCH | UI_STATE | UI_DIAG;
-    } else if ((ev->control == 3u || ev->control == 4u) && ev->event == FX_INPUT_ACTIVATE) {
+        g.ui_pending |= UI_ENABLED | UI_STATE | UI_DIAG;
+    } else if (ev->control == 3u && ev->event == FX_INPUT_CHANGE && ev->value < 2u) {
+        uint32_t v = (uint32_t)ev->value;
+        if (v != g.hide_prime) {
+            g.hide_prime = v;
+            if (g.state) {
+                g.state->hide_prime = v;
+                __asm__ volatile("dmb ish" ::: "memory");
+            }
+            g.pref_dirty = 1u;
+        }
+        g.ui_pending |= UI_HIDE | UI_STATE | UI_DIAG;
+    } else if ((ev->control == 4u || ev->control == 5u) && ev->event == FX_INPUT_ACTIVATE) {
         g.ui_pending |= UI_STATE | UI_DIAG;
     }
 }
@@ -583,6 +643,7 @@ static uint32_t ui_sig_now(void) {
     uint32_t h = 2166136261u;
 #define MIX(v) do { h ^= (uint32_t)(v); h *= 16777619u; } while (0)
     MIX(g.enabled);
+    MIX(g.hide_prime);
     MIX(g.err_stage);
     MIX(g.err_rc);
     MIX(g.pref_err);
@@ -596,6 +657,9 @@ static uint32_t ui_sig_now(void) {
         MIX(g.state->c_calls);
         MIX(g.state->h_calls);
         MIX(g.state->b_changes);
+        MIX(g.state->lens_class);
+        MIX(g.state->min_code);
+        MIX(g.state->max_code);
     }
 #undef MIX
     return h;
@@ -606,7 +670,7 @@ static void focal_task(void *arg) {
     (void)arg;
     setup();
     g.ui_sig = ui_sig_now();
-    g.ui_pending = UI_ROOT | UI_SWITCH | UI_STATE | UI_DIAG;
+    g.ui_pending = UI_ROOT | UI_ENABLED | UI_HIDE | UI_STATE | UI_DIAG;
     uint32_t refresh = DIAG_TICKS;
     for (;;) {
         if (g_stop) { (void)g_task_delay(100u); continue; }

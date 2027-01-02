@@ -17,6 +17,7 @@
     "gen_cave_runs": true,
     "header_matches_cave_S": true,
     "no_sentinel_left": true,
+    "no_bl_in_cave": true,
     "nine_stock_targets_exact": true,
     "stock_targets_subset": true,
     "state_addr_pairs_expected": true,
@@ -24,6 +25,8 @@
     "helper_ult_sites": true,
     "helper_format_threshold": true,
     "helper_max_scaled": true,
+    "prime_class_direct_buffer": true,
+    "prime_hide_state_offsets": true,
     "three_sites": true,
     "sites_correct_and_reachable": true,
     "template_in_wlm": true,
@@ -36,9 +39,9 @@
     "id_unique_outside_plugin": true
   },
   "info": {
-    "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\plugin\\zf-focal-length\\build\\zf-focal-length\\zf-focal-length.wlm",
-    "wlm_bytes": 9252,
-    "wlm_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+    "wlm": "plugin/zf-focal-length/build/zf-focal-length/zf-focal-length.wlm",
+    "wlm_bytes": 9952,
+    "wlm_sha256": "8c1c8b7edd4123fdcdfbf207710e3fc3b3348108dc7d512db27071e4f132834a",
     "card_stem": "zf-focal-length",
     "card_stem_len": 15,
     "exfat_note": "stem 15 chars > 8: exFAT card required (FAT32 SFN-mangled names are skipped by v1.0)",
@@ -47,10 +50,10 @@
       "FL_STATE_OFF": "0x800",
       "FL_PAGE_BYTES": "0x1000",
       "FL_NOR_MAPPED": "0x40000000",
-      "FL_TEMPLATE_BYTES": "0x320",
+      "FL_TEMPLATE_BYTES": "0x3e0",
       "FL_SITE_COUNT": "0x3"
     },
-    "template_sha256": "072b4ea4e1d9768f1881b16387e05936bc90e427b0a89c5cd2777e8f7e97da30",
+    "template_sha256": "a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98",
     "sites": [
       {
         "name": "A",

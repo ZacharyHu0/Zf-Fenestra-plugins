@@ -9,11 +9,11 @@ boot can verify persisted preferences.
 Run inside WSL:
   python3 /mnt/c/.../plugin/zf-focal-length/tools/qemu_run.py --name t1 --seconds 35
 """
-import argparse, hashlib, json, shutil, struct, subprocess, sys, time, zlib
+import argparse, hashlib, json, os, re, shutil, struct, subprocess, sys, time, zlib
 from pathlib import Path
 
-WS = Path('/mnt/c/Users/Hao/Documents/ChatGPT/nikon firmware')
-QEMU = '/home/zihao/zf-qemu/.cache/build-evf/qemu-system-aarch64'
+WS = Path(os.environ.get('ZF_WS', '/path/to/nikon-firmware'))  # set ZF_WS to the workspace root when running this copy
+QEMU = os.environ.get('ZF_QEMU', '/home/zihao/zf-qemu/.cache/build-evf/qemu-system-aarch64')
 RT = WS / 'tmp/battery-v4-qemu/runtime'          # Fenestra v1.0.0 card runtime (sha pinned in reports)
 OUT = WS / 'plugin/zf-focal-length/evidence/qemu'
 sys.path.insert(0, str(WS / 'devtools' / 'zf-port'))
@@ -48,11 +48,12 @@ def main():
     ap.add_argument('--desired', type=int, default=3)
     ap.add_argument('--module', default=str(WS / 'plugin/zf-focal-length/build/zf-focal-length/zf-focal-length.wlm'))
     ap.add_argument('--no-module', action='store_true')
-    ap.add_argument('--actions', default=None, help='comma list: menu|ok|left|right|up|down|wait:S|shot:name')
+    ap.add_argument('--actions', default=None, help='comma list: menu|ok|left|right|up|down|wait:S|shot:name|patchzoom|zoombp')
     ap.add_argument('--card-in', default=None)
     ap.add_argument('--card-out', default=None)
     ap.add_argument('--run-root', default=str(OUT))
     ap.add_argument('--lens', default=None, help='override zf-lens-settings=F:A in the machine options')
+    ap.add_argument('--no-lens-settings', action='store_true', help='drop zf-lens-settings (QEMU default synthetic 10-1000mm zoom replies)')
     a = ap.parse_args()
 
     run_root = Path(a.run_root)
@@ -77,11 +78,14 @@ def main():
     cmd = list(json.loads((RT / 'command-template.json').read_text()))
     cmd[0] = QEMU
     for i, x in enumerate(cmd):
-        if a.lens and 'zf-lens-settings=' in x:
+        if 'zf-lens-settings=' in x:
             import re as _re
-            cmd[i] = _re.sub(r'zf-lens-settings=[0-9]+:[0-9]+', 'zf-lens-settings=' + a.lens, x)
+            if a.lens:
+                cmd[i] = _re.sub(r'zf-lens-settings=[0-9]+:[0-9]+', 'zf-lens-settings=' + a.lens, x)
+            elif a.no_lens_settings:
+                cmd[i] = _re.sub(r',zf-lens-settings=[0-9]+:[0-9]+', '', x)
         if x == '-bios': cmd[i + 1] = str(RT / 'bios.eg.bin')
-        elif x == '-serial': cmd[i + 1] = 'file:' + str(card_dir / 'serial.log')
+        elif x == '-serial': cmd[i + 1] = 'file:' + str(run / 'serial.log')
         elif x == '-qmp': cmd[i + 1] = f'unix:{socks / "qmp.sock"},server=on,wait=off'
         elif x == '-gdb': cmd[i + 1] = f'unix:{socks / "gdb.sock"},server=on,wait=off'
         elif x == '-drive':
@@ -90,7 +94,7 @@ def main():
             if fields['id'] in ('zf-sd', 'zf-microsd'):
                 cmd[i + 1] = f'if=none,id={fields["id"]},format=raw,file={card}'
     (run / 'command.json').write_text(json.dumps({'command': cmd, 'card': str(card)}, indent=2))
-    log = (card_dir / 'qemu.log').open('wb')
+    log = (run / 'qemu.log').open('wb')
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
     report = {'name': a.name, 'qemu': QEMU, 'module': None if a.no_module else a.module,
               'module_sha256': None if a.no_module else hashlib.sha256(Path(a.module).read_bytes()).hexdigest(),
@@ -111,9 +115,8 @@ def main():
             if a.actions:
                 shots = []
                 def shot(tag):
-                    fn = card_dir / (tag + '.ppm')
+                    fn = run / (tag + '.ppm')
                     qmp(socks / 'qmp.sock', 'screendump', {'filename': str(fn)})
-                    shutil.copyfile(fn, run / (tag + '.ppm'))
                     shots.append(tag)
                 for act in a.actions.split(','):
                     act = act.strip()
@@ -137,11 +140,108 @@ def main():
                         time.sleep(0.25)
                         qmp(socks / 'qmp.sock', 'qom-set', {'path': '/machine', 'property': 'mcu-button', 'value': 'none'})
                         time.sleep(1.0); continue
+                    if act == 'patchzoom':
+                        # QEMU zf_profile forces 0x2870 payload[20]=[24]=[25] (prime-like);
+                        # patch the parsed buffer's min/max bytes to the model's declared
+                        # default zoom codes (24 = 10 mm, 183 = 1000 mm) to exercise class 1.
+                        qmp(socks / 'qmp.sock', 'stop')
+                        time.sleep(0.3)
+                        ths = []
+                        rep = r.cmd('qfThreadInfo')
+                        while rep.startswith('m'):
+                            ths.extend(rep[1:].split(',')); rep = r.cmd('qsThreadInfo')
+                        done = None
+                        for t in ths:
+                            try:
+                                if r.cmd('Hg' + t) != 'OK': continue
+                                if u32(r.memory(0xa04706b44, 4)) != 1: continue
+                                flg = u32(r.memory(0xa046f8500, 4)) & 1
+                                slots = {}
+                                for slot in (0, 1):
+                                    base = 0xa047004b4 + slot * 0x104
+                                    cur = r.memory(base, 0x20)
+                                    new = bytearray(cur); new[0x14] = 24; new[0x15] = 183
+                                    ack = r.cmd(f'M{base:x},{len(new):x}:{new.hex()}')
+                                    back = r.memory(base, 0x20)
+                                    slots[slot] = {'base': hex(base), 'ack': ack,
+                                                   'before': cur.hex(), 'after': back.hex(),
+                                                   'changed': back == bytes(new)}
+                                done = {'thread': t, 'flag': flg, 'slots': slots}
+                                break
+                            except Exception as ex:
+                                done = {'error': str(ex)}
+                        report['zoom_patch'] = done
+                        qmp(socks / 'qmp.sock', 'cont')
+                        time.sleep(0.25); continue
+                    if act == 'zoombp':
+                        # Deterministic zoom-branch test: break at the helper's min/max
+                        # byte loads (0x48300318), inject w11=24 w12=183 and skip both
+                        # loads, repeat for a few helper calls, then stop at the next hit.
+                        res = {'hits': []}
+                        try:
+                            qmp(socks / 'qmp.sock', 'stop')
+                            time.sleep(0.2)
+                            ths = []
+                            rep = r.cmd('qfThreadInfo')
+                            while rep.startswith('m'):
+                                ths.extend(rep[1:].split(',')); rep = r.cmd('qsThreadInfo')
+                            thsel = None
+                            for t in ths:
+                                try:
+                                    if r.cmd('Hg' + t) == 'OK' and u32(r.memory(0xa04706b44, 4)) == 1:
+                                        thsel = t; break
+                                except Exception:
+                                    pass
+                            res['thread'] = thsel
+                            bp = 0x48300318
+                            if thsel:
+                                r.cmd('Hg' + thsel)
+                                res['bp_set'] = r.cmd(f'Z0,{bp:x},4')
+                                for _ in range(4):
+                                    stop = r.cmd('c')
+                                    hit = {'stop': stop[:40]}
+                                    m = re.search(r'thread:([0-9a-fp.]+);', stop)
+                                    if m:
+                                        r.cmd('Hg' + m.group(1))
+                                    rg = r.regs()
+                                    hit['pc'] = hex(rg[32])
+                                    r.setreg(11, 24)
+                                    r.setreg(12, 183)
+                                    r.setreg(32, 0x48300320)
+                                    res['hits'].append(hit)
+                                # VM is stopped at the 4th hit; previous 3 calls used zoom codes.
+                                qmp(socks / 'qmp.sock', 'screendump', {'filename': str(run / 'zoombp.ppm')})
+                                shots.append('zoombp')
+                                st = r.memory(STATE_VA, 76)
+                                res['state_at_hit'] = {
+                                    'enabled': u32(st[4:8]),
+                                    'last_signed': struct.unpack('<i', st[8:12])[0],
+                                    'a_calls': u32(st[12:16]), 'b_calls': u32(st[16:20]),
+                                    'stage': u32(st[28:32]), 'hide_prime': u32(st[60:64]),
+                                    'lens_class': u32(st[64:68]),
+                                    'min_code': u32(st[68:72]), 'max_code': u32(st[72:76]),
+                                }
+                                res['bp_rm'] = r.cmd(f'z0,{bp:x},4')
+                            report['zoom_bp'] = res
+                            qmp(socks / 'qmp.sock', 'cont')
+                            time.sleep(0.1)
+                        except Exception as ex:
+                            res['error'] = str(ex)
+                            report['zoom_bp'] = res
+                            try:
+                                r.cmd(f'z0,48300318,4')
+                            except Exception:
+                                pass
+                            try:
+                                qmp(socks / 'qmp.sock', 'cont')
+                            except Exception:
+                                pass
+                        continue
                     raise SystemExit('unknown action: ' + act)
                 report['shots'] = shots
             # stop and sample memory
             qmp(socks / 'qmp.sock', 'stop')
-            qmp(socks / 'qmp.sock', 'screendump', {'filename': str(card_dir / 'screen.ppm')})
+            qmp(socks / 'qmp.sock', 'screendump', {'filename': str(run / 'screen.ppm')})
             threads = []
             reply = r.cmd('qfThreadInfo')
             while reply.startswith('m'):
@@ -174,7 +274,7 @@ def main():
                 except Exception as e:
                     reads['cave_head'] = 'ERR ' + str(e)
                 try:
-                    st = r.memory(STATE_VA, 60)
+                    st = r.memory(STATE_VA, 76)
                     report['state_raw'] = st.hex()
                     report['state'] = {
                         'magic': '0x%08x' % u32(st[0:4]),
@@ -192,12 +292,17 @@ def main():
                         'diag_attrs': hex(u32(st[48:52])),
                         'diag_pa_lo': hex(u32(st[52:56])),
                         'diag_pa_hi': hex(u32(st[56:60])),
+                        'hide_prime': u32(st[60:64]),
+                        'lens_class': u32(st[64:68]),
+                        'min_code': u32(st[68:72]),
+                        'max_code': u32(st[72:76]),
                     }
                 except Exception as e:
                     report['state_err'] = str(e)
                 for label, addr, n in [
                     ('view_P', 0xa033749d0, 8), ('obj_Q', 0xa03401c20, 8),
                     ('lens_proto', 0xa046e6d1c, 4), ('focal_cache', 0xa0297ba84, 4),
+                    ('lens_mode', 0xa04706b44, 4), ('lens_buf_flag', 0xa046f8500, 4),
                     ('G_31a', 0xa0341ccca, 1), ('G_58', 0xa0341ca08, 4),
                     ('G_17c', 0xa0341cb2c, 4), ('G_57', 0xa0341ca07, 1),
                     ('cell_e20', 0xa03e4e120, 4),
@@ -209,6 +314,13 @@ def main():
                         else: reads[label] = d[0]
                     except Exception as e:
                         reads[label] = 'ERR ' + str(e)
+                # stock parsed 0x2870 lens buffer (field getter 0x41067d10 path)
+                try:
+                    for slot in (0, 1):
+                        base = 0xa047004b4 + slot * 0x104
+                        reads[f'lens_buf{slot}'] = r.memory(base, 0x20).hex()
+                except Exception as e:
+                    reads['lens_buf_err'] = str(e)
                 # try following the helper chain values in guest memory
                 try:
                     p = int(reads.get('view_P', '0x0'), 16)
@@ -216,8 +328,18 @@ def main():
                         reads['P_54'] = hex(u32(r.memory(p + 0x54, 4)))
                         reads['P_d0'] = hex(u32(r.memory(p + 0xd0, 4)))
                     q = int(reads.get('obj_Q', '0x0'), 16)
-                    if 0xa02000000 <= q < 0xa3ffefe8 and (q & 7) == 0:
-                        reads['Q_words'] = r.memory(q, 0x18).hex()
+                    if 0xa02000000 <= q < 0xa3ffeffe8 and (q & 7) == 0:
+                        qd = r.memory(q, 0x18)
+                        reads['Q_words'] = qd.hex()
+                        idx = u32(qd[8:12]) - 1
+                        rp = u64(qd[0x10:0x18])
+                        reads['R_ptr'] = hex(rp)
+                        if 0 <= idx < 0x40 and 0xa02000000 <= rp < 0xa3ffefe00 and (rp & 7) == 0:
+                            sp = u64(r.memory(rp + idx * 8, 8))
+                            reads['S_ptr'] = hex(sp)
+                            if 0xa02000000 <= sp < 0xa3ffeffa0 and (sp & 7) == 0:
+                                reads['S_head'] = r.memory(sp, 0x80).hex()
+                                reads['S_tail'] = r.memory(sp + 0x80, 0x80).hex()
                 except Exception as e:
                     reads['chain_err'] = str(e)
             report['reads'] = reads

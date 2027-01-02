@@ -1,0 +1,16 @@
+{
+  "note": "card used by run-hp9-hideoff -> run-hp10-reboot-off -> run-hp11-hideon -> run-hp12-reboot-on; QMP quit leaves B_6891ED.FLG which was marked deleted between boots (harness equivalent of clean power-off); 4 GiB raw image deleted after extraction",
+  "listing": [
+    "FENESTRA 'BOOT.BIN' {'first': 6, 'length': 467280, 'chars': 8}",
+    "FENESTRA 'S_6891ED.0' {'first': 21, 'length': 64, 'chars': 10}",
+    "FENESTRA 'zf-focal-length.wlm' {'first': 22, 'length': 9952, 'chars': 19}",
+    "FENESTRA 'PORTS' {'first': 23, 'length': 32768, 'chars': 5}",
+    "FENESTRA 'NVM' {'first': 29, 'length': 32768, 'chars': 3}",
+    "FENESTRA 'INDEX.FXC' {'first': 32, 'length': 216, 'chars': 9}",
+    "FENESTRA 'ZF-FOCAL-PREF0.BIN' {'first': 34, 'length': 20, 'chars': 18}",
+    "   PREF: 464c5046020000000100000001000000b3fa4541",
+    "FENESTRA 'ZF-FOCAL-PREF1.BIN' {'first': 38, 'length': 20, 'chars': 18}",
+    "   PREF: 464c5046020000000200000003000000929be4e3",
+    "FENESTRA 'B_6891ED.FLG' {'first': 39, 'length': 64, 'chars': 12}"
+  ]
+}

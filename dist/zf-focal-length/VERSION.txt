@@ -1,13 +1,13 @@
-zf-focal-length v1 (2027-01-01)
+zf-focal-length v2 (2027-01-02)
 plugin_id: zf-focal-length
 dist_path: dist/zf-focal-length/zf-focal-length.wlm
 doc_path: doc/zf-focal-length/README.md
 source_path: source/zf-focal-length
 card_path_on_camera: A:\FENESTRA\zf-focal-length.wlm   # exFAT required; 15-char stem > FAT32 8-char rule
-wlm_bytes: 9252
-wlm_sha256: c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93
+wlm_bytes: 9952
+wlm_sha256: 8c1c8b7edd4123fdcdfbf207710e3fc3b3348108dc7d512db27071e4f132834a
 page_title: focal length display
 target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
 fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
-status: 已实测可用 (DEVICE CONFIRMED; 2027-01-01 user report: zoom and prime lenses both work; non-CPU lens shows the configured focal length); offline verify PASS (33/33) + QEMU VERIFIED
-source_feature: QHXWL/zf-mods main 29-focal-length (docs/features/focal-length.md)
+status: v2 OFFLINE VERIFY PASS (36/36) + QEMU PASS (prime hide default On, Hide switch Off/On, persisted across reboot, zoom branch via GDB-injected lens codes); v2 changes REAL-CAMERA PENDING; v1 base display device-confirmed 2027-01-01
+source_feature: QHXWL/zf-mods main 29-focal-length (docs/features/focal-length.md); v2 adds Hide on prime lens switch + persisted choice

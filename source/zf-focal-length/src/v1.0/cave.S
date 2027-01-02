@@ -8,7 +8,14 @@
  *   - the cached focal length lives in State "last" instead of the zf-mods
  *     global 0xa04d83810; State sits at CAVE_VA + 0x800 in the same mapped
  *     page (no pointer indirection);
- *   - diagnostic counters / helper stage are written into State.
+ *   - diagnostic counters / helper stage are written into State;
+ *   - lens class (prime vs zoom) is read directly from the stock parsed
+ *     0x2870 lens buffer (the same bytes the stock lens field getter
+ *     0x41067d10 returns for fields 0x1fb shortest / 0x1fc longest focal
+ *     code: [0xa04706b44]==1, buffer 4 = 0xa047004b4 + ([0xa046f8500]&1)
+ *     * 0x104, min = buf[0x14], max = buf[0x15]); when State.hide_prime is
+ *     set and min == max != 0 the live display is suppressed (helper
+ *     returns 0, stage 7).
  *
  * Register contract (stock ABI around the patch sites):
  *   A (site 0x40428af4): must preserve x8 (G = 0xa0341c9b0). May clobber
@@ -36,6 +43,10 @@
 #define ST_B_CHANGES 0x18
 #define ST_STAGE     0x1c
 #define ST_H_CALLS   0x20
+#define ST_HIDE      0x3c
+#define ST_CLASS     0x40
+#define ST_MIN       0x44
+#define ST_MAX       0x48
 
 #define BR_AF8   1
 #define BR_B00   2
@@ -260,7 +271,63 @@ HL_value:
     cmp     w10, w11
     b.hi    HL_zero
     cbz     w10, HL_zero
+    /* lens class: read the stock parsed 0x2870 lens buffer directly.
+     * Stock lens field getter 0x41067d10(0x1fb/0x1fc) -> 0x410687e0:
+     *   entry tag 2 requires mode [0xa04706b44] == 1 (Z-lens buffers);
+     *   buffer 4 = [0xa046fc540 + 0x3f74] + ([0xa046f8500] & 1) * 0x104
+     *   = 0xa047004b4 + flag * 0x104;
+     *   field 0x1fb -> buf[0x14] (shortest), 0x1fc -> buf[0x15] (longest).
+     * class 0 unknown (mode != 1 or either byte 0), 1 zoom, 2 prime. */
+    movz    x11, #0x6b44
+    movk    x11, #0x0470, lsl #16
+    movk    x11, #0x000a, lsl #32      /* 0xa04706b44 */
+    ldr     w13, [x11]
+    cmp     w13, #1
+    b.ne    LC_unknown
+    movz    x12, #0x8500
+    movk    x12, #0x046f, lsl #16
+    movk    x12, #0x000a, lsl #32      /* 0xa046f8500 */
+    ldr     w12, [x12]
+    and     w12, w12, #1
+    movz    x13, #0x04b4
+    movk    x13, #0x0470, lsl #16
+    movk    x13, #0x000a, lsl #32      /* 0xa047004b4 */
+    add     x13, x13, x12, lsl #8      /* flag * 0x100 */
+    add     x13, x13, x12, lsl #2      /* flag * 0x4 -> flag * 0x104 */
+    ldrb    w11, [x13, #0x14]          /* shortest focal code (0x1fb) */
+    ldrb    w12, [x13, #0x15]          /* longest focal code (0x1fc) */
+    mov     w13, wzr                   /* class 0 unknown */
+    cbz     w11, LC_store
+    cbz     w12, LC_store
+    mov     w13, #1                    /* zoom */
+    cmp     w11, w12
+    b.ne    LC_store
+    mov     w13, #2                    /* prime */
+    b       LC_store
+LC_unknown:
+    mov     w11, wzr
+    mov     w12, wzr
+    mov     w13, wzr
+LC_store:
+    LOAD_STATE x10
+    str     w13, [x10, #ST_CLASS]
+    str     w11, [x10, #ST_MIN]
+    str     w12, [x10, #ST_MAX]
+    ldr     w12, [x10, #ST_HIDE]
+    movz    x11, #0xba84
+    movk    x11, #0x0297, lsl #16
+    movk    x11, #0x000a, lsl #32      /* reload focal (w10 was reused) */
+    ldr     w10, [x11]
+    cmp     w13, #2
+    b.ne    LC_show
+    cbz     w12, LC_show
+    b       HL_hidden
+LC_show:
     mov     w11, #6                    /* ok */
+    b       HL_store_stage
+HL_hidden:
+    mov     w10, wzr
+    mov     w11, #7                    /* prime lens hidden by request */
     b       HL_store_stage
 HL_zero:
     mov     w10, wzr

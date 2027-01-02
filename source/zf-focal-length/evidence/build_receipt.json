@@ -1,12 +1,12 @@
 {
-  "wlm": "C:\\Users\\Hao\\Documents\\ChatGPT\\nikon firmware\\plugin\\zf-focal-length\\build\\zf-focal-length\\zf-focal-length.wlm",
-  "wlm_bytes": 9252,
-  "wlm_sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
+  "wlm": "plugin/zf-focal-length/build/zf-focal-length/zf-focal-length.wlm",
+  "wlm_bytes": 9952,
+  "wlm_sha256": "8c1c8b7edd4123fdcdfbf207710e3fc3b3348108dc7d512db27071e4f132834a",
   "module": {
     "id": "zf-focal-length",
     "file": "zf-focal-length.wlm",
-    "sha256": "c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93",
-    "bytes": 9252,
+    "sha256": "8c1c8b7edd4123fdcdfbf207710e3fc3b3348108dc7d512db27071e4f132834a",
+    "bytes": 9952,
     "required": 4128768,
     "optional": 0,
     "enabled": true,
@@ -15,9 +15,9 @@
     "trigger_mask": 0
   },
   "preflight": {
-    "package_bytes": 9252,
-    "image_bytes": 22160,
-    "entry_offset": 6152,
+    "package_bytes": 9952,
+    "image_bytes": 22856,
+    "entry_offset": 6392,
     "segments": 4,
     "relocations": 2,
     "required": 4128768,

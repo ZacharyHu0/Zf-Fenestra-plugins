@@ -37,11 +37,12 @@ def sha(b: bytes) -> str:
 
 
 def branch_target(va: int, word: int):
-    if (word & 0xFC000000) == 0x14000000:
+    top = word & 0xFC000000
+    if top in (0x14000000, 0x94000000):
         imm = word & 0x03FFFFFF
         if imm & 0x02000000:
             imm -= 0x04000000
-        return ("b", (va + imm * 4) & 0xFFFFFFFFFFFFFFFF)
+        return ("bl" if top == 0x94000000 else "b", (va + imm * 4) & 0xFFFFFFFFFFFFFFFF)
     return (None, None)
 
 
@@ -95,6 +96,7 @@ def main() -> int:
     checks["identity_zf_c301"] = data[24:56] == identity and identity.hex() == EG_SHA
     checks["card_filename"] = a.wlm.name == "zf-focal-length.wlm" and len(a.wlm.stem) <= 15
     checks["ui_labels_present"] = (b"focal length display" in data and b"Focal length display" in data
+                                   and b"Hide on prime lens" in data
                                    and b"State" in data and b"Diag" in data)
     checks["no_other_plugin_ids"] = all(x not in data for x in (b"zf-mf-conf", b"zfvpmods", b"zf-batt-num", b"zf-shutter"))
 
@@ -124,15 +126,17 @@ def main() -> int:
     insns = list(md.disasm(template, CAVE_VA))
     ins_by_va = {i.address: i for i in insns}
     sentinel_left = [hex(CAVE_VA + o) for o in range(0, len(template), 4)
-                     if (struct.unpack_from("<I", template, o)[0] & 0xFFFF0000) == 0xB0000000]
+                     if (struct.unpack_from("<I", template, o)[0] & 0xFFFF0000) in (0xB0000000, 0xB1000000)]
     checks["no_sentinel_left"] = not sentinel_left
     b_targets = []
+    bl_targets = []
     for i in insns:
-        if i.mnemonic == "b":
+        if i.mnemonic in ("b", "bl"):
             word = struct.unpack_from("<I", template, i.address - CAVE_VA)[0]
             kind, tgt = branch_target(i.address, word)
             if tgt and (tgt < CAVE_VA or tgt >= CAVE_VA + len(template)):
-                b_targets.append(tgt)
+                (b_targets if i.mnemonic == "b" else bl_targets).append(tgt)
+    checks["no_bl_in_cave"] = not bl_targets
     expected_stock = {0x40428af8, 0x40428b00, 0x40428bd8, 0x40443360, 0x404433dc, 0x40443430, 0x40443450}
     checks["nine_stock_targets_exact"] = sorted(b_targets) == sorted([
         0x40428b00, 0x40428af8, 0x40428bd8,      # A: B00, AF8, RET
@@ -142,17 +146,16 @@ def main() -> int:
     checks["stock_targets_subset"] = set(b_targets) <= expected_stock
 
     # helper/state addressing: every "mov x11, #0x800; movk x11, #0x4830, lsl #16" pair
-    pairs11 = pairs12 = 0
+    pairs11 = pairs12 = pairs10 = 0
     for idx, i in enumerate(insns):
-        if i.mnemonic == "mov" and i.op_str == "x11, #0x800":
-            nxt = insns[idx + 1] if idx + 1 < len(insns) else None
-            if nxt and nxt.mnemonic == "movk" and nxt.op_str == "x11, #0x4830, lsl #16":
-                pairs11 += 1
-        if i.mnemonic == "mov" and i.op_str == "x12, #0x800":
-            nxt = insns[idx + 1] if idx + 1 < len(insns) else None
-            if nxt and nxt.mnemonic == "movk" and nxt.op_str == "x12, #0x4830, lsl #16":
-                pairs12 += 1
-    checks["state_addr_pairs_expected"] = (pairs11 == 5 and pairs12 == 1)
+        for reg, name in (("x11", "11"), ("x12", "12"), ("x10", "10")):
+            if i.mnemonic == "mov" and i.op_str == reg + ", #0x800":
+                nxt = insns[idx + 1] if idx + 1 < len(insns) else None
+                if nxt and nxt.mnemonic == "movk" and nxt.op_str == reg + ", #0x4830, lsl #16":
+                    if name == "11": pairs11 += 1
+                    elif name == "12": pairs12 += 1
+                    else: pairs10 += 1
+    checks["state_addr_pairs_expected"] = (pairs11 == 5 and pairs12 == 1 and pairs10 == 1)
     # helper magic constants present
     const_words = {struct.unpack_from("<Q", template, o)[0] for o in range(0, len(template) - 8, 4)}
     # (constants are built from movz/movk; check the immediate fields by scanning disasm text)
@@ -161,6 +164,13 @@ def main() -> int:
     checks["helper_ult_sites"] = ("w10, #0x1f" in text_all) and ("w8, #0x1f" in text_all)
     checks["helper_format_threshold"] = "#0x2710" in text_all
     checks["helper_max_scaled"] = "#0x8696" in text_all and "#1, lsl #16" in text_all
+    checks["prime_class_direct_buffer"] = (
+        "mov x11, #0x6b44" in text_all and "movk x11, #0x470, lsl #16" in text_all and
+        "mov x12, #0x8500" in text_all and "movk x12, #0x46f, lsl #16" in text_all and
+        "mov x13, #0x4b4" in text_all and "movk x13, #0x470, lsl #16" in text_all and
+        "add x13, x13, x12, lsl #8" in text_all and "add x13, x13, x12, lsl #2" in text_all and
+        "ldrb w11, [x13, #0x14]" in text_all and "ldrb w12, [x13, #0x15]" in text_all)
+    checks["prime_hide_state_offsets"] = all("#0x" + h in text_all for h in ("3c", "40", "44", "48"))
 
     # sites
     checks["three_sites"] = len(sites) == 3

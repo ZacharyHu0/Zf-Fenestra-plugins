@@ -1,12 +1,13 @@
 # zf-focal-length 设计、Fenestra v1.0 特性利用与验证
 
-> 日期：2027-01-01。与 [01-port-analysis.md](01-port-analysis.md) 配套：01 讲上游补丁是什么，本篇讲本插件怎么实现、为什么这样实现、验证到什么程度。
+> 日期：2027-01-01（v1）；2027-01-02 追加 v2（§9）。与 [01-port-analysis.md](01-port-analysis.md) 配套：01 讲上游补丁是什么，本篇讲本插件怎么实现、为什么这样实现、验证到什么程度。
+> **版本状态**：v1（9,252 B，sha256 `c11b86bf…`）真机已确认基础显示；**v2（9,952 B，sha256 `8c1c8b7e…`）** 新增定焦默认隐藏开关与记忆，离线+QEMU 通过、真机待确认。
 
 ## 1. 交付形态（一句话）
 
-单文件 **native v4 WLM** `A:\FENESTRA\zf-focal-length.wlm`（9,252 B，sha256 `c11b86bf…`），
+单文件 **native v4 WLM** `A:\FENESTRA\zf-focal-length.wlm`（v1 9,252 B `c11b86bf…`；**v2 9,952 B `8c1c8b7e…`**），
 Fenestra v1.0 Zf C3.01 原生 EL1 常驻模块；在 `Setup → WonderLantern → zf-focal-length` 页提供
-**Focal length display** 开关（默认 On）、`State`、`Diag` 三行。不写固件、不写 Nikon NVM、不依赖外部 `.nor` 文件。
+**Focal length display** 开关（默认 On）、**Hide on prime lens** 开关（v2，定焦隐藏，默认 On）、`State`、`Diag` 四行（+ Back）。不写固件、不写 Nikon NVM、不依赖外部 `.nor` 文件。
 
 ## 2. 用到的 Fenestra v1.0 特性（稳定性 + 体积）
 
@@ -31,7 +32,7 @@ Fenestra v1.0 Zf C3.01 原生 EL1 常驻模块；在 `Setup → WonderLantern �
   **level-3 permission fault**（QEMU 串口：`PC 0x048300094` = `str w12,[x11,#0x10]`，`FAR 0x048300810`，`ESR 0x9600004F`）。
   zf-mf-conf 没踩到是因为它的洞穴代码只读不写（state 在另一个缓冲）。
 - 修正：`FL_MAP_ATTR(a) = ((a) & ~3u) | 2u` → `0xE`（RWX）。之后所有写入正常。
-- 证据：`../../source/zf-focal-length/evidence/qemu/run-t1..t4/serial.log`（含异常 dump）与 `run-t5` 起（恢复正常）。
+- 证据：`evidence/qemu/run-t1..t4/serial.log`（含异常 dump）与 `run-t5` 起（恢复正常）。
 
 ### 2.2 Phase A 计时（观察 + 推断）
 
@@ -65,6 +66,9 @@ FlState（偏移与 `cave.S`/`zf_focal.c` 静态断言一致）：
 | 0x24/28 | err_stage/err_rc | 模块 | 初始化失败阶段 + FxResult（0=成功） |
 | 0x2c | progress | 模块 | 最后到达的初始化步（18=ST_DONE） |
 | 0x30/34/38 | diag_attrs / pa_lo / pa_hi | 模块 | 洞穴缓冲页 TRANSLATE 回的属性字与物理地址（诊断） |
+| 0x3c | hide_prime | 模块 | v2：1=定焦隐藏 On（默认），0=Off |
+| 0x40 | lens_class | helper | v2：0=未知，1=变焦（min!=max），2=定焦（min==max!=0 且 mode==1） |
+| 0x44/48 | min_code / max_code | helper | v2：原厂解析 0x2870 缓冲区 buf[0x14]/buf[0x15]（字段 0x1fb/0x1fc） |
 
 ### 3.1 `enabled=0` 的语义（与上游对齐）
 
@@ -95,13 +99,14 @@ FlState（偏移与 `cave.S`/`zf_focal.c` 静态断言一致）：
 
 ## 5. 偏好文件
 
-`A:\FENESTRA\zf-focal-pref0.bin` / `zf-focal-pref1.bin`，每条 20 B：
-`{u32 magic="FLPF"(0x46504c46), u32 version=1, u32 sequence, u32 index(0=Off,1=On), u32 checksum}`，
+`A:\FENESTRA\zf-focal-pref0.bin` / `zf-focal-pref1.bin`，每条 20 B。
+**v1**：`{u32 magic="FLPF"(0x46504c46), u32 version=1, u32 sequence, u32 index(0=Off,1=On), u32 checksum}`。
+**v2（2027-01-02 起，见 §9.3）**：`{magic, version=2, sequence, flags, checksum}`，`flags bit0=enabled, bit1=hide_prime`；v1 记录仍可读并自动迁移。
 checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立即回读比对；`Diag` 行的 `P<n>` 是当前生效序号，
 `PE<step>:<rc>` 表示偏好 I/O 出错（step 1=无 card.files、2=读、3=序号耗尽、4=打开失败、5=写、6=关闭、7=短写、8=回读校验）。
 **Reset all settings 不会清卡上偏好文件**（与上游「回 On」的差异已记账）。
 
-## 6. QEMU 验证（2027-01-01，收据 `../../source/zf-focal-length/evidence/qemu/qemu-verification.json`）
+## 6. QEMU 验证（2027-01-01，收据 `evidence/qemu/qemu-verification.json`）
 
 | 运行 | 目的 | 结果 |
 | --- | --- | --- |
@@ -116,7 +121,7 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 
 截图（PNG，均在 `evidence/qemu/run-*/.png`）：`run-t5/screen.png`（50mm）、`run-t6-lens85/screen.png`（85mm）、
 `run-t12ui/{wl,page,picker,picker_off,off,lv_after_off}.png`、`run-t14persist/screen.png`、`run-t15on/{page_off,pick_on,after_on,lv_on}.png`。
-偏好记录摘录见 `../../source/zf-focal-length/evidence/qemu/persist_card_receipt.json`（4 GiB 卡镜像已删除）。
+偏好记录摘录见 `evidence/qemu/persist_card_receipt.json`（4 GiB 卡镜像已删除）。
 
 ### 6.1 边界（QEMU 不能证明的）
 
@@ -141,3 +146,77 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
     stock 用 `[G+0x58]`（已注册的非 CPU 镜头焦距）做 `%gmm` 绘制——与上游文档「registered focal length keeps showing as before」一致。
 - 仍未在真机单独确认的细项：≥1000 mm 整毫米截断、Power Zoom 镜头优先、电影录制中隐藏 / clean DISP 页隐藏、正常关机后开关选择持久化。
 - 状态更新：插件状态由「QEMU PASS，真机待测」改为「**已实测可用**」。
+
+## 9. v2（2027-01-02）：定焦镜头默认隐藏开关 + 记忆
+
+> v2 构建：WLM 9,952 B，sha256 `8c1c8b7edd4123fdcdfbf207710e3fc3b3348108dc7d512db27071e4f132834a`；
+> 模板 992 B（0x3e0）sha256 `a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98`；
+> 交付 `deliverables/zf-focal-length-c301-v2-20270102/`（及同名 zip）。v1 交付件保留不动。
+
+### 9.1 需求与行为
+
+- 用户 2027-01-02：「加一个开关，在定焦镜头上关闭焦距显示功能」「在定焦镜头上默认关闭焦距显示功能。这个选择带记忆，冷热重启不丢失」。
+- 新开关 `Hide on prime lens`（FX_UI_SWITCH，id=3，默认 On = `FL_DEFAULT_HIDE_PRIME 1`）。页面五行：
+  `Focal length display`(On) / `Hide on prime lens`(On) / `State` / `Diag` / `Back`。
+- State 文本：`On prime hidden`（stage 7 且 hide_prime=1）、`On <焦距> st6`、`On non-CPU`、`On -`、`Off`、`E<步>:<码>`。
+- helper（`cave.S` `fl_helper`，`HL_value` 段）：focal 读取与边界检查之后，直接读原厂已解析 0x2870 镜头缓冲区的
+  最短/最长焦代码，写 State `lens_class`(0x40)/`min_code`(0x44)/`max_code`(0x48)：
+  0=未知、1=变焦（min!=max）、2=定焦（min==max!=0 且 mode==1）。
+  `class==2 && hide_prime!=0` → 返回 w10=0（不显示，stage=7）；否则返回焦距（stage=6）。
+- 不 BL 原厂 getter、不压栈：v2 中间版曾用两次 `BL 0x41067d10` + 64 B 栈帧；因 OSD 刷新路径上无必要调用原厂函数且要避开
+  ABI/重入风险，最终版改为纯全局读（模板 992 B，< State 偏移 0x800；`verify.py` 检查 `no_bl_in_cave` 与 `prime_class_direct_buffer`）。
+- 不写 stock 全局；只写自己的 State。无法判定时（mode!=1、字段为 0、非 CPU 镜头）保持原显示行为，不会误隐藏。
+
+### 9.2 原厂依据（静态反汇编，stock EG sha `6891edd2…`）
+
+- 原厂镜头名格式化 `FUN_4103b2b4`（entry 0x4103b2b4）：从数据块 `0xa02b2b8f0` memcpy 32 B =
+  8 个 u32 `[0x1e5, 0x1fb, 0x1fc, 0x1e3, 0x1e7, 0x1e6, 0x1f9, 0x1ff]` 到栈；逐个调 `0x41067d10(id)`，
+  用 `[sp+0xc]`（字段 0x1fb）与 `[sp+0x10]`（字段 0x1fc）查焦距表 `0xa02b148e8` 比较；相等格式化 `%gmm`
+  （0xa02b2b3dd），不等格式化 `%g-%gmm`（0xa02b2b3da）。→ **0x1fb/0x1fc 就是原厂自己用的最短/最长焦代码**。
+- getter 链 `0x41067d10(id)` → `0x410687e0`：表 `0xa02b2e248 + id*0x28`（+0x18 函数 `0x410689ec`、+0x20 参数 0x27）；
+  ids 0x1f7/0x1fb/0x1fc 表项 tag=2，mode==1 时取 (+4=缓冲区 4, +8=偏移 0x10/0x14/0x15)，经 `0x410689ec` 单字节读。
+  - 模式 `[0xa04706b44]` 必须 == 1（mode!=1 时 tag=2 表项返回空）；
+  - 缓冲区 4 基址 = `0xa046fc540 + 0x3f74 + ([0xa046f8500]&1) * 0x104` = `0xa047004b4 + flag*0x104`（双槽乒乓，0x104=260 B）。
+  - 整条链只有普通全局 load + 间接跳转，无锁、无函数调用、无可重入状态。
+- cave 直接读：`mode==1` → `min=buf[0x14], max=buf[0x15]`；两者非 0 才判 1/2，否则 class 0。
+
+### 9.3 偏好记录 v2 与记忆
+
+- `FlPref` 20 B：`magic("FLPF"=0x46504c46), version=2, sequence, flags, checksum(FNV-1a 前 16 B)`，`flags bit0=enabled, bit1=hide_prime`。
+- 读：两槽取校验通过且 sequence 最大者；v1 记录（version=1，flags<=1）迁移为 v2 flags = old | (default_hide<<1)；
+  无有效记录 → enabled=1、hide_prime=1（两项默认 On）。
+- 写：切换任一开关时写另一槽（seq+1），关闭后立即回读比对 sequence/flags；Diag 显示 `P<seq>`，失败 `PE<step>:<rc>`。
+- 记录在卡上（`A:\FENESTRA\zf-focal-pref0.bin` / `zf-focal-pref1.bin`），不依赖 Nikon NVM；正常关机/重启后从卡恢复。
+
+### 9.4 QEMU 验证（v2；收据 `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`）
+
+| 运行 | 目的 | 结果 |
+| --- | --- | --- |
+| run-hp3-direct | 默认定焦（新卡无 pref） | `lens_mode=1`、buf +0x14/+0x15=0x50/0x50（80/80）；class=2、hide_prime=1、stage=7、last=0；截图无数字 |
+| run-hp4/hp5-zoompatch | 直接内存补丁制造变焦（负结果） | 写入成功但 <1 s 被原厂周期性 0x2870 轮询写回 80/80；见 §9.4.1 |
+| run-hp6-zoombp | GDB 断点注入变焦代码 24/183 | class=1、min=24、max=183、stage=6、last=500、hide_prime=1 仍显示 **50mm** |
+| run-hp7-nav | 插件页默认态 | 页面 5 行，两开关默认 On，State=`On prime hidden` |
+| run-hp9-hideoff | Hide 切 Off | pref0 seq1 flags=1；State=`On 50.0mm st6`；2 次 MENU 退到取景显示 50mm |
+| run-hp10-reboot-off | 同卡重启（清 FLG 模拟正常关机） | hide_prime=0 从卡恢复；stage=6、last=500；显示 50mm；pref 不变 |
+| run-hp11-hideon | Hide 切回 On | pref1 seq2 flags=3；State=prime hidden（stage=7、last=0）；取景隐藏 |
+| run-hp12-reboot-on | 同卡重启 | hide_prime=1 恢复；stage=7、last=0；取景隐藏；pref 不变 |
+
+#### 9.4.1 QEMU 模型限制与变焦分支注入方法（事实）
+
+- QEMU（zf-qemu）`hw/arm/nikon-z63.c` 的 nikon-zf 机器 init：`if (lens_on && !zf_profile.enabled) zf_profile={true,50,100}`；
+  `hw/arm/nikon-zf-lens-profile.h` 的 `zf_lens_profile_reply` 对 0x2870 写
+  `payload[20]=payload[24]=payload[25]=code(focal)` → **每次 0x2870 回复的最短/最长焦必然相等（80/80）**。
+- `run-hp5-zoompatch/qemu.log` 可见原厂周期性轮询 0x2870（如 #192、#197…），解析缓冲区在 <1 s 内被重写，故直接内存补丁
+  （hp4 单槽 / hp5 双槽）均失败（负结果留档）。
+- run-hp6-zoombp 用 GDB 软件断点：在 cave `0x48300318`（两条 `ldrb` 前）命中 4 次，每次置 `w11=24, w12=183`
+  （QEMU 模型声明的 10–1000 mm 默认变焦代码）并把 PC 设为 `0x48300320` 跳过两条读指令；第 3 次返回后
+  `state_at_hit={last:500, stage:6, lens_class:1, min:24, max:183, hide_prime:1, a_calls:1}`，截图显示 50mm。
+  **性质说明：这是 harness 注入的镜头代码，不是模型自然回复**；它验证了 cave 在 min!=max 时的分支，真机变焦镜头行为仍待实测。
+
+### 9.5 边界（v2 仍依赖真机确认）
+
+- 真机定焦/变焦镜头在 0x2870 中上报的最短/最长焦代码是否如预期（定焦 min==max，变焦 min!=max）；若某变焦镜头两代码相等会被判为定焦。
+- 真机 `card.files` 写卡在正常关机/冷热重启后的落盘行为（QEMU 已模拟；写后 close + 回读校验，无单独 flush 子操作）。
+- 非 CPU 镜头保持原行为（helper 在非 CPU 分支返回 -1，不进入镜头分类）。
+- Diag 行加入 `Lp/Lz/L- min/max` 后超出 UI 文本宽度，末尾显示省略号（仅诊断行外观，不影响功能）。
+

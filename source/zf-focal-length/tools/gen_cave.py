@@ -61,11 +61,11 @@ def find_tool(name: str) -> str:
     raise SystemExit("tool not found: " + name)
 
 
-def enc_b(pc: int, target: int) -> int:
+def enc_b(pc: int, target: int, is_bl: bool = False) -> int:
     delta = target - pc
     if delta & 3 or delta >= (1 << 27) or delta < -(1 << 27):
         raise SystemExit(f"branch out of range {pc:#x} -> {target:#x}")
-    return 0x14000000 | ((delta >> 2) & 0x03FFFFFF)
+    return (0x94000000 if is_bl else 0x14000000) | ((delta >> 2) & 0x03FFFFFF)
 
 
 def sha(b: bytes) -> str:
@@ -116,16 +116,17 @@ def main() -> int:
     sentinels = 0
     for off in range(0, len(blob), 4):
         w = struct.unpack_from("<I", blob, off)[0]
+        pc = CAVE_VA + off
         if (w & 0xFFFF0000) == 0xB0000000:
             sid = w & 0xFFFF
             if sid not in STOCK_TARGETS:
-                raise SystemExit(f"unknown sentinel id {sid} at {CAVE_VA + off:#x}")
-            pc = CAVE_VA + off
-            new = enc_b(pc, STOCK_TARGETS[sid])
-            struct.pack_into("<I", blob, off, new)
+                raise SystemExit(f"unknown B sentinel id {sid} at {pc:#x}")
+            struct.pack_into("<I", blob, off, enc_b(pc, STOCK_TARGETS[sid], False))
             sentinels += 1
+        elif (w & 0xFFFF0000) == 0xB1000000:
+            raise SystemExit(f"unexpected BL sentinel at {pc:#x}")
     if sentinels != 9:
-        raise SystemExit(f"expected 9 sentinel branches, saw {sentinels}")
+        raise SystemExit(f"expected 9 B sentinels, saw {sentinels}")
     # pad template to 16 bytes
     pad = (-len(blob)) & 15
     blob += b"\x00" * pad
