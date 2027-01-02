@@ -24,9 +24,11 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-ai-af` | v13（2027-01-01；native v4） | AI AF Strategy v1（SubjectPolicy commit + Hook B1；`Sync AI AF to AF Box` 持久化开关默认 Off、重启保留） | [`zf-ai-af.wlm`](dist/zf-ai-af/zf-ai-af.wlm) | [README](doc/zf-ai-af/README.md) · [RUNBOOK](doc/zf-ai-af/RUNBOOK.md) · [报告](doc/zf-ai-af/01-port-report.md) | [source](source/zf-ai-af/README.md) | **2027-01-01 用户真机确认 v13** |
 | `zf-shutter-count` | v3（2027-01-01；native v4） | 机内实时快门次数显示（WonderLantern 插件页标题 `zf shutter count`：Total 总快门数 / Mechanical 机械快门数 / Electronic = Total − Mechanical；数据取相机 CaptureData 0x4805/0x4804，与照片 EXIF 0x00A7/0x0037 同源；卡文件 `zf-shutter-count.wlm`，列表条目 `zf-shutter-count`） | [`zf-shutter-count.wlm`](dist/zf-shutter-count/zf-shutter-count.wlm) | [README](doc/zf-shutter-count/README.md) · [RUNBOOK](doc/zf-shutter-count/RUNBOOK.md) · [报告](doc/zf-shutter-count/01-port-report.md) | [source](source/zf-shutter-count/README.md) | **真机实测可用（2027-01-01 用户回报）** |
 | `zf-focal-length` | v1（2027-01-01；native v4） | Live focal length 实时焦距显示（取景变焦/焦距指示位置显示当前焦距；`>=1000 mm` 取整毫米；无触点镜头显示已登记焦段；WonderLantern 插件页标题 `focal length display`，**Focal length display** 开关默认 On、State/Diag 诊断行；选择存卡上 `zf-focal-pref0/1.bin`；需 exFAT 卡） | [`zf-focal-length.wlm`](dist/zf-focal-length/zf-focal-length.wlm) | [README](doc/zf-focal-length/README.md) · [RUNBOOK](doc/zf-focal-length/RUNBOOK.md) · [报告](doc/zf-focal-length/01-port-report.md) · [设计/验证](doc/zf-focal-length/02-design-and-verification.md) | [source](source/zf-focal-length/README.md) | **已实测可用**（2027-01-01 用户回报：变焦、定焦都可用；无触点镜头显示为设定的焦段） |
+| `zf-vr-guide` | v1.0.0（2027-01-02；native v4，DRAFT） | 手持辅助 / 防抖保持（方框+圆点漂移提示；防抖芯片运行参数保持中心 + Sport→Normal 命令改写 + 慢漂移滤波；长曝光保屏；菜单页 `VR Guide v1.0`，配置 `GUIDE.CFG`、记录 `GUIDEn.DAT`、参数备份 `VRPARn.DAT`；需 exFAT 卡） | [`zf-vr-guide.wlm`](dist/zf-vr-guide/zf-vr-guide.wlm) | [README](doc/zf-vr-guide/README.md) · [RUNBOOK](doc/zf-vr-guide/RUNBOOK.md) · [报告](doc/zf-vr-guide/01-port-report.md) · [设置](doc/zf-vr-guide/02-settings.md) | [source](source/zf-vr-guide/README.md) | **未上机验证（DRAFT；离线 + 主机测试 30/30 + QEMU 冒烟）** |
 
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
 - `zf-focal-length`：`dist/zf-focal-length/zf-focal-length.wlm`（9,252 B，SHA-256 `c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93`；native v4；3 站点经 `camera.nor.redirect/v1` 原子批改跳映射页 0x48300000；已实测可用 2027-01-01）
+- `zf-vr-guide`：`dist/zf-vr-guide/zf-vr-guide.wlm`（24,196 B，SHA-256 `6914d6de2f51dbb5816d2163d426cd5357a613c7aa8a09c65fe8ffb6e1a91c3a`；native v4；9 处动态补丁 span；DRAFT，**未上机验证**）
 
 - `zf-demo`：`dist/zf-demo/zf-demo.wlm`（10,759 B，SHA-256 `003f4fc81de24a63558ba0453c5bda58afe4e646236b0334a59e7e7f83307dc3`；取自 Fenestra tag `v1.0.0-zf-c301` 的 `modules/demo/zf-demo.wlm`）
 - `zf-batt-num`：`dist/zf-batt-num/zf-batt-num.wlm`（11,492 B，SHA-256 `2dd1a7c42403c6d889ad8a2999df48da55d90ef26176fdecaf2e24e63c0a2f92`；native v4 单模块精简版，替代旧 19,532 B EL0+blob 版）
@@ -72,6 +74,7 @@ Zf-Fenestra-plugins/
 ## 上游与溯源
 
 - `zf-focal-length` 的功能参考 [QHXWL/zf-mods](https://github.com/QHXWL/zf-mods) 的 `docs/features/focal-length.md`（`29-focal-length`，main commit `1539d147…`）；Zf 模块为本仓库独立实现（本仓库不含上游固件补丁数据）。
+- `zf-vr-guide` 的功能上游为 [Make-Z63-Great-Again/Z-Firmware-Analysis](https://github.com/Make-Z63-Great-Again/Z-Firmware-Analysis/pull/12) PR #12 评估的 Z6III 手持辅助原型（`z6iii-handheld-guide` / Fenestra `camera.stabilizer.guide`）；Zf 模块为本仓库独立移植（源码沿用上游 CC-BY-NC-SA-4.0 + Fenestra 商业摄影例外，见 `source/zf-vr-guide/LICENSE` / `EXCEPTIONS.md`）。
 - Fenestra v1.0 Zf 基线：tag `v1.0.0-zf-c301`。
 - `zf-dx-fx` 的功能语义参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/dx-fx`（main commit `6cd9846e…`，GPL-3.0-only）。
 - `zf-filmsim-hdf` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/filmsim-hdf`（main commit `6cd9846e…`，GPL-3.0-only）。
@@ -83,3 +86,5 @@ Zf-Fenestra-plugins/
 ## 许可
 
 插件源码默认 GPL-3.0-only（各插件源码目录内附许可证/声明；见根目录 `LICENSE`）。
+
+`zf-vr-guide` 例外：沿用上游 CC-BY-NC-SA-4.0 并附 Fenestra 商业摄影例外（全文见 `source/zf-vr-guide/LICENSE`、`EXCEPTIONS.md`、`NOTICE`、`NOTICE.Fenestra`）。
