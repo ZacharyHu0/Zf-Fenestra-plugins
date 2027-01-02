@@ -45,9 +45,9 @@ static void test_gate_sequence(void)
     /* DX attribute values 2/3 also count as DX. */
     assert(dxfx_gate_decision(1u, 2u, 0u, ov) == DXFX_STEP_FORCE_EXEMPT);
     assert(dxfx_gate_decision(1u, 3u, 0u, ov) == DXFX_STEP_FORCE_EXEMPT);
-    /* FX lens: attr 0, exemption 1 -> nothing. */
+    /* v2 pre-emptively forces exemption=1 while enabled (even attr==0). */
     assert(dxfx_gate_decision(1u, 0u, 1u, ov) == DXFX_STEP_NONE);
-    assert(dxfx_gate_decision(1u, 0u, 0u, ov) == DXFX_STEP_NONE);
+    assert(dxfx_gate_decision(1u, 0u, 0u, ov) == DXFX_STEP_FORCE_EXEMPT);
     /* Already exempt DX lens: nothing. */
     assert(dxfx_gate_decision(1u, 1u, 1u, ov) == DXFX_STEP_NONE);
     /* Disable while DX + exemption 1 + overridden: restore stock 0. */
@@ -60,10 +60,24 @@ static void test_gate_sequence(void)
     assert(dxfx_gate_next_overridden(0u, DXFX_STEP_NONE, ov) == 0u);
 }
 
+static void test_area_override(void)
+{
+    assert(dxfx_area_fx_value(0u) == 0u && dxfx_area_dx_value(0u) == 1u);
+    assert(dxfx_area_fx_value(1u) == 4u && dxfx_area_dx_value(1u) == 5u);
+    assert(dxfx_area_should_fix(1u, 1u, 0u, 1u) == 1u);
+    assert(dxfx_area_should_fix(1u, 1u, 0u, 0u) == 0u);
+    assert(dxfx_area_should_fix(1u, 1u, 1u, 5u) == 1u);
+    assert(dxfx_area_should_fix(1u, 1u, 1u, 4u) == 0u);
+    assert(dxfx_area_should_fix(0u, 1u, 0u, 1u) == 0u);
+    assert(dxfx_area_should_fix(1u, 0u, 0u, 1u) == 0u);
+    assert(dxfx_area_should_fix(1u, 1u, 2u, 1u) == 0u);
+}
+
 int main(void)
 {
     test_config();
     test_gate_sequence();
-    printf("host_test PASS: config, gate sequence\n");
+    test_area_override();
+    printf("host_test PASS: config, gate sequence, area override\n");
     return 0;
 }

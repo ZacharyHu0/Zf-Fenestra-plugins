@@ -68,11 +68,19 @@ static inline int dxfx_config_valid(const DxfxConfig *c)
 
 /* Gate decisions.
  * Zf C3.01 stock property pair (verified in Zf EG, see tools/verify_eg_evidence.py):
- *   0x4002b0c = DX lens attribute (0 = not DX; 1/2/3 = DX)
- *   0x4002b13 = FX-area exemption flag (stock: 1 on an FX lens, 0 on a DX lens)
- * Stock guards read (attr != 0 && exempt == 0) as "DX lens restricts the area".
- * When enabled, we make the exemption cell read 1 while a DX lens is attached;
- * when disabled, we restore the stock 0 we replaced.
+ *   0x04002b0c = DX lens attribute (0 = not DX; 1/2/3 = DX)
+ *   0x04002b13 = FX-area exemption flag (stock: 1 on an FX lens, 0 on a DX lens)
+ * v1 only wrote the exemption cell when attr!=0; real-camera feedback showed the
+ * menu/icon layer followed it but the live-view crop still stayed DX (cached /
+ * downstream state). v2 therefore:
+ *   - forces exemption=1 pre-emptively while enabled (even before a lens is
+ *     attached) and restores it on disable when a DX lens is still attached;
+ *   - overrides the effective-image-area property 0x1f24 cell when it is still
+ *     the DX value for the current mode (0->FX 0? see below).
+ * Zf mode property 0x1f8c: 0 = photo, 1 = video (matches 0x07000500 / 0x07000f00
+ * selection in 0x40d3f9a8). Effective-area enum 0x1f24 (geometry table 0x4102c31c):
+ *   photo: 0 = FX 3:2 (6048x4032), 1 = DX 3:2 (3984x2656)
+ *   video: 4 = FX 16:9 (6048x3400), 5 = DX 16:9 (3984x2240)
  */
 enum { DXFX_STEP_NONE = 0u, DXFX_STEP_FORCE_EXEMPT = 1u, DXFX_STEP_RESTORE_EXEMPT = 2u };
 
@@ -80,7 +88,7 @@ static inline uint32_t dxfx_gate_decision(uint32_t enabled, uint32_t attr,
                                           uint32_t exempt, uint32_t overridden)
 {
     if (enabled)
-        return (attr != 0u && exempt == 0u) ? DXFX_STEP_FORCE_EXEMPT : DXFX_STEP_NONE;
+        return (exempt == 0u) ? DXFX_STEP_FORCE_EXEMPT : DXFX_STEP_NONE;
     if (overridden && attr != 0u && exempt != 0u)
         return DXFX_STEP_RESTORE_EXEMPT;
     return DXFX_STEP_NONE;
@@ -96,4 +104,19 @@ static inline uint32_t dxfx_gate_next_overridden(uint32_t enabled, uint32_t step
     return overridden;
 }
 
+static inline uint32_t dxfx_area_fx_value(uint32_t mode)
+{
+    return mode == 1u ? 4u : 0u;
+}
+static inline uint32_t dxfx_area_dx_value(uint32_t mode)
+{
+    return mode == 1u ? 5u : 1u;
+}
+static inline uint32_t dxfx_area_should_fix(uint32_t enabled, uint32_t attr,
+                                            uint32_t mode, uint32_t area)
+{
+    if (!enabled || attr == 0u || mode > 1u)
+        return 0u;
+    return area == dxfx_area_dx_value(mode) ? 1u : 0u;
+}
 #endif

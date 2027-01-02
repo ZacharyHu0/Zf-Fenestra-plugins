@@ -1,92 +1,81 @@
-# zf-dx-fx v1（2026-12-31）RUNBOOK
+# zf-dx-fx v2（2027-01-02）RUNBOOK
 
 > 文档目录：[`doc/zf-dx-fx/`](README.md) · 功能说明：[`README.md`](README.md) · 移植报告：[`01-port-report.md`](01-port-report.md)
-> 状态：离线构建 + 主机测试 + 包校验通过；**真机未验**。以下按 Fenestra v1.0 通用卡上模块流程编写；若相机 UI 文字与描述有差异，以实际菜单为准并回填记录。
-> 插件行为一句话：装 DX 镜头 + Enable=On 时，把原厂 DX 豁免标志（属性 0x04002b13 的 cell）置 1，期望原厂不再按 DX 强制；**插件不改画幅键**，解除限制后请在相机的影像区域菜单里手动选 FX；默认 Off。
+> 状态：**v2 候选**；离线构建 + 主机测试 + 包校验 PASS；**真机未验证**。v1 真机反馈：菜单/图标 FX，但预览实际仍 DX（v1 已作废，见 README）。
+> 插件行为一句话：装 DX 镜头 + Enable=On 时，持续把豁免属性 `0x04002b13` 置 1，并把有效成像区域 `0x1f24` 从当前模式的 DX 值改为 FX 值（照片 1→0，视频 5→4）；同时扩展 Status/Diagnostics 便于判定。
 
 ## 1. 需要哪些文件（精确到来源与落点）
 
 | 文件 | 从哪来 | 放到哪 | 为什么 |
 | --- | --- | --- | --- |
-| `dxfx.wlm` | 本仓库 `dist/zf-dx-fx/dxfx.wlm`（8,387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`） | 卡（slot 0）`A:\FENESTRA\dxfx.wlm` | 插件本体；Fenestra 从 slot 0 的 `A:\FENESTRA\` 加载 `.wlm`。**不要改名**（模块 id `dxfx` 由文件名派生） |
-| Fenestra v1.0 Zf C3.01 卡启动环境 | 你已有的 Fenestra v1.0 Zf C3.01（`v1.0.0-zf-c301`）安装 | 卡 0 的 Fenestra 装载文件（按 Fenestra 官方/项目流程） | 运行时宿主；本仓库不含 Fenestra Core/Port，也不刷固件 |
-| `DXFX.CFG`（**自动生成**，勿手工编辑） | 插件页切换 Enable 时写入 | 卡 `A:\FENESTRA\DXFX.CFG` | 记住 Enable 状态并跨重启恢复；缺失/损坏时默认 Off |
-| 文档 / 源码 / 证据 | 本仓库 `doc/zf-dx-fx/`、`source/zf-dx-fx/` | 不需要放卡 | 给你复核、回滚、复跑用 |
+| `dxfx.wlm` | 本仓库 `dist/zf-dx-fx/dxfx.wlm`（10,391 B，SHA-256 `3ca54e1f81ed3395b370a0abed05fa876d43151e88508e3cc580c74a43502410`） | 卡（slot 0）`A:\FENESTRA\dxfx.wlm` | 插件本体；Fenestra 从 slot 0 的 `A:\FENESTRA\` 加载 `.wlm`。**不要改名** |
+| Fenestra v1.0 Zf C3.01 卡启动环境 | 你已有的 Fenestra v1.0 Zf C3.01（`v1.0.0-zf-c301`）安装 | 卡 0 的 Fenestra 装载文件 | 运行时宿主；本仓库不含 Fenestra Core/Port，也不刷固件 |
+| `DXFX.CFG`（**自动生成**） | 插件页切换 Enable 时写入 | 卡 `A:\FENESTRA\DXFX.CFG` | 记住 Enable 状态并跨重启恢复；缺失/损坏默认 Off |
+| 文档 / 源码 / 证据 | 本仓库 `doc/zf-dx-fx/`、`source/zf-dx-fx/` | 不需要放卡 | 复核/回滚/复跑用 |
 
-卡上 `A:\FENESTRA\` 下不要出现第二个 `dxfx*.wlm`（会与模块 id 冲突）。本仓库不改动 Fenestra Core 或其他插件文件。
+卡上 `A:\FENESTRA\` 下不要出现第二个 `dxfx*.wlm`。**升级 v1 → v2 前先删除旧 `A:\FENESTRA\dxfx.wlm` 再复制新文件**（同一文件名，确认大小变为 10,391 B）。
 
 ## 2. 怎么操作（编号步骤）
 
-1. **准备/备份卡**：关机，取出卡（slot 0），在电脑上备份卡上 `A:\FENESTRA\` 目录。确认 Fenestra v1.0 Zf C3.01 环境按原有流程能正常启动、模块列表能进入。可选：若之前装过旧版 `dxfx`，先删除 `A:\FENESTRA\dxfx.wlm` 与 `A:\FENESTRA\DXFX.CFG`，避免旧设置干扰。
-2. **复制插件**：把仓库 `dist/zf-dx-fx/dxfx.wlm` 复制为卡上 `A:\FENESTRA\dxfx.wlm`。确认文件大小 8,387 B（可选：电脑计算 SHA-256 应等于 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`）。
-3. **先装非 DX 镜头（FX 镜头或无镜头）插卡开机**：等待相机完全启动。按 Fenestra v1.0 常规方式启用模块/打开 WonderLantern 模块列表，确认出现 `dxfx` / `FX Area with DX Lens` 页面，并能进入 3 行：`Enable`（SWITCH 行，选中后是 Off/On 选择页）、`Status`、`Diagnostics`。记下 `Enable` 初始值（首次安装应为 Off）与 `Status`/`Diagnostics` 行文本。
-4. **Off 基线（FX 镜头）**：保持 `Enable = Off`，确认 `Diagnostics` 行 `err=0x0000`；拍一张正常照片（可选），确认原厂行为正常。记下 `Status` 行（预期 `attr=0 ex=1`，画幅 `p/v` 记实际值）。
-5. **插 DX 镜头，记录原厂强制状态**：关机，装上 DX 镜头（Z 口 DX 或 FTZ + F 口 DX），开机。不要打开 Enable。进入插件页，记下 `Status` 行：重点看 `attr=` 与 `ex=`（预期 `attr` 非 0（1/2/3）、`ex=0`，画幅 `p=1` 或 `v=5`；若实际不同，原样记下）。同时确认原厂行为：相机强制 DX、照片影像区域 FX 不可选/被锁（记下菜单实际表现）。
-6. **打开 Enable**：进入插件页 `Enable`（SWITCH 行）→ 选中后进入 Off/On 选择页 → 选 `On`。等 1–2 秒，回到页面看 `Status` 与 `Diagnostics`：
-   - 预期变化：`ex` 变为 `1`；`Diagnostics` 的 `fix` 计数增加，`err=0x0000`。
-   - 注意：本插件**不改画幅键**，`p` 可能仍显示 `1`（DX）或 `v` 仍 `5`，这是正常的——画幅要你在下一步菜单里选。
-   - 记下实际显示的完整文本。若 `err` 非 0，记下值（含义见 §3 错误码）。
-7. **照片测试（单变量）**：保持 DX 镜头 + Enable=On。进入相机照片拍摄菜单 → 影像区域/Choose image area：
-   - 记录 FX 选项是否可选、菜单显示哪些选项（与原厂 Off 时对照）；
-   - 选 `FX`（若可选）。退出菜单，再进插件页看 `Status` 的 `p` 是否变为 `0` 且保持（若回到 1，说明相机在回写/重新强制，记下变化与速度）；
-   - 拍 1 张 JPEG（或 RAW）测试照，记下是否成功写卡、有无报错码（如 0x17）；看照片视角是否为 FX 全幅（DX 镜头 FX 四角会有暗角，属预期）。
-   - 可选对照：把 Enable 切 Off 后拍一张，确认回到 DX 裁切视角（原厂行为）。
-8. **视频测试（单独记）**：回到插件页确认 Enable=On，`Status` 行 `ex=1`。进入视频拍摄菜单 → 画幅/影像区域/帧尺寸相关项：记录原厂 Off 时与 Enable On 后哪些可选、是否可选择 `FX`（或对应全幅选项）；若能选，录 1–2 秒短片，确认能录制/写卡；记录 `v` 读数和任何报错。
-9. **关闭 Enable（恢复测试）**：仍在 DX 镜头上，进入 `Enable` → 选 `Off`。等 1–2 秒，回到页面记 `Status`：预期 `ex=0`（恢复原厂 DX 状态）；`Diagnostics` 的 `rs` 计数应增加（至少 1）。回照片菜单确认 FX 再次不可选/被强制 DX（原厂行为）。
-10. **持久化测试（可选但建议）**：Enable=On 关机重启，插卡开机且仍装 DX 镜头，进插件页确认 `Enable` 是否恢复为 On（读 `A:\FENESTRA\DXFX.CFG`），并记 `Status` 是否回到 `ex=1`。
-11. **回滚/收尾**：关机 → 取卡 → 删除 `A:\FENESTRA\dxfx.wlm`（如需恢复默认同时删除 `A:\FENESTRA\DXFX.CFG`）→ 重启，确认相机恢复原厂行为；把测试照片/短片拷出（文件名保持原样）。
-
-> 如果只想临时停用：把插件页 `Enable` 切 `Off`（会在 DX 镜头下恢复 exemption cell 0 并停止覆写）。
+1. **准备/备份卡**：关机取卡，备份卡上 `A:\FENESTRA\`。删除旧版 `A:\FENESTRA\dxfx.wlm`；可选删除旧 `A:\FENESTRA\DXFX.CFG` 让 Enable 恢复默认 Off。
+2. **复制插件**：把仓库 `dist/zf-dx-fx/dxfx.wlm` 复制为 `A:\FENESTRA\dxfx.wlm`；确认大小 10,391 B（SHA-256 `3ca54e1f…2410`）。
+3. **先装 FX 镜头（或无镜头）插卡开机**：确认 Fenestra v1.0 与模块可启动。进入插件页 `FX Area with DX Lens`，确认 3 行：`Enable`（SWITCH：选后出现 Off/On 选择页）、`Status`、`Diagnostics`。记下初始文本（首次安装 Enable 应为 Off）。
+4. **Off 基线（FX 镜头）**：保持 Enable=Off，记下 `Status` 预期 `attr=0 ex=1 m=0 a=0 p=0 v=4`（视频值 v 按实际；`m`/`a` 以实际为准），`Diagnostics err=0x0000`。
+5. **插 DX 镜头，记录原厂 Off 状态**：关机装上 DX 镜头（Z 口 DX 或 FTZ + F 口 DX），开机，**不要开 Enable**。进入插件页记录完整 `Status`：
+   - 预期 `attr` 非 0（1/2/3）、`ex=0`；
+   - 照片模式：`m=0`，`a=1`（DX 3:2），`p=1`；视频模式：`m=1`，`a=5`（DX 16:9），`v=5`；
+   - 记录原厂行为（强制 DX、FX 不可选或不可保持）。
+6. **打开 Enable**：进入 `Enable` → 选 `On`。等 1–3 秒，回页面看 `Status` / `Diagnostics`：
+   - 预期 `ex` 变为 `1`；`Diagnostics` 的 `fix` 增加，`err=0x0000`；
+   - 若当前为照片模式：预期 `a` 从 1 变为 `0`，`afix` 增加；
+   - 若当前为视频模式：预期 `a` 从 5 变为 `4`，`afix` 增加；
+   - 记录完整文本。注意：**本插件不自动改 `p`/`v` 菜单显示值**，画幅仍要到相机菜单选 FX。
+7. **核心判定（观察预览）**：Enable=On 后直接看实时取景：**画面范围是否从 DX 变为 FX 全幅**（DX 镜头 FX 四角可能发暗，这是预期）。同时记下 `Status` 里的 `a=` 与 `afix=`。
+8. **照片测试**：进相机照片菜单 → 影像区域选 `FX`（若可选）。退出菜单后再进插件页看 `Status` 的 `p=` 与 `a=` 是否分别保持 FX（`p=0`、`a=0`）。拍 1 张 JPEG/RAW，确认写卡、无报错码；看照片视角是否为 FX。
+9. **视频测试**：切到视频模式，进 `Status` 看 `m=`（应为 1）与 `a=`（Enable On 后应为 4）；进视频菜单选 FX，录 1–2 秒短片，确认可录/写卡；记录 `v=`（应为 4）与任何报错。
+10. **关闭恢复**：仍在 DX 镜头下把 Enable 切 `Off`。等 1–3 秒，记 `Status`：`ex` 应回 0；`a` 应恢复到 DX 值（照片 1 / 视频 5）；`rs` 应增加；确认预览回到原厂 DX 范围。
+11. **持久化（可选）**：Enable=On 关机重启（仍装 DX 镜头），确认 Enable 恢复 On、`a` 又为 FX 值、预览为 FX。
+12. **回滚**：关机 → 取卡 → 删除 `A:\FENESTRA\dxfx.wlm`（及 `DXFX.CFG`）→ 重启。
 
 ## 3. 结果需要回填什么
 
 ### 必填项
 
-1. **页面/加载**：是否出现 `dxfx` / `FX Area with DX Lens`？能否进入页面并看到 `Enable`、`Status`、`Diagnostics` 三行？`Enable` 选中后是否出现 Off/On 选择页？若看不到，记 Fenestra 模块列表里 `dxfx` 的状态/报错。
-2. **DX 镜头型号**（Z 口 DX 或 FTZ + F 口 DX；是否带 CPU 触点）与相机固件版本（应为 Zf C3.01）。
-3. **各阶段 `Status` 行完整文本**（至少 4 个状态）：
-   - FX 镜头 + Enable Off；
-   - DX 镜头 + Enable Off；
-   - DX 镜头 + Enable On（切 On 后 1–2 s，未手动改画幅前）；
-   - DX 镜头 + 菜单选 FX 后；
-   - DX 镜头 + Enable Off（恢复后）。
-   每行含 `attr=`、`ex=`、`p=`、`v=`。
-4. **各阶段 `Diagnostics` 行完整文本**：`fix=`、`rs=`、`err=0x....`（至少 Enable On 后和 Enable Off 后各一行）。
-5. **照片测试**：
-   - 原厂 Off 时与 Enable On 后照片菜单里 FX 是否可选？Enable On 后选择 FX 后 `p` 是否保持 0（还是回 1）？
-   - 拍照是否成功写卡？文件名；Enable On+FX 与 Enable Off 的两张对照样张（原图拷出）；
-   - 有没有报错码/红字/卡死/重启？
-6. **视频测试**：原厂 Off 与 Enable On 后视频画幅菜单可用项（截屏/手抄文字）、是否选中 FX、能否录制并写卡、文件名。
-7. **关闭恢复**：Enable Off 后 `ex` 是否从 1 变回 0、`rs` 是否增加、原厂强制 DX 是否恢复。
-8. **持久化**：`DXFX.CFG` 是否生成？重启后 Enable 是否保持？插件页 `Enable` 初始默认是否为 Off。
+1. **镜头型号**（Z 口 DX / FTZ + F 口 DX）与相机固件（应为 Zf C3.01）。
+2. **各阶段完整 `Status` 文本**（含 `attr=`、`ex=`、`m=`、`a=`、`p=`、`v=`）：FX 镜头 Off；DX 镜头 Off（照片与视频各一）；DX 镜头 Enable On 后（1–3 s，照片与视频各一）；Enable Off 后。
+3. **各阶段完整 `Diagnostics` 文本**（`fix=`、`afix=`、`rs=`、`err=0x....`），尤其 Enable On 后与 Off 后。
+4. **预览判定**：Enable On 后实时取景是否真的变成 FX 全幅？（是 / 否 / 不确定；若有对比照片请附上 Enable Off 与 Enable On 各一张对照照。）
+5. **照片测试**：菜单 FX 是否可选？选择后 `p` 与 `a` 是否保持 FX？拍摄是否成功写卡？是否报错（如 0x17）？
+6. **视频测试**：`m` 是否为 1？`a` 是否变 4？视频画幅能否选 FX？能否录制写卡？
+7. **关闭恢复**：`ex` 是否回 0、`a` 是否回 DX 值、`rs` 是否增加、预览是否回 DX。
+8. **持久化**：`DXFX.CFG` 是否生成？重启后 Enable 与效果是否保持。
 
 ### 失败时还要补
 
-- 屏幕截图或手抄：完整 `Status`/`Diagnostics` 文本、错误码/对话框文字；
-- Fenestra 模块管理页或日志里 `dxfx` 的状态（enabled / load error / phase）；是否出现 `FX_INTEGRITY`/`FX_CAPABILITY` 拒绝加载；
-- 相机是否还能正常开机/拍照；删除 `dxfx.wlm` 后是否恢复原厂；
-- 若不出现页面：卡路径（`A:\FENESTRA\dxfx.wlm` 是否精确）、是否还有其他同名/同类 wlm；
-- 若相机异常：当时 Enable 状态、是否装 DX 镜头、菜单/拍摄动作、是否重启，以及 `err` 行。
+- 屏幕截图或手抄：完整 `Status`/`Diagnostics` 文本、错误码；相机菜单/预览实际范围描述（是否只有预览错还是照片文件也 DX）；
+- Fenestra 启动日志/模块管理页中 `dxfx` 状态（enabled / load error / phase）；是否出现 `FX_INTEGRITY`/`FX_CAPABILITY` 拒绝加载；
+- 删除 `dxfx.wlm` 后是否恢复原厂；相机是否重启/卡死；装有其他哪些插件；卡格式（exFAT/FAT32）。
 
 ### 判定标准与下一步
 
 | 观察结果 | 判定 | 下一步 |
 | --- | --- | --- |
-| 页面出现；DX 镜头下 `attr` 非 0，Enable On 后 `ex` 变 1；照片菜单 FX 可选，选 FX 后 `p` 保持 0 且拍摄成功；视频 FX 可用；Enable Off 后 `ex` 回 0 且原厂强制 DX 恢复；无报错 | **真机基础通过** | 记录样张与读数；可继续系统测试（不同 DX 镜头/FTZ、重启持久化、连续切换、PTP 行为检查） |
-| 页面出现但 DX 镜头下 `attr=0`（一直为 0） | 推断的键（0x04002b0c）不是本机 DX 属性键或该镜头未上报 | 回填 `attr/ex` 读数、镜头型号；下一步需在真机读取属性键/改找正确属性键（或改用 Z8 式站点 hook） |
-| `attr` 非 0 但 Enable On 后 `ex` 仍为 0，或 `err=0x21` | 写入的 cell 未被 getter 认可（cell 地址/表项变化或写未生效） | 回填 `err` 与 `Status`；检查是否加载时通过了表校验；下一步复核 getter 链/cell 地址 |
-| `ex` 变 1 但照片菜单 FX 仍不可选 / 选 FX 后 `p` 立刻回到 1 | 解除 restriction 后仍有别的路径强制画幅，或相机缓存了镜头/区域标志 | 回填菜单表现、`p` 变化速度、`Status`；下一步改为读取入口 hook / 代码 patch（Z8 式站点 hook） |
-| `ex` 在 0/1 间来回跳、菜单卡顿 | 相机高频回写 exemption cell（轮询 100 ms 追不上） | 立即 Enable Off 或删插件回滚；回填截图/速度；下一步改读取入口 hook |
-| 照片能拍但失败于报错 0x17/拒绝（`ex=1` 时仍发生） | 还有 guard 直接读 DX 属性 `0x04002b0c` 而非 exemption，或全局标志影响了别的校验 | 回填报错与状态；下一步针对该 guard 做站点 hook / 定向 patch |
-| 视频测试失败但照片通过 | 视频菜单/键路径不同，或 exemption 只对照片路径有效 | 回填视频菜单项与 `v` 读数；下一步针对视频路径找 guard/hook |
-| 页面不出现 / 模块加载失败（`FX_INTEGRITY`/`FX_CAPABILITY`） | 目标/原像/表校验不匹配或 UI 注册问题 | 删除插件恢复；回填 Fenestra 日志、版本与报错；核对是否 Zf C3.01 与 v1.0.0-zf-c301 |
+| Enable On 后 `ex=1`、`a` 变 FX 值（照片 0/视频 4）、`afix` 增加，**实时预览变 FX**；照片/视频拍摄成功；Enable Off 后 `ex=0`、`a` 回 DX 值且预览回 DX | **v2 真机通过** | 记录样张；继续测不同镜头/FTZ/持久化 |
+| `ex` 变 1 但 `a` 保持 DX 值（照片 1/视频 5），`afix=0` 或 `err=0x31` | 有效区域属性写不进/被相机立即改回 | 回填 `m/a/afix/err`；下一步需代码级 hook（Z8 式站点 patch） |
+| `a` 已变 FX 值但**预览仍 DX** | 说明实际取景裁切不由 `0x1f24` 属性读取驱动（或在更下游/已缓存） | 回填状态；下一步改为 hook Zf 对应 Z8 站点函数（`40e9f330` 视频画幅、`40e9f4b8` 照片画幅等）或读取入口 hook |
+| `a` 在 DX/FX 值间来回跳 | 相机高频重写 `0x1f24`，100 ms 轮询追不上 | 回填截图/速度；立即 Enable Off 或删插件回滚；下一步改 hook |
+| 照片通过但视频失败（或反之） | 单一模式键/值映射不匹配 | 回填对应模式 `m/a/p/v` 数与菜单表现；按模式修正映射 |
+| Enable Off 后 `a` 不回 DX 值 | 恢复逻辑失败 | 回填 `err`/`rs`；重启可复位，后续修恢复逻辑 |
+| 页面不出现 / 加载失败（`FX_INTEGRITY`/`FX_CAPABILITY`） | target/原像/descriptor 表校验不符或 UI 注册问题 | 删除插件恢复；回填 Fenestra 版本/日志/报错 |
 
 ### Diagnostics `err` 码
 
 | err | 含义 |
 | --- | --- |
 | `0x0000` | 正常（最近一次修正/回读成功） |
-| `0x0021` | 写了 exemption cell=1 但 getter 回读仍为 0——下一 tick 会重试 |
-| `0x0022` | 关闭恢复写 cell=0 后回读仍非 0 |
+| `0x0021` | 写了豁免 cell=1 但 getter 回读仍为 0——下一 tick 重试 |
+| `0x0022` | 关闭恢复豁免 cell=0 后回读仍非 0 |
+| `0x0031` | 有效区域 `0x1f24` 写 FX 值后回读不符（setter 与 direct cell 都失败） |
+| `0x0032` | 关闭恢复 `0x1f24` DX 值后回读不符 |
 
-（加载阶段若 target identity / getter 原像 / descriptor 表不匹配，模块直接返回 `FX_CAPABILITY` 或 `FX_INTEGRITY`，不会创建任务或写任何东西。）
+（加载阶段若 target identity / getter setter 原像 / descriptor 表不匹配，模块直接返回 `FX_CAPABILITY` 或 `FX_INTEGRITY`，不会创建任务或写任何东西。）

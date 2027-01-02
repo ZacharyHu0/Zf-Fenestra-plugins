@@ -1,35 +1,36 @@
 # zf-dx-fx PROGRESS
 
 ## 状态
-离线构建 + 主机测试 + 包校验 PASS；**真机未验证**（插件 v1，2026-12-31）。默认 Enable=Off。
+**v2 候选，真机未验证**。v1（2026-12-31）真机反馈无效：装真 DX 镜头启用后菜单/图标显示 FX，但实时预览实际仍 DX；v1 结论作废，v2 已替换 dist 文件。离线构建 + 主机测试 + 包校验 PASS。
 
 ## 当前迭代
-- 版本：`zf-dx-fx-v1-20261231`
-- 成品：`dist/zf-dx-fx/dxfx.wlm`；文档：`doc/zf-dx-fx/`；源码：`source/zf-dx-fx/`
-- 卡文件：`card/dxfx.wlm`（8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`）
-- 模块 id：`dxfx`；目标：Fenestra v1.0 `v1.0.0-zf-c301` / Nikon Zf C3.01（identity `6891edd2…fe08`）
-- 功能来源：`YCX81/z8-extended` `modules/dx-fx`（FX Area with DX Lens；main commit `6cd9846e…`）；参考旧 v0.x 插件 `deliverables/fenestra-zf/override-dx-zf-20261119a/`（只读）
-- 基线溯源：Fenestra tag `v1.0.0-zf-c301` = commit `be60ed0cbd80f2053021be73543f084c648e437e`，tarball SHA-256 `bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b`（与 GitHub codeload 同 ref 包逐字节相同）——`evidence/upstream-provenance-20261231.json`
+- 版本：`zf-dx-fx v2（2027-01-02）`
+- 成品：`dist/zf-dx-fx/dxfx.wlm`（10,391 B，SHA-256 `3ca54e1f81ed3395b370a0abed05fa876d43151e88508e3cc580c74a43502410`）
+- 文档：`doc/zf-dx-fx/`（README / RUNBOOK / 01-port-report 含 §7 v2 修正）
+- 源码/证据：`source/zf-dx-fx/`（v2 evidence 在 `evidence/v2-20270102/`）
+- 目标：Fenestra v1.0 tag `v1.0.0-zf-c301` / Nikon Zf C3.01（identity `6891edd2…fe08`）
+- 模块 id：`dxfx`（卡文件 `dxfx.wlm`，复制到 `A:\FENESTRA\dxfx.wlm`）
 
 ## 已完成
-- Z8 `dx-fx` 行为梳理：9 个 hook、门控 `dx_fx_gate`、键语义（`0x4002D0C` DX lens attribute / `0x4002D13` FX-area exemption flag，差 7）——证据见 `../../doc/zf-dx-fx/01-port-report.md` §1（报告 §1）。
-- Zf C3.01 对应属性对定位：`0x04002b0c` / `0x04002b13`；descriptor group 0x2b idx 0x0c/0x13，type 9，value cell `0xa03e5cf88` / `0xa03e5cfa8`；getter `0x410a1d54` 原像核对 PASS——`evidence/zf-eg-evidence-20261231.json`、`tools/verify_eg_evidence.py`。
-- Zf guard 引用汇总：90 个函数引用两键之一，11 个同时引用（含 `0x40686f20`、`0x405ecebc`、`0x40628974`、`0x40f78b80`/`0x40f7bbd4`、`0x40ef5048`、PTP 408xxxxx 系列）——`evidence/zf-eg-dx-guard-sites-20261231.json`、`tools/dump_guard_refs.py`。注意 exemption 是全局属性，PTP/capture 校验也会读到（见报告 §2.1 偏离说明）。
-- 新 native v4 插件源码：`src/dxfx.c`、`src/dxfx_logic.h`；UI 开关/状态行；`A:\FENESTRA\DXFX.CFG` 持久化；每 100 ms 覆写 DX 豁免 cell（关闭恢复）；不写画幅键。
-- 构建：`tools/build_plugin.py` → `evidence/build.stdout.txt`、`evidence/module.json`；独立包校验 `evidence/package-verify-20261231.json` PASS。
-- 主机单测：`tools/host_test.c`（gcc 13 ASan/UBSan）PASS——`evidence/host-test-20261231.txt`。
+- v1 静态分析（保留在报告 §1–§6 与 `evidence/`）：Z8 dx-fx 语义、Zf 属性对 `0x04002b0c/0x04002b13`、descriptor cell、getter/setter 原像、guard 引用等。
+- **v1 真机反馈记录（2027-01-02）**：真 DX 镜头启用 v1 后菜单可选 FX、菜单与实时预览图标 FX，但实际预览仍 DX → v1 仅改菜单/图标层，实际取景裁切未变。
+- **v2 修正（源码已完成，待真机验证）**：
+  1. Enable=On 时无条件持续保持豁免 cell `0x04002b13=1`（预置，避免镜头插入竞态）；关闭时 DX 镜头仍在则恢复 0。
+  2. 覆写有效区域属性 `0x1f24` cell `0xa03e5c248`：读模式 `0x1f8c`（0 照片/1 视频），照片 DX 1→FX 0、视频 DX 5→FX 4；先调原厂 setter `0x410a205c`，回读不符则直接写 cell；关闭时恢复 DX 值。
+  3. Status 增加 `m=`、`a=`；Diagnostics 增加 `afix=`；错误码 `0x31/0x32`。
+  4. 加载时校验 setter 原像与 `0x1f24` descriptor 表项/type/cell。
+- 静态证据：`evidence/v2-20270102/effective-area-evidence.json`（0x1f24/0x1f8c descriptor 与几何表行 0=6048×4032、1=3984×2656、4=6048×3400、5=3984×2240 PASS）。
+- 已定位 Zf 对应 Z8 站点函数：Z8 `0x40ED8F74` ↔ Zf `0x40e9f330`（站点 3 `0x40e9f368`），Z8 `0x40ED90D0` ↔ Zf `0x40e9f4b8`（站点1 对应 `0x40e9f594`），以及同类 `0x40e9f1e0`；v2 暂未使用，留作下一版代码 hook 备选。
+- 构建/验证 PASS：`evidence/v2-20270102/build_receipt.json`、`module.json`、`package-verify.json`、`host-test.txt`。
 
 ## 未完成
-- **真机上机验证**（未连相机、未刷写、未发设备命令）：DX 镜头上 `attr/ex` 实际读数、菜单/拍摄行为、视频画幅、关闭恢复均未验证。
-- 未跑 QEMU/Unicorn 模拟（native v4 加载未在模拟器验证）。
-- 若真机上相机高频回写 cell、缓存 guard 结果，或仍需强制画幅，本版仅靠 100 ms 轮询；可能需要改为读取入口 hook 或代码 patch（参考 Z8 9 站点 hook）。
-- 全局 exemption 标志对 PTP 能力/数据路径与 capture 校验的影响未真机验证；与 Z8 定向 hook 的差异已在报告标注。
-- FTZ + F 口 DX 镜头、1:1/16:9 选择保留、取景框 DX 标识等边缘行为未验证。
+- **v2 真机验证**：预览是否真的变 FX；照片/视频拍摄；关闭恢复；持久化。
+- 若 v2 无效/仍预览 DX：需做 native v4 代码 hook（Z8 式站点 patch：`40e9f330` / `40e9f4b8`，及其它 route/PTP/前端路径），需解决代码内存可写性与 trampoline 放置。
+- 未跑 QEMU/Unicorn；全局豁免标志对 PTP/capture 校验的影响仍未在真机确认。
 
 ## 下一步
-1. 按 `../../doc/zf-dx-fx/RUNBOOK.md` 上机：Enable Off 基线 → 插 DX 镜头看 Status 行 `attr=`/`ex=` → Enable On → 菜单选 FX → 拍照/视频验证 → 关 Enable 验证恢复。
-2. 回填 §3 必填项；若失败按 Diagnostics `err=` 码与填写表定位。
-3. 如需修复，优先根据真机读数调整（例如 `attr` 实际取值、`ex` 是否被相机重写、菜单是否需要重进才刷新）。
+1. 按 `doc/zf-dx-fx/RUNBOOK.md` 上机：记录各阶段 `Status` 的 `attr ex m a p v` 与 `Diagnostics` 的 `fix afix rs err`，重点看 Enable On 后 `a` 是否变 FX 值以及预览是否变 FX。
+2. 回填 §3 必填项；若 `a` 未变或预览仍 DX，按判定表进入代码 hook 方案。
 
 ## 上机状态
-**未验证**（`physical_qualified=false`）。仅离线构建、主机测试、静态字节/反编译证据；任何 QEMU/主机结论都不代表真机行为。
+**v1 已真机否定（2027-01-02 反馈：菜单 FX、预览仍 DX）；v2 未验证**（`physical_qualified=false`）。

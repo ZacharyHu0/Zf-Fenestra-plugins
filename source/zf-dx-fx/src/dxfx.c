@@ -8,12 +8,14 @@
  *   0x04002b0c  DX lens attribute (DX-lens predicate input)
  *   0x04002b13  FX-area exemption flag (read as 0 on a DX lens)
  * Stock guards evaluate (attr != 0 && exempt == 0) as "DX restriction".
- * While enabled and a DX lens is attached, this module writes the exemption
- * value cell to 1 (live property readback verified each tick). Disabling
- * restores the exemption cell to 0 on a DX lens. The module does NOT change
- * the selected image area; with the restriction lifted the user selects FX
- * in the camera's image-area menu. Only the exemption cell is modified; the
- * DX-lens attribute cell is left untouched.
+ * v2 (real-camera feedback): v1's exemption-cell write changed menus/icons
+ * but the live-view crop stayed DX. While enabled, v2 forces the exemption
+ * cell to 1 pre-emptively (also before a lens is attached) and additionally
+ * overrides the effective-image-area property 0x1f24 cell when it still holds
+ * the DX value for the current mode (photo 1->0, video 5->4; see geometry
+ * table of 0x4102c31c and mode key 0x1f8c). Disabling restores the exemption
+ * cell to 0 on a DX lens and restores the effective-area cell to its DX value.
+ * The DX-lens attribute cell (0x04002b0c) is never modified.
  *
  * Offline-only build; no camera connection or flash operation is performed.
  */
@@ -37,6 +39,7 @@ static const uint8_t k_target_identity[32] = {
 };
 
 #define ZF_PROP_GET_FN        UINT64_C(0x410a1d54) /* u32 get(u32 key) */
+#define ZF_PROP_SET_FN        UINT64_C(0x410a205c) /* u32 set(u32 key, u32 value) */
 
 /* Zf C3.01 stock property descriptors (called by 0x40fdbc88). */
 #define ZF_DESC_GROUP_FLAG    UINT64_C(0x43ddd7c0) /* u32 present, stride 0x30 */
@@ -46,14 +49,20 @@ static const uint8_t k_target_identity[32] = {
 
 #define ZF_KEY_DX_ATTR        UINT32_C(0x04002b0c)
 #define ZF_KEY_DX_EXEMPT      UINT32_C(0x04002b13)
+#define ZF_KEY_LV_MODE        UINT32_C(0x00001f8c)
+#define ZF_KEY_EFFECTIVE_AREA UINT32_C(0x00001f24)
 #define ZF_KEY_PHOTO_AREA     UINT32_C(0x07000500)
 #define ZF_KEY_VIDEO_AREA     UINT32_C(0x07000f00)
 
 #define ZF_DX_ATTR_CELL       UINT64_C(0xa03e5cf88)
 #define ZF_DX_EXEMPT_CELL     UINT64_C(0xa03e5cfa8)
+#define ZF_EFFECTIVE_AREA_CELL UINT64_C(0xa03e5c248)
 
 static const uint32_t k_get_preimage[4] = {
     0xa9bf7bf3u, 0x2a0003f3u, 0x97ffffecu, 0x36000120u
+};
+static const uint32_t k_set_preimage[4] = {
+    0xf81d0ff6u, 0xa90153f5u, 0xa9027bf3u, 0xd2985916u
 };
 
 /* ------------------------------------------------------------------ */
@@ -78,6 +87,7 @@ typedef struct {
 _Static_assert(sizeof(zf_task_create_record) == 56u, "EXPEED 7 task record size");
 
 typedef uint32_t (*prop_get_fn)(uint32_t key);
+typedef uint32_t (*prop_set_fn)(uint32_t key, uint32_t value);
 
 /* ------------------------------------------------------------------ */
 /* Static state                                                        */
@@ -91,8 +101,10 @@ static card_read_fn g_card_read;
 static card_write_fn g_card_write;
 static card_close_fn g_card_close;
 static prop_get_fn g_prop_get;
+static prop_set_fn g_prop_set;
 
 static volatile uint32_t *g_exempt_cell;
+static volatile uint32_t *g_area_cell;
 
 static _Atomic uint32_t g_enabled = 0u;
 static _Atomic uint32_t g_user_changed = 0u;
@@ -102,10 +114,13 @@ static _Atomic uint32_t g_ui_dirty = 1u;
 
 static uint32_t g_overridden;
 static uint32_t g_restored_on_stop;
+static uint32_t g_area_overridden;
+static uint32_t g_area_mode;
 
 static uint32_t g_stat_attr, g_stat_exempt;
+static uint32_t g_stat_mode, g_stat_area;
 static uint32_t g_stat_photo, g_stat_video;
-static uint32_t g_stat_fixed, g_stat_restored;
+static uint32_t g_stat_fixed, g_stat_restored, g_stat_area_fix;
 static uint32_t g_err;
 
 static _Alignas(16) uint8_t g_task_stack[32768];
@@ -206,6 +221,24 @@ static uint32_t prop_get(uint32_t key)
     return g_prop_get ? g_prop_get(key) : 0u;
 }
 
+/* Try the stock settings setter first (may refresh derived state and fire
+ * notifications), then fall back to the descriptor value cell. */
+static int set_effective_area(uint32_t fx, uint32_t *readback)
+{
+    uint32_t v;
+    if (g_prop_set)
+        (void)g_prop_set(ZF_KEY_EFFECTIVE_AREA, fx);
+    v = prop_get(ZF_KEY_EFFECTIVE_AREA);
+    if (v != fx) {
+        __atomic_store_n(g_area_cell, fx, __ATOMIC_RELEASE);
+        __asm__ volatile("dsb ishst" ::: "memory");
+        v = prop_get(ZF_KEY_EFFECTIVE_AREA);
+    }
+    if (readback)
+        *readback = v;
+    return v == fx ? 1 : 0;
+}
+
 /* Validate the Zf C3.01 descriptor table entries and stock preimages. */
 static int validate_stock_layout(void)
 {
@@ -216,6 +249,8 @@ static int validate_stock_layout(void)
     uintptr_t p;
     for (uint32_t i = 0u; i < 4u; ++i) {
         if (rd32((uintptr_t)(ZF_PROP_GET_FN + (uint64_t)i * 4u)) != k_get_preimage[i])
+            return 0;
+        if (rd32((uintptr_t)(ZF_PROP_SET_FN + (uint64_t)i * 4u)) != k_set_preimage[i])
             return 0;
     }
     flag = rd32((uintptr_t)(ZF_DESC_GROUP_FLAG + (uint64_t)group * 0x30u));
@@ -235,7 +270,23 @@ static int validate_stock_layout(void)
     p = (uintptr_t)rd64((uintptr_t)(ZF_DESC_ENTRY_PTR + (uint64_t)l * 0x18u));
     if (p != (uintptr_t)ZF_DX_ATTR_CELL)
         return 0;
+    /* Effective-image-area property 0x1f24 (group 0x1f, idx 0x24). */
+    {
+        const uint32_t g2 = 0x1fu;
+        flag = rd32((uintptr_t)(ZF_DESC_GROUP_FLAG + (uint64_t)g2 * 0x30u));
+        base = rd16((uintptr_t)(ZF_DESC_GROUP_BASE + (uint64_t)g2 * 0x30u));
+        count = rd16((uintptr_t)(ZF_DESC_GROUP_BASE + 2u + (uint64_t)g2 * 0x30u));
+        if (!flag || count <= 0x24u)
+            return 0;
+        l = (uint32_t)base + 0x24u;
+        if (rd32((uintptr_t)(ZF_DESC_ENTRY_TYPE + (uint64_t)l * 0x18u)) != 9u)
+            return 0;
+        p = (uintptr_t)rd64((uintptr_t)(ZF_DESC_ENTRY_PTR + (uint64_t)l * 0x18u));
+        if (p != (uintptr_t)ZF_EFFECTIVE_AREA_CELL)
+            return 0;
+    }
     g_exempt_cell = (volatile uint32_t *)ZF_DX_EXEMPT_CELL;
+    g_area_cell = (volatile uint32_t *)ZF_EFFECTIVE_AREA_CELL;
     return 1;
 }
 
@@ -304,6 +355,10 @@ static void build_texts(char *root, char *status, char *diag, uint32_t cap)
     text_u32(status, cap, g_stat_attr);
     text_append(status, cap, " ex=");
     text_u32(status, cap, g_stat_exempt);
+    text_append(status, cap, " m=");
+    text_u32(status, cap, g_stat_mode);
+    text_append(status, cap, " a=");
+    text_u32(status, cap, g_stat_area);
     text_append(status, cap, " p=");
     text_u32(status, cap, g_stat_photo);
     text_append(status, cap, " v=");
@@ -311,6 +366,8 @@ static void build_texts(char *root, char *status, char *diag, uint32_t cap)
 
     text_set(diag, cap, "fix=");
     text_u32(diag, cap, g_stat_fixed);
+    text_append(diag, cap, " afix=");
+    text_u32(diag, cap, g_stat_area_fix);
     text_append(diag, cap, " rs=");
     text_u32(diag, cap, g_stat_restored);
     text_append(diag, cap, " err=0x");
@@ -450,6 +507,8 @@ static void gate_step(void)
     uint32_t enabled = atomic_load_explicit(&g_enabled, memory_order_acquire);
     uint32_t attr = prop_get(ZF_KEY_DX_ATTR);
     uint32_t exempt = prop_get(ZF_KEY_DX_EXEMPT);
+    uint32_t mode = prop_get(ZF_KEY_LV_MODE);
+    uint32_t area = prop_get(ZF_KEY_EFFECTIVE_AREA);
     uint32_t step = dxfx_gate_decision(enabled, attr, exempt, g_overridden);
 
     if (step == DXFX_STEP_FORCE_EXEMPT) {
@@ -474,22 +533,54 @@ static void gate_step(void)
         g_overridden = 0u;
     }
     g_overridden = dxfx_gate_next_overridden(enabled, step, g_overridden);
+
+    /* Effective-image-area property 0x1f24: undo the DX value while a DX
+     * lens is attached and the plugin is enabled; restore on disable. */
+    if (dxfx_area_should_fix(enabled, attr, mode, area)) {
+        uint32_t fx = dxfx_area_fx_value(mode);
+        if (set_effective_area(fx, NULL)) {
+            ++g_stat_area_fix;
+            g_area_overridden = 1u;
+            g_area_mode = mode;
+            g_err = 0u;
+        } else {
+            g_err = 0x31u;
+        }
+    } else if (!enabled && g_area_overridden) {
+        if (attr != 0u && mode == g_area_mode && area == dxfx_area_fx_value(g_area_mode)) {
+            uint32_t dx = dxfx_area_dx_value(g_area_mode);
+            if (!set_effective_area(dx, NULL))
+                g_err = 0x32u;
+        }
+        g_area_overridden = 0u;
+    } else if (enabled && attr == 0u) {
+        g_area_overridden = 0u;
+    }
     g_stat_attr = attr;
     g_stat_exempt = prop_get(ZF_KEY_DX_EXEMPT);
+    g_stat_mode = prop_get(ZF_KEY_LV_MODE);
+    g_stat_area = prop_get(ZF_KEY_EFFECTIVE_AREA);
     g_stat_photo = prop_get(ZF_KEY_PHOTO_AREA);
     g_stat_video = prop_get(ZF_KEY_VIDEO_AREA);
 }
 
 static void restore_on_stop(void)
 {
-    if (g_restored_on_stop || !g_overridden || !g_exempt_cell)
+    if (g_restored_on_stop)
         return;
     g_restored_on_stop = 1u;
-    if (prop_get(ZF_KEY_DX_ATTR) != 0u && prop_get(ZF_KEY_DX_EXEMPT) != 0u) {
+    if (g_overridden && g_exempt_cell && prop_get(ZF_KEY_DX_ATTR) != 0u &&
+        prop_get(ZF_KEY_DX_EXEMPT) != 0u) {
         __atomic_store_n(g_exempt_cell, 0u, __ATOMIC_RELEASE);
         __asm__ volatile("dsb ishst" ::: "memory");
     }
+    if (g_area_overridden && g_area_cell && prop_get(ZF_KEY_DX_ATTR) != 0u &&
+        prop_get(ZF_KEY_LV_MODE) == g_area_mode &&
+        prop_get(ZF_KEY_EFFECTIVE_AREA) == dxfx_area_fx_value(g_area_mode)) {
+        (void)set_effective_area(dxfx_area_dx_value(g_area_mode), NULL);
+    }
     g_overridden = 0u;
+    g_area_overridden = 0u;
 }
 
 /* ------------------------------------------------------------------ */
@@ -587,6 +678,7 @@ int fenestra_native_entry(const FxNativeBootstrap *api, FxNativeExports *exports
     if (!validate_stock_layout())
         return FX_INTEGRITY;
     g_prop_get = (prop_get_fn)(uintptr_t)ZF_PROP_GET_FN;
+    g_prop_set = (prop_set_fn)(uintptr_t)ZF_PROP_SET_FN;
 
     for (uint32_t i = 0u; i < (uint32_t)sizeof(g_task); ++i)
         ((uint8_t *)&g_task)[i] = 0u;

@@ -1,4 +1,6 @@
-# zf-dx-fx（源码）
+# zf-dx-fx（源码，v2 候选）
+
+> v1（2026-12-31）真机反馈无效：菜单/图标 FX 但预览仍 DX；v2 增加有效区域 0x1f24 覆写与诊断，详见 `../../doc/zf-dx-fx/01-port-report.md` §7。
 
 `zf-dx-fx` 是 Fenestra v1.0 Zf C3.01 的 native v4 插件（FX Area with DX Lens）；本目录是它的源码、构建/验证脚本与证据。
 
@@ -29,7 +31,7 @@ python tools/build_plugin.py \
   --output build/dxfx
 ```
 
-产出 `build/dxfx/dxfx.wlm`（应等于成品 `dist/zf-dx-fx/dxfx.wlm`：8387 B，SHA-256 `2930d81b…0ab4f`）。
+产出 `build/dxfx/dxfx.wlm`（应等于成品 `dist/zf-dx-fx/dxfx.wlm`：10391 B，SHA-256 `3ca54e1f…2410`）。
 
 ## 验证（离线）
 

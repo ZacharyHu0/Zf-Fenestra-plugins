@@ -1,9 +1,10 @@
-# zf-dx-fx v1（2026-12-31）移植报告
+# zf-dx-fx 移植报告（v1 静态版 2026-12-31；v2 修正 2027-01-02）
 
-**产物**：`dxfx.wlm`，8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`
-**目标**：Fenestra v1.0 tag `v1.0.0-zf-c301`（commit `be60ed0cbd80f2053021be73543f084c648e437e`，tarball SHA-256 `bcfa6491…`） / Nikon Zf C3.01（module identity `6891edd2…fe08`）
-**来源功能**：YCX81/z8-extended `modules/dx-fx`（**FX Area with DX Lens**：装 DX 镜头时仍允许 FX 画幅）
-**状态**：离线构建、主机测试与包校验 PASS；**真机未验证**（`physical_qualified=false`）。默认 `Enable = Off`。
+**当前产物（v2 候选）**：`dxfx.wlm`，10391 B，SHA-256 `3ca54e1f81ed3395b370a0abed05fa876d43151e88508e3cc580c74a43502410`  
+**v1 历史产物**：`dxfx.wlm`，8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`  
+**目标**：Fenestra v1.0 tag `v1.0.0-zf-c301`（commit `be60ed0cbd80f2053021be73543f084c648e437e`，tarball SHA-256 `bcfa6491…`） / Nikon Zf C3.01（module identity `6891edd2…fe08`）  
+**来源功能**：YCX81/z8-extended `modules/dx-fx`（**FX Area with DX Lens**：装 DX 镜头时仍允许 FX 画幅）  
+**状态**：v2 候选离线构建/主机测试/包校验 PASS；**v2 真机未验证**。**v1 真机反馈（2027-01-02）无效**：菜单/图标 FX 但预览仍 DX；§1–§6 保留为 v1 静态分析历史，v2 修正与原因见 §7。默认 `Enable = Off`。
 
 证据标记：**[实测]**＝本轮工具输出/主机运行；**[核对]**＝源码或字节级比对；**[推断]**＝由代码/文档推得、未实机验证；**[未知]**。
 
@@ -119,3 +120,39 @@ Zf C3.01 EG 来源：Ghidra 共享导出（Zf-C3.01-EG / 2026-11-01 / run02，�
 - Fenestra 基线：用户给的 `https://github.com/ZacharyHu0/Fenestra/tree/v1.0.0-zf-c301` 在 GitHub API 中是 **tag**（branches 只有 `main`、`release/v1.0`），tag 指向 commit `be60ed0cbd80f2053021be73543f084c648e437e`；本轮实际使用的 tarball 与 `https://codeload.github.com/ZacharyHu0/Fenestra/tar.gz/refs/tags/v1.0.0-zf-c301` 的 sha256 相同（`bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b`）。
 - 旧 v0.x 参考（原项目内线，只读参考，未修改）：`deliverables/fenestra-zf/override-dx-zf-20261119a/`；
 - 本仓库布局：`dist/zf-dx-fx/`（成品 `dxfx.wlm`）、`doc/zf-dx-fx/`（本文档与 README/RUNBOOK）、`source/zf-dx-fx/`（源码、工具、evidence）；不改动其它插件目录或项目既有文件。
+
+## 7. v2 修正（2027-01-02）：真机反馈与有效区域 0x1f24
+
+### 7.1 真机反馈（[用户实测]，推翻 v1 结论）
+
+- 装**真 DX 镜头**并启用 v1 后：照片菜单可以选择 FX，菜单都显示 FX，实时预览图标也是 FX，但**实时预览实际仍是 DX 范围**。
+- 结论：v1 只写 DX 豁免属性 `0x04002b13` 只改变了菜单/图标（及 PTP/capture 校验等读取该标志的路径），**没有改变实际取景/有效区域**。v1 的“FX 可用”结论作废；有效区域层才是实际画幅来源。
+
+### 7.2 有效区域属性 `0x1f24` 的静态证据（[核对]）
+
+| 事实 | 证据 |
+| --- | --- |
+| 键 `0x1f24` = group 0x1f / idx 0x24，descriptor type 9 (u32)，value cell `0xa03e5c248`；模式键 `0x1f8c` cell `0xa03e5c3f8` | `../../source/zf-dx-fx/evidence/v2-20270102/effective-area-evidence.json`（PASS） |
+| `0x4102c31c(0x1f24,0)` 指向几何表；行首 u32 低/高 16 位 = 宽/高：row0 6048×4032 (FX 3:2)、row1 3984×2656 (DX 3:2)、row4 6048×3400 (FX 16:9)、row5 3984×2240 (DX 16:9) | 同上；`0x4102c31c` 反编译 + 表 `0xa029751d0` |
+| `0x40d3f9a8`：`0x1f8c==1` 用视频键 `0x07000f00`，否则用照片键 `0x07000500` → 0=照片模式, 1=视频模式 | 反编译 `0x40d3f9a8` |
+| `0x406a75a4` 把视频 1f24 4→HUD area 0(FX)、5→1(DX) | 反编译 `0x406a75a4` |
+| 实时显示控制（LiveViewDisplayControl）在 `0x40ef5048` / `0x40ef9c08` / `0x40e94cb8` 中读取 `0x1f24` 与 `0x4002b0c`；`0x40ef5048` 仅把 (attr!=0 && exempt==0) 当作 DX 限制状态之一 | 反编译（见 v2 证据 JSON 与现有 `zf-eg-dx-guard-sites` 记录） |
+
+### 7.3 Zf 对应 Z8 dx-fx 站点（已定位，v2 暂未使用，留作下一版）
+
+[核对] 反汇编逐指令比对：Z8 `modules/dx-fx` 的站点 3 所在函数 `0x40ED8F74` 与 Zf **`0x40e9f330`** 几乎逐指令相同（Z8 站点 `0x40ED8F9C: and w8,w9,w8` ↔ Zf `0x40e9f368: and w8,w9,w8`）；Z8 站点 1/2 所在函数 `0x40ED90D0` 与 Zf **`0x40e9f4b8`** 同构（Zf 对应分支含 `0x40e9f594: cbnz w10, 0x40e9f5a4`，Z8 站点1 `0x40ED91C0: cbnz w9, 0x40ED91CC`）。Zf 上第三个同类 helper `0x40e9f1e0` 存在但本版本轮未启用。若 v2 的属性路线仍无效，下一版应在上述函数做带门控的代码 hook（或等效读取入口 hook），按 Z8 语义绕过 DX 强制分支；不得把 Z8 地址直接套到 Zf。
+
+### 7.4 v2 实际改动（[核对]）
+
+1. **豁免预置**：`dxfx_gate_decision` 在 enabled 时只要 `exempt==0` 就写 1（不再加 `attr!=0` 条件），避免镜头插上瞬间相机先按豁免=0 缓存状态；关闭时若 `attr!=0` 且仍为 1 则恢复 0。
+2. **有效成像区域 0x1f24**：`gate_step` 每 100 ms 读取 `mode=0x1f8c`、`area=0x1f24`；当 enabled && attr!=0 && `area==DX值`（照片 1 / 视频 5）时，先调用原厂 setter `0x410a205c(0x1f24, FX值)`（照片 0 / 视频 4），若 getter 回读不符则直接写 descriptor cell `0xa03e5c248` 再回读；关闭时若仍 DX 镜头且值为我们写入的 FX 值，则尝试写回 DX 值（照片 1 / 视频 5）。错误码：`0x31` FX 写入/回读失败、`0x32` 关闭恢复失败。
+3. **诊断**：`Status` 增加 `m=`（0x1f8c）与 `a=`（0x1f24）；`Diagnostics` 增加 `afix=`（有效区域修正次数）。
+4. **安全校验**：加载时同时校验 getter/setter 16 B 原像与 `0x1f24` descriptor 表项/type/cell；仍不写 `0x04002b0c`、不改 `0x07000500`/`0x07000f00` 菜单值。
+
+### 7.5 v2 离线验证与未验证
+
+- 构建 PASS：`dxfx.wlm` 10391 B，SHA-256 `3ca54e1f…2410`（`../../source/zf-dx-fx/evidence/v2-20270102/build_receipt.json`、`module.json`）。
+- 包独立校验 PASS（`validate_package`，entry_abi=2，target zf-c301；preflight 见 `../../source/zf-dx-fx/evidence/v2-20270102/package-verify.json`）。
+- 主机单测 PASS（config + gate 序列 + area 映射：照片 0/1、视频 4/5、attr=0/disabled/mode>1 不写）。
+- 静态证据校验 PASS（`effective-area-evidence.json`）。
+- **未验证**：v2 是否能真正改变真机实时预览/拍照/录制；仍可能有更下游的传感器/前端强制路径。失败判定见 `RUNBOOK.md` §3。

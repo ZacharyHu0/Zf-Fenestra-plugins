@@ -1,12 +1,12 @@
-zf-dx-fx v1 (2026-12-31)
+zf-dx-fx v2 (2027-01-02)
 plugin_id: dxfx
 dist_path: dist/zf-dx-fx/dxfx.wlm
 doc_path: doc/zf-dx-fx/README.md
 source_path: source/zf-dx-fx
 card_path_on_camera: A:\FENESTRA\dxfx.wlm
-wlm_bytes: 8387
-wlm_sha256: 2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f
+wlm_bytes: 10391
+wlm_sha256: 3ca54e1f81ed3395b370a0abed05fa876d43151e88508e3cc580c74a43502410
 target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
 fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e tarball sha256 bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b
 z8_extended_ref: main commit 6cd9846e854aca7760653dfca06279d20bd9af1d
-status: OFFLINE VERIFIED (build + host test + package validation); PHYSICAL DEVICE UNVERIFIED; default Enable=Off
+status: v2 CANDIDATE (offline build + host test + package validation PASS); REAL CAMERA UNVERIFIED; v1 real-camera feedback: menu/icon FX but preview still DX (v1 invalid); v2 default Enable=Off
