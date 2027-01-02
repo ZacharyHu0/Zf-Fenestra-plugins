@@ -38,7 +38,8 @@ State 显示 `Pass-through` / `Active` / `Active (hide on prime)`；定焦/变�
 | **v2 最终构建 QEMU 验证**：hp16 新卡默认（State `Active (hide on prime)`、Diag P0 Lp、选择器打开高亮当前值 On、直接 OK 不翻转、up+OK 切 Off → State `Active`/P1、取景 50mm）；hp17 重启恢复 Off → 切回 On → 隐藏；hp18 重启保持 On（State `Active (hide on prime)`/P2、取景隐藏）+ GDB 断点注入 24/183 → class1/stage6/last500 显示 50mm | `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`、`run-hp16-final-default/`、`run-hp17-final-reboot-off/`、`run-hp18-final-reboot-on-zoom/` |
 | v2 负结果留档：QEMU nikon-zf 模型强制 zf_profile={true,50,100} 且 zf_lens_profile_reply 写 payload[20]=[24]=[25]=code(focal) → 0x2870 永远 80/80；周期轮询 <1s 写回解析缓冲，直接内存补丁（hp4 单槽/hp5 双槽）无效 | `run-hp4-zoompatch/`、`run-hp5-zoompatch/`、`docs/02` §9.4.1 |
 | v2 交付包目录 + 同名 zip + 三节执行说明（文件/操作/回填） | `deliverables/zf-focal-length-c301-v2-20270102/`、`.zip`（13,014 B sha256 `6ccee6c0…`） |
-| v2 中间推送：main `647ba04`（v2 初版构建 8c1c8b7e）+ `9898b7f`（push 记录）；最终构建 `c0152d5e` 的仓库更新见下行 | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
+| v2 中间推送：main `647ba04`（v2 初版构建 8c1c8b7e）+ `9898b7f`（push 记录） | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
+| **v2 最终发布**：main `8c00d48`（最终构建 `c0152d5e` 的 dist/doc/source 更新 + docs/images 最终界面截图 + State/Diag 文案；远端 WLM 回读 9,752 B sha256 `c0152d5e…`） | gh api 回读、`tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
 
 ## 未完成 / 边界
 
@@ -54,7 +55,7 @@ State 显示 `Pass-through` / `Active` / `Active (hide on prime)`；定焦/变�
 ## 下一步
 
 1. 用户真机测试 v2 最终交付包（`deliverables/zf-focal-length-c301-v2-20270102/`，按 README.txt 三节）：确认页面显示 `Active (hide on prime)`/两开关/Diag Lp；定焦默认隐藏、切 Off 显示、重启记忆、变焦照常显示；回填 State/Diag 截图与现象。
-2. 真机回填后再更新插件状态与仓库 README 的测试状态。
+2. 真机回填后再更新插件状态与仓库 README 的测试状态（v2 最终已推 GitHub main `8c00d48`）。
 
 ## 上机状态
 
