@@ -1,0 +1,14 @@
+zf-photo-lut v8.8.6-r6 (2027-01-02)
+plugin_id: zflut
+dist_path: dist/zf-photo-lut/zflut.wlm
+doc_path: doc/zf-photo-lut/README.md
+source_path: source/zf-photo-lut
+card_path_on_camera: A:\FENESTRA\zflut.wlm
+wlm_bytes: 274984
+wlm_sha256: 318ccaebb5668e1cbb3fb9677dd1e2545f439221d4fbcac16555609d4df67f9c
+page_title: 3D LUT 色彩模拟
+trampoline_va: 0x48100000
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
+conflicts_with: zf-filmsim-hdf.wlm (do not enable both; causes duplicate still processing)
+status: QEMU VERIFIED (3-boot cold/warm/switch-compat, 0 faults, 0 exceptions) + Phase-A sync hooks (36/36 camera.nor.redirect/v1 spans)
