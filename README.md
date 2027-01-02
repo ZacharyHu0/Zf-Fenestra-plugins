@@ -25,7 +25,10 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-shutter-count` | v3（2027-01-01；native v4） | 机内实时快门次数显示（WonderLantern 插件页标题 `zf shutter count`：Total 总快门数 / Mechanical 机械快门数 / Electronic = Total − Mechanical；数据取相机 CaptureData 0x4805/0x4804，与照片 EXIF 0x00A7/0x0037 同源；卡文件 `zf-shutter-count.wlm`，列表条目 `zf-shutter-count`） | [`zf-shutter-count.wlm`](dist/zf-shutter-count/zf-shutter-count.wlm) | [README](doc/zf-shutter-count/README.md) · [RUNBOOK](doc/zf-shutter-count/RUNBOOK.md) · [报告](doc/zf-shutter-count/01-port-report.md) | [source](source/zf-shutter-count/README.md) | **真机实测可用（2027-01-01 用户回报）** |
 | `zf-focal-length` | v1（2027-01-01；native v4） | Live focal length 实时焦距显示（取景变焦/焦距指示位置显示当前焦距；`>=1000 mm` 取整毫米；无触点镜头显示已登记焦段；WonderLantern 插件页标题 `focal length display`，**Focal length display** 开关默认 On、State/Diag 诊断行；选择存卡上 `zf-focal-pref0/1.bin`；需 exFAT 卡） | [`zf-focal-length.wlm`](dist/zf-focal-length/zf-focal-length.wlm) | [README](doc/zf-focal-length/README.md) · [RUNBOOK](doc/zf-focal-length/RUNBOOK.md) · [报告](doc/zf-focal-length/01-port-report.md) · [设计/验证](doc/zf-focal-length/02-design-and-verification.md) | [source](source/zf-focal-length/README.md) | **已实测可用**（2027-01-01 用户回报：变焦、定焦都可用；无触点镜头显示为设定的焦段） |
 
+| `zf-photo-lut` | V8.8.6-r6（2027-01-02；native v4） | 机内 3D LUT（最多 32 槽 `.cube`/`.cub`/`.z8c`）+ 10 档柔光/HDF + 7 档胶片颗粒 + 9 档漏光 + 底图预设/影调/`POST_GAMMA` + 6 档连拍护栏 + 包围曝光灰锁（照片拍摄菜单顶部 4 行 + `i` 菜单重定向；**与 `zf-filmsim-hdf` 互斥勿同时启用**；卡文件 `zflut.wlm`） | [`zflut.wlm`](dist/zf-photo-lut/zflut.wlm) | [README](doc/zf-photo-lut/README.md) · [RUNBOOK](doc/zf-photo-lut/RUNBOOK.md) · [报告](doc/zf-photo-lut/01-port-report.md) | [source](source/zf-photo-lut/README.md) | **QEMU 三启动验证通过（0 固件载荷，Phase-A 同步 36/36）** |
+
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
+- `zf-photo-lut`：`dist/zf-photo-lut/zflut.wlm`（274,984 B，SHA-256 `318ccaebb5668e1cbb3fb9677dd1e2545f439221d4fbcac16555609d4df67f9c`；native v4；36 站点经 `camera.nor.redirect/v1` 原子提交跳映射页 `0x48100000`；与 `zf-filmsim-hdf.wlm` 互斥）
 - `zf-focal-length`：`dist/zf-focal-length/zf-focal-length.wlm`（9,252 B，SHA-256 `c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93`；native v4；3 站点经 `camera.nor.redirect/v1` 原子批改跳映射页 0x48300000；已实测可用 2027-01-01）
 
 - `zf-demo`：`dist/zf-demo/zf-demo.wlm`（10,759 B，SHA-256 `003f4fc81de24a63558ba0453c5bda58afe4e646236b0334a59e7e7f83307dc3`；取自 Fenestra tag `v1.0.0-zf-c301` 的 `modules/demo/zf-demo.wlm`）
@@ -79,6 +82,8 @@ Zf-Fenestra-plugins/
 - `zf-ai-af` 的功能内核参考 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 的 `modules/ai-af`（main commit `6cd9846e854aca7760653dfca06279d20bd9af1d`，GPL-3.0-only）。
 - `zf-shutter-count` 的功能参考 [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) 的 *On-Camera Real Shutter Count (fwver)*（GPL-3.0；仅功能与思路参照，Zf 模块为本仓库独立实现）。
 
+
+- `zf-photo-lut`（`zflut.wlm`）为自研 Nikon Zf 3D LUT 管线（`GPL-3.0-only`），参考 `Wayne-u/z52-fxcore` 与 `YCX81/z8-extended` 设计经验，不含任何尼康固件字节。
 
 ## 许可
 

@@ -1,0 +1,31 @@
+{
+  "plugin_id": "zf-photo-lut",
+  "card_filename": "zflut.wlm",
+  "version": "V8.8.6-r6-FEN",
+  "wlm_bytes": 274984,
+  "wlm_sha256": "318ccaebb5668e1cbb3fb9677dd1e2545f439221d4fbcac16555609d4df67f9c",
+  "target": "zf-c301",
+  "trampoline_va": "0x48100000",
+  "spans": 36,
+  "preflight": {
+    "package_bytes": 274984,
+    "image_bytes": 542436,
+    "entry_offset": 29404,
+    "segments": 4,
+    "relocations": 183,
+    "required": 4128768,
+    "optional": 4194304,
+    "header_bytes": 144,
+    "header_flags": 0,
+    "entry_abi": 2,
+    "native_stack_bytes": 0,
+    "user_stack_bytes": 0,
+    "period_ms": 33,
+    "budget_ms": 100,
+    "init_array_offset": 0,
+    "init_array_count": 0,
+    "lifecycle_tier": 0,
+    "lifecycle_tier_name": "resident",
+    "trigger_mask": 0
+  }
+}
