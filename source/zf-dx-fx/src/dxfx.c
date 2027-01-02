@@ -23,6 +23,7 @@
 #include "fenestra_native_sdk.h"
 #include "fenestra_platform.h"
 #include "dxfx_logic.h"
+#include "dxfx_text.h"
 
 #include <stdatomic.h>
 #include <stddef.h>
@@ -145,60 +146,6 @@ static uint16_t rd16(uintptr_t address)
 static uint64_t rd64(uintptr_t address)
 {
     return *(volatile uint64_t *)address;
-}
-
-static void text_set(char *dst, uint32_t cap, const char *src)
-{
-    uint32_t i = 0u;
-    if (!dst || cap == 0u)
-        return;
-    while (i + 1u < cap && src && src[i]) {
-        dst[i] = src[i];
-        ++i;
-    }
-    dst[i] = 0;
-}
-static void text_append(char *dst, uint32_t cap, const char *src)
-{
-    uint32_t n = 0u;
-    if (!dst || cap == 0u)
-        return;
-    while (n + 1u < cap && dst[n])
-        ++n;
-    if (n + 1u < cap)
-        text_set(dst + n, cap - n, src);
-}
-static void text_u32(char *dst, uint32_t cap, uint32_t value)
-{
-    char tmp[12];
-    uint32_t n = 0u;
-    if (!dst || cap == 0u)
-        return;
-    if (value == 0u) {
-        tmp[n++] = '0';
-    } else {
-        char rev[12];
-        uint32_t r = 0u;
-        while (value && r < 10u) {
-            rev[r++] = (char)('0' + (value % 10u));
-            value /= 10u;
-        }
-        while (r)
-            tmp[n++] = rev[--r];
-    }
-    tmp[n] = 0;
-    text_set(dst, cap, tmp);
-}
-static void text_hex4(char *dst, uint32_t cap, uint32_t value)
-{
-    static const char h[] = "0123456789abcdef";
-    char tmp[5];
-    tmp[0] = h[(value >> 12) & 15u];
-    tmp[1] = h[(value >> 8) & 15u];
-    tmp[2] = h[(value >> 4) & 15u];
-    tmp[3] = h[value & 15u];
-    tmp[4] = 0;
-    text_set(dst, cap, tmp);
 }
 
 static int resolve_fn(const char *name, uintptr_t *out)
@@ -349,29 +296,10 @@ static void save_config(uint32_t enabled)
 static void build_texts(char *root, char *status, char *diag, uint32_t cap)
 {
     uint32_t en = atomic_load_explicit(&g_enabled, memory_order_acquire);
-    text_set(root, cap, en ? "On: FX area allowed with DX lens" : "Off: stock (DX lens forces DX)");
-
-    text_set(status, cap, "attr=");
-    text_u32(status, cap, g_stat_attr);
-    text_append(status, cap, " ex=");
-    text_u32(status, cap, g_stat_exempt);
-    text_append(status, cap, " m=");
-    text_u32(status, cap, g_stat_mode);
-    text_append(status, cap, " a=");
-    text_u32(status, cap, g_stat_area);
-    text_append(status, cap, " p=");
-    text_u32(status, cap, g_stat_photo);
-    text_append(status, cap, " v=");
-    text_u32(status, cap, g_stat_video);
-
-    text_set(diag, cap, "fix=");
-    text_u32(diag, cap, g_stat_fixed);
-    text_append(diag, cap, " afix=");
-    text_u32(diag, cap, g_stat_area_fix);
-    text_append(diag, cap, " rs=");
-    text_u32(diag, cap, g_stat_restored);
-    text_append(diag, cap, " err=0x");
-    text_hex4(diag, cap, g_err);
+    dxfx_text_set(root, cap, en ? "On: FX area allowed with DX lens" : "Off: stock (DX lens forces DX)");
+    dxfx_format_status(status, cap, g_stat_attr, g_stat_exempt, g_stat_mode,
+                       g_stat_area, g_stat_photo, g_stat_video);
+    dxfx_format_diag(diag, cap, g_stat_fixed, g_stat_area_fix, g_stat_restored, g_err);
 }
 
 static int text_same(const char *a, const char *b, uint32_t cap)
@@ -398,8 +326,8 @@ static FxResult ui_put(uint32_t id, uint32_t parent, uint32_t kind, uint32_t fla
     c.kind = kind;
     c.flags = flags;
     c.value = value;
-    text_set(c.label, (uint32_t)sizeof(c.label), label);
-    text_set(c.text, (uint32_t)sizeof(c.text), text);
+    dxfx_text_set(c.label, (uint32_t)sizeof(c.label), label);
+    dxfx_text_set(c.text, (uint32_t)sizeof(c.text), text);
     return fx_native_ui_put(g_api, &c);
 }
 
@@ -438,9 +366,9 @@ static void put_all_controls(void)
         atomic_store_explicit(&g_ui_dirty, 1u, memory_order_release);
         return;
     }
-    text_set(last_root, (uint32_t)sizeof(last_root), root);
-    text_set(last_status, (uint32_t)sizeof(last_status), status);
-    text_set(last_diag, (uint32_t)sizeof(last_diag), diag);
+    dxfx_text_set(last_root, (uint32_t)sizeof(last_root), root);
+    dxfx_text_set(last_status, (uint32_t)sizeof(last_status), status);
+    dxfx_text_set(last_diag, (uint32_t)sizeof(last_diag), diag);
     atomic_store_explicit(&g_ui_dirty, 0u, memory_order_release);
 }
 

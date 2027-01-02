@@ -1,10 +1,11 @@
-# zf-dx-fx 移植报告（v1 静态版 2026-12-31；v2 修正 2027-01-02）
+# zf-dx-fx 移植报告（v1 静态版 2026-12-31；v2 修正 2027-01-02；v3 显示修复 2027-01-02）
 
-**当前产物（v2 候选）**：`dxfx.wlm`，10391 B，SHA-256 `3ca54e1f81ed3395b370a0abed05fa876d43151e88508e3cc580c74a43502410`  
-**v1 历史产物**：`dxfx.wlm`，8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`  
+**当前产物（v3）**：`dxfx.wlm`，10907 B，SHA-256 `302acfa805a3a9b812151f7ac1f7835e33486174674294fee53469294c313d87`  
+**v2 历史产物（2027-01-02 用户真机确认有效）**：`dxfx.wlm`，10391 B，SHA-256 `3ca54e1f81ed3395b370a0abed05fa876d43151e88508e3cc580c74a43502410`  
+**v1 历史产物（已作废）**：`dxfx.wlm`，8387 B，SHA-256 `2930d81b7d3a8e42f76d0654791fbf177b894506e37b08068cb80d3b4cc0ab4f`  
 **目标**：Fenestra v1.0 tag `v1.0.0-zf-c301`（commit `be60ed0cbd80f2053021be73543f084c648e437e`，tarball SHA-256 `bcfa6491…`） / Nikon Zf C3.01（module identity `6891edd2…fe08`）  
 **来源功能**：YCX81/z8-extended `modules/dx-fx`（**FX Area with DX Lens**：装 DX 镜头时仍允许 FX 画幅）  
-**状态**：v2 候选离线构建/主机测试/包校验 PASS；**v2 真机未验证**。**v1 真机反馈（2027-01-02）无效**：菜单/图标 FX 但预览仍 DX；§1–§6 保留为 v1 静态分析历史，v2 修正与原因见 §7。默认 `Enable = Off`。
+**状态**：v2 已由用户 2027-01-02 真机确认有效（DX 镜头 Enable On 后预览变 FX）；v3 仅修复 Status/Diagnostics 文本拼接 bug，机制与 v2 相同，离线构建/主机测试/包校验/静态证据 PASS、**v3 未单独上机**。**已知未修问题（2027-01-02 用户反馈）**：选择图像区域 1:1 时预览仍 FX 完整 2:3（见 §8.4）。v1 真机反馈无效（菜单/图标 FX 但预览仍 DX）；§1–§6 为 v1 静态分析历史，v2 修正与原因见 §7，v2 确认/v3 修复见 §8。默认 `Enable = Off`。
 
 证据标记：**[实测]**＝本轮工具输出/主机运行；**[核对]**＝源码或字节级比对；**[推断]**＝由代码/文档推得、未实机验证；**[未知]**。
 
@@ -156,3 +157,39 @@ Zf C3.01 EG 来源：Ghidra 共享导出（Zf-C3.01-EG / 2026-11-01 / run02，�
 - 主机单测 PASS（config + gate 序列 + area 映射：照片 0/1、视频 4/5、attr=0/disabled/mode>1 不写）。
 - 静态证据校验 PASS（`effective-area-evidence.json`）。
 - **未验证**：v2 是否能真正改变真机实时预览/拍照/录制；仍可能有更下游的传感器/前端强制路径。失败判定见 `RUNBOOK.md` §3。
+
+## 8. v2 真机确认、v3 显示修复与 1:1 新问题（2027-01-02）
+
+### 8.1 真机反馈（[实测/用户报告]）
+
+- **v2 有效**：装真 DX 镜头 + Enable=On 后，实时预览确实从 DX 变为 FX 全幅。
+- **v2 界面仍显示**：`Status 4`、`Diagnostics 0000`（文本拼接 bug，见 §8.2）。
+- **新发现问题**：Enable=On + DX 镜头时，用户选择图像区域 **1:1**，结果预览仍是 **FX（完整 2:3）**，不是 1:1。
+
+### 8.2 Status/Diagnostics 文本拼接 bug 的根因（[核对]）
+
+- v1/v2 的 `build_texts()` 设计格式：`Status = attr=<a> ex=<e> [m=<m> a=<a>] p=<p> v=<v>`，`Diagnostics = fix=<f> [afix=<af>] rs=<r> err=0x<4hex>`。
+- 但 `text_u32()` / `text_hex4()` 内部调用 `text_set(dst, cap, tmp)`（从缓冲区开头覆盖），不是追加；`build_texts()` 每写一个字段就会抹掉前面所有内容，最终：
+  - `Status` 只剩最后一步 `text_u32(g_stat_video)` → 只有 `v` 的十进制数字；
+  - `Diagnostics` 只剩最后一步 `text_hex4(g_err)` → 只有 4 位十六进制错误码。
+- 因此 v1/v2 实机照片里的 **`Status 4` 是 `v=4`（`g_stat_video = prop_get(0x07000f00) = 4`），不是 `attr=4`**；`Diag 0000` 是 `err=0x0000`。`attr`/`ex`/`p`/`m`/`a` 在 v1/v2 上根本没有显示。
+- 主机复现：用旧 helper 输入 `attr=1 ex=1 p=1 v=4 err=0`，输出 `status=[4] diag=[0000]`；对旧行为运行新增文本断言（期望 `attr=1 ex=1 m=0 a=0 p=1 v=4`）失败，修复后 PASS。
+
+### 8.3 v3 修正（[核对]）
+
+- 新增共享头 `../../source/zf-dx-fx/src/dxfx_text.h`：`dxfx_text_set/append/u32/hex4` 中 `u32`/`hex4` 改为追加写；`dxfx_format_status()` / `dxfx_format_diag()` 集中生成完整文本；`dxfx.c` 与 `host_test.c` 包含同一头文件，测试打在真实实现上。
+- **机制逻辑与 v2 完全一致**：未改豁免条件、`0x1f24` 映射、setter/direct-cell、加载校验或写入时机；仅移动文本 helper 并修复显示。
+- 主机新增断言：`attr=1 ex=1 m=0 a=0 p=1 v=4`、`attr=2 ex=1 m=1 a=4 p=8 v=5`、`fix=0 afix=0 rs=0 err=0x0000`、`fix=3 afix=12 rs=4 err=0x0031`，并测截断边界不越界。
+- 离线验证 PASS（`../../source/zf-dx-fx/evidence/v3-20270102/`）：构建 10907 B / SHA-256 `302acfa8…3d87`（`build_receipt.json`、`module.json`）；包校验 `validate_package` PASS（entry_abi=2，target zf-c301）；`host-test.txt` PASS；`effective-area-evidence.json` PASS（新增 row8=4032×4032 1:1）；`zf-eg-evidence.json` PASS。
+- **未验证**：v3 未单独上机（机制同 v2）；相机 UI 行宽是否能完整显示约 30/31 字符的 Status/Diagnostics 文本 [未知]。
+
+### 8.4 新问题：选择 1:1 后预览仍为 FX 2:3（[用户反馈]，v3 未修）
+
+- **静态事实 [核对]**：几何表 `0x4102c31c` 的 row8 = `0x0fc00fc0` = **4032×4032（1:1）**（`effective-area-evidence.json` 的 `geometry_row_8`）；多处代码直接把 `get(0x1f24)` 作为 `0x4102c31c` 的行号（如 `4041ec6c`、`404722e4`、`404734d8`、`40471758` 调 `4102c31c(get(0x1f24),0)`）；`406a75a4` 与 `40da7b7c` 对 `0x1f24==8` 有单独分支。
+- **静态事实 [核对]**：v2/v3 的 `dxfx_area_should_fix(enabled, attr, mode, area)` 只在 `enabled && attr!=0 && mode<=1` 且 `area == dxfx_area_dx_value(mode)`（照片 `1` / 视频 `5`）时返回 1，写入 `0`（照片）/ `4`（视频）；`area==8`（1:1）不会触发任何写入。
+- **推论与未知 [推断]/[未知]**：若 1:1 正常对应 `a=8`，按 v2/v3 代码不会把它改成 0（FX 3:2）。实测预览为 FX 完整 2:3，说明当时生效的 `a` 是 0，可能原因：
+  1. 相机选择 1:1 时没有把 `0x1f24` 写成 8（保持 0 或 1）；
+  2. 相机短暂写成 1（DX）后被 v2 的 `area==1` 规则写回 0（FX 3:2）；
+  3. 预览裁切还依赖其他属性/缓存（但 v2 覆写 `0x1f24` 曾使 DX→FX 预览生效，需读数核对）。
+  v2 界面文本 bug 掩盖了 `a=`/`p=`，目前无法排除任何一种。
+- **下一步判据**：用 v3 完整文本在 Enable On/Off 下选择 1:1 并回填 `m=` `a=` `p=`、预览比例与照片文件比例（RUNBOOK §2 步骤 11、§3 第 8 项）；若 `a` 被 v2 从 1 写回 0 则扩展映射；若 `a=8` 但预览不变则查其它属性/缓存；若 `a` 保持 0/1 则查相机为何不把 1:1 写入 `0x1f24`，必要时走 Z8 式站点代码 hook。**v3 不包含此修复。**

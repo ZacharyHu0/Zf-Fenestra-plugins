@@ -1,12 +1,12 @@
-zf-dx-fx v2 (2027-01-02)
+zf-dx-fx v3 (2027-01-02)
 plugin_id: dxfx
 dist_path: dist/zf-dx-fx/dxfx.wlm
 doc_path: doc/zf-dx-fx/README.md
 source_path: source/zf-dx-fx
 card_path_on_camera: A:\FENESTRA\dxfx.wlm
-wlm_bytes: 10391
-wlm_sha256: 3ca54e1f81ed3395b370a0abed05fa876d43151e88508e3cc580c74a43502410
+wlm_bytes: 10907
+wlm_sha256: 302acfa805a3a9b812151f7ac1f7835e33486174674294fee53469294c313d87
 target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
 fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e tarball sha256 bcfa6491e97bae54a6e0d108a2a236c14204ecad7d7a06535cebf1516ca91e4b
 z8_extended_ref: main commit 6cd9846e854aca7760653dfca06279d20bd9af1d
-status: v2 CANDIDATE (offline build + host test + package validation PASS); REAL CAMERA UNVERIFIED; v1 real-camera feedback: menu/icon FX but preview still DX (v1 invalid); v2 default Enable=Off
+status: v3 = v2 mechanism + Status/Diagnostics text fix; v2 REAL-DEVICE VERIFIED by user 2027-01-02 (DX lens + Enable On -> preview FX); v3 offline build + host test + package validation + static evidence PASS, NOT separately device-tested; v1 invalid (menu/icon FX, preview DX); OPEN ISSUE (2027-01-02 user report, NOT fixed in v3): selecting image area 1:1 still previews FX 2:3 (use v3 full Status a=/p= to diagnose); v2 UI showed only Status=4 / Diagnostics=0000 due to text-overwrite bug

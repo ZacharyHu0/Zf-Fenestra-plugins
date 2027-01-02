@@ -1,0 +1,44 @@
+{
+  "elf": "zf-eg.analysis.elf",
+  "checks": {
+    "mode_0x1f8c_present": true,
+    "mode_0x1f8c_type9": true,
+    "mode_0x1f8c_cell": true,
+    "effective_area_0x1f24_present": true,
+    "effective_area_0x1f24_type9": true,
+    "effective_area_0x1f24_cell": true,
+    "geometry_row_0": true,
+    "geometry_row_1": true,
+    "geometry_row_4": true,
+    "geometry_row_5": true,
+    "geometry_row_8": true
+  },
+  "facts": {
+    "entries": {
+      "mode_0x1f8c": {
+        "group": "0x1f",
+        "idx": "0x8c",
+        "flag": 1056,
+        "table_index": 2475,
+        "type": 9,
+        "cell": "0xa03e5c3f8"
+      },
+      "effective_area_0x1f24": {
+        "group": "0x1f",
+        "idx": "0x24",
+        "flag": 1056,
+        "table_index": 2371,
+        "type": 9,
+        "cell": "0xa03e5c248"
+      }
+    },
+    "geometry_first_u32": {
+      "0": "0xfc017a0",
+      "1": "0xa600f90",
+      "4": "0xd4817a0",
+      "5": "0x8c00f90",
+      "8": "0xfc00fc0"
+    }
+  },
+  "verdict": "PASS"
+}

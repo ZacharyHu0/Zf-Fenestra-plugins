@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "dxfx_logic.h"
+#include "dxfx_text.h"
 
 static void test_config(void)
 {
@@ -73,11 +74,35 @@ static void test_area_override(void)
     assert(dxfx_area_should_fix(1u, 1u, 2u, 1u) == 0u);
 }
 
+static void test_text_format(void)
+{
+    char status[128], diag[128];
+
+    dxfx_format_status(status, (uint32_t)sizeof(status), 1u, 1u, 0u, 0u, 1u, 4u);
+    assert(strcmp(status, "attr=1 ex=1 m=0 a=0 p=1 v=4") == 0);
+
+    dxfx_format_status(status, (uint32_t)sizeof(status), 2u, 1u, 1u, 4u, 8u, 5u);
+    assert(strcmp(status, "attr=2 ex=1 m=1 a=4 p=8 v=5") == 0);
+
+    dxfx_format_diag(diag, (uint32_t)sizeof(diag), 0u, 0u, 0u, 0u);
+    assert(strcmp(diag, "fix=0 afix=0 rs=0 err=0x0000") == 0);
+
+    dxfx_format_diag(diag, (uint32_t)sizeof(diag), 3u, 12u, 4u, 0x31u);
+    assert(strcmp(diag, "fix=3 afix=12 rs=4 err=0x0031") == 0);
+
+    /* Truncation must stay within cap and remain NUL-terminated. */
+    dxfx_format_status(status, 16u, 1u, 1u, 0u, 0u, 1u, 4u);
+    assert(strlen(status) == 15u && strncmp(status, "attr=1 ex=1 m=0", 15u) == 0);
+    dxfx_format_diag(diag, 8u, 1u, 2u, 3u, 0x21u);
+    assert(strlen(diag) == 7u && strncmp(diag, "fix=1 a", 7u) == 0);
+}
+
 int main(void)
 {
     test_config();
     test_gate_sequence();
     test_area_override();
-    printf("host_test PASS: config, gate sequence, area override\n");
+    test_text_format();
+    printf("host_test PASS: config, gate sequence, area override, text format\n");
     return 0;
 }

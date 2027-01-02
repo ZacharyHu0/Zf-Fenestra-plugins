@@ -5,7 +5,8 @@ Checks:
   - descriptor table entry for 0x1f24 (group 0x1f, idx 0x24): type 9 (u32),
     value cell 0xa03e5c248; mode key 0x1f8c (group 0x1f, idx 0x8c) cell 0xa03e5c3f8
   - geometry table 0x4102c31c: row 0 = 6048x4032 (FX 3:2), row 1 = 3984x2656
-    (DX 3:2), row 4 = 6048x3400 (FX 16:9), row 5 = 3984x2240 (DX 16:9)
+    (DX 3:2), row 4 = 6048x3400 (FX 16:9), row 5 = 3984x2240 (DX 16:9),
+    row 8 = 4032x4032 (1:1)
 
 Usage: python verify_area_evidence.py --elf <Zf-C3.01-EG.analysis.elf> --out <json>
 """
@@ -22,7 +23,7 @@ EXPECT = {
     "mode_0x1f8c": (0x1F, 0x8C, 0xA03E5C3F8),
     "effective_area_0x1f24": (0x1F, 0x24, 0xA03E5C248),
 }
-GEOM_EXPECT = {0: 0x0FC017A0, 1: 0x0A600F90, 4: 0x0D4817A0, 5: 0x08C00F90}
+GEOM_EXPECT = {0: 0x0FC017A0, 1: 0x0A600F90, 4: 0x0D4817A0, 5: 0x08C00F90, 8: 0x0FC00FC0}
 
 class Elf:
     def __init__(self, path: Path):

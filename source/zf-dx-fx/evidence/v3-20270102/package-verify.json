@@ -1,0 +1,33 @@
+{
+  "verdict": "PASS",
+  "wlm_bytes": 10907,
+  "wlm_sha256": "302acfa805a3a9b812151f7ac1f7835e33486174674294fee53469294c313d87",
+  "module_id": "dxfx",
+  "module_file": "dxfx.wlm",
+  "sha256_matches_module_json": true,
+  "bytes_match_module_json": true,
+  "entry_abi": 2,
+  "target": "zf-c301",
+  "preflight": {
+    "package_bytes": 10907,
+    "image_bytes": 56357,
+    "entry_offset": 4932,
+    "segments": 4,
+    "relocations": 0,
+    "required": 4128768,
+    "optional": 0,
+    "header_bytes": 128,
+    "header_flags": 0,
+    "entry_abi": 2,
+    "native_stack_bytes": 0,
+    "user_stack_bytes": 0,
+    "period_ms": 33,
+    "budget_ms": 100,
+    "init_array_offset": 0,
+    "init_array_count": 0,
+    "lifecycle_tier": 0,
+    "lifecycle_tier_name": "resident",
+    "trigger_mask": 0
+  },
+  "validate_package": "OK"
+}
