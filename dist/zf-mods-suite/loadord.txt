@@ -1,0 +1,11 @@
+# zf-mods-suite load order snippet (prepend before zf-ai-af / zflut)
+# Rules: zfbridge first; zfm_af before zfm_aiaf; zfm_aiaf before zf-ai-af
+zfbridge
+zfm_ctl
+zfm_af
+zfm_sht
+zfm_snd
+zfm_vid
+zfm_aiaf
+zf-ai-af
+zfm_afm
