@@ -36,6 +36,7 @@
 | **v2 QEMU 验证**：默认定焦隐藏（class2/stage7/last0）；Hide 切 Off → pref0 seq1 flags1、State `On 50.0mm st6`、显示 50mm；重启恢复 hide_prime=0 仍显示；切回 On → pref1 seq2 flags3、隐藏；再重启恢复 hide_prime=1 仍隐藏；变焦分支经 GDB 断点注入 24/183 → class1/stage6/last500 显示 50mm | `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`、`run-hp3-direct/`、`run-hp6-zoombp/`、`run-hp7-nav/`、`run-hp9-hideoff/`、`run-hp10-reboot-off/`、`run-hp11-hideon/`、`run-hp12-reboot-on/` |
 | v2 负结果留档：QEMU nikon-zf 模型强制 zf_profile={true,50,100} 且 zf_lens_profile_reply 写 payload[20]=[24]=[25]=code(focal) → 0x2870 永远 80/80；周期轮询 <1s 写回解析缓冲，直接内存补丁（hp4 单槽/hp5 双槽）无效 | `run-hp4-zoompatch/`、`run-hp5-zoompatch/`、`docs/02` §9.4.1 |
 | v2 交付包目录 + 同名 zip + 三节执行说明（文件/操作/回填） | `deliverables/zf-focal-length-c301-v2-20270102/`、`.zip` |
+| **v2 GitHub 发布**：`ZacharyHu0/Zf-Fenestra-plugins` main `647ba04207cd24e57ef48aa140f2aec3049e4660`（dist/doc/source 更新 + 8 张新截图 + v2 证据摘要；远端 WLM 回读 9,952 B sha256 `8c1c8b7e…`） | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101`、gh api 回读 |
 
 ## 未完成 / 边界
 
@@ -51,7 +52,7 @@
 ## 下一步
 
 1. 用户真机测试 v2 交付包（`deliverables/zf-focal-length-c301-v2-20270102/`，按 README.txt 三节）：定焦默认隐藏、切 Off 显示、重启记忆、变焦照常显示；回填 State/Diag 文本与现象。
-2. 真机回填后再更新插件状态、仓库 README 行与测试状态；如一切正常则推送 v2 到 GitHub 插件仓库。
+2. 真机回填后再更新插件状态、仓库 README 行的测试状态（v2 已推送 GitHub main `647ba04`）。
 
 ## 上机状态
 
