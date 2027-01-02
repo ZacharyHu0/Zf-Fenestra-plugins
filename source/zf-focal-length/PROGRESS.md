@@ -40,6 +40,7 @@ State 显示 `Pass-through` / `Active` / `Active (hide on prime)`；定焦/变�
 | v2 交付包目录 + 同名 zip + 三节执行说明（文件/操作/回填） | `deliverables/zf-focal-length-c301-v2-20270102/`、`.zip`（13,075 B sha256 `79bc5549…`） |
 | v2 中间推送：main `647ba04`（v2 初版构建 8c1c8b7e）+ `9898b7f`（push 记录） | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
 | **v2 最终发布**：main `8c00d48`（最终构建 `c0152d5e` 的 dist/doc/source 更新 + docs/images 最终界面截图 + State/Diag 文案；远端 WLM 回读 9,752 B sha256 `c0152d5e…`） | gh api 回读、`tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
+| **v2 Pass-through 补测并发布**：main `81faaaf`（hp19 主开关切 Off → 页面 State `Pass-through` 截图入库；文档/证据同步） | gh api 回读、`run-hp19-pass-through/` |
 
 ## 未完成 / 边界
 
@@ -55,7 +56,7 @@ State 显示 `Pass-through` / `Active` / `Active (hide on prime)`；定焦/变�
 ## 下一步
 
 1. 用户真机测试 v2 最终交付包（`deliverables/zf-focal-length-c301-v2-20270102/`，按 README.txt 三节）：确认页面显示 `Active (hide on prime)`/两开关/Diag Lp；定焦默认隐藏、切 Off 显示、重启记忆、变焦照常显示；回填 State/Diag 截图与现象。
-2. 真机回填后再更新插件状态与仓库 README 的测试状态（v2 最终已推 GitHub main `8c00d48`）。
+2. 真机回填后再更新插件状态与仓库 README 的测试状态（v2 最终已推 GitHub main `81faaaf`）。
 
 ## 上机状态
 
