@@ -9,7 +9,7 @@
 单文件 native v4 插件 `FENESTRA/zf-focal-length.wlm`（**9,736 B，sha256 `1794deaa…`**），
 页面 `focal length display`：**Focal length display**、**Hide on prime lens**（默认 On）两开关 + State/Diag；
 定焦/变焦判定读原厂焦段缓存全局 `0xa0297ba90` / `0xa0297ba94`（0.1 mm，与 mode 无关）。
-GitHub 更新已于用户 2027-01-02 明确授权后推送（见下方记录）。
+GitHub 已推送 v3：内容提交 `f8b2f1e`（用户 2027-01-02 明确授权；记录提交见下）。
 
 ## 当前迭代
 
@@ -35,6 +35,7 @@ GitHub 更新已于用户 2027-01-02 明确授权后推送（见下方记录）�
 | **v3 QEMU 验证**：`v3-default-off` 新卡默认 500/500、State `Active (hide on prime)`/P0 Lp、切 Off→`Active`/P1、取景 50mm；`v3-reboot-off-on` 重启恢复 Off→切回 On→隐藏；`v3-reboot-on-zoom` 重启保持 On + 断点注入 lo=240/hi=700 → class1 显示 50mm；`v3-pass-through` 主开关 Off → State `Pass-through`、取景原厂外观 | `evidence/qemu/v3-verification.json`、`run-v3-*/` |
 | **v3 真机实测通过（DEVICE CONFIRMED，2027-01-02 用户回报「实现了，成功」）**：定焦默认隐藏、变焦显示、重启记忆均已确认 | 本文件「上机状态」、`docs/02` §10.4 |
 | v3 交付包目录 + zip（12,130 B `386b2b5b…`）+ 三节执行说明 + 界面截图（`docs/images/` v3 全套：默认页/选择器/Hide Off/重启 Off-On/Pass-through/定焦隐藏/变焦注入/取景） | `deliverables/zf-focal-length-c301-v3-20270102/`、`.zip` |
+| **v3 GitHub 发布**：main `f8b2f1e`（dist/doc/source 更新为 v3：WLM 9,736 B `1794deaa…`、doc §10 + v3 截图全套、device 只读证据、v3-verification；根 README 行/详情标「已实测可用」；远端 WLM 回读一致） | gh api 回读、`tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
 | （历史）v1/v2 推送：v1 `3d160d5`；v2 期间 `647ba04`/`9898b7f`/`8c00d48`/`12cba63`/`81faaaf`/`bbafc2c` | `tmp/Zf-Fenestra-plugins-filmsim-hdf-20270101` |
 
 ## 未完成 / 边界
@@ -47,7 +48,7 @@ GitHub 更新已于用户 2027-01-02 明确授权后推送（见下方记录）�
 ## 下一步
 
 1. 已交付并实测确认；后续用户回报细项或改动时再更新。
-2. GitHub 更新记录：v3 最终推送见 `docs/02` 与交付记录（本次已获用户 2027-01-02 明确授权推送）。
+2. GitHub 已发布 v3：内容提交 `f8b2f1e`（2027-01-02 用户明确授权）；后续改动仍需用户单独允许才推送。
 
 ## 上机状态
 
