@@ -1,0 +1,31 @@
+ok   sha256 empty
+ok   sha256 abc
+ok   chip id ok
+ok   chip id mismatch rejected
+ok   hold piece original check
+ok   hold words sane
+ok   hold piece zeroed
+ok   non-hold bytes preserved
+ok   hold ours recognized
+ok   hold out-of-range rejected
+ok   drift original check
+ok   drift ours values
+ok   drift ours check
+ok   drift unknown rejected
+ok   centre own
+ok   centre ours
+ok   centre unknown rejected
+ok   first report only seeds prev
+ok   img_x accumulation
+ok   dot_x from img_x
+ok   max_x tracked
+ok   dot clamped
+ok   scene command count
+ok   scene starts with transparent clear
+ok   scene ring first
+ok   small cap rejected
+ok   record length
+ok   record magic
+ok   record fields present
+ok   record small buffer rejected
+ALL PASS

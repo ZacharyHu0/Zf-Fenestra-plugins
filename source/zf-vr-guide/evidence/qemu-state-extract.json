@@ -1,0 +1,132 @@
+{
+  "module_base": "0x8c000",
+  "state": {
+    "g_active": 0,
+    "g_patches_on": 0,
+    "g_nor_ready": 1,
+    "g_scene_ready": 1,
+    "g_cfg_loaded": 1,
+    "g_have_orig": 0,
+    "g_af_applied": 0,
+    "g_slow_touched": 0,
+    "g_slow_applied": 0,
+    "g_hold_applied": 0,
+    "g_cfg_on": 0,
+    "g_cfg_ps": 1,
+    "g_cfg_sport": 1,
+    "g_cfg_slow": 1,
+    "g_nor_session": 0,
+    "g_vr_answers": 0,
+    "g_vr_code": 0,
+    "g_vr_status": 4294967295,
+    "g_ps_setting": 0,
+    "g_scene_shown": 0,
+    "g_ui_dirty": 0,
+    "g_sport_norm": 1,
+    "g_ps_on": 0,
+    "g_gain": 0,
+    "g_msg": "Stabiliser not ready - try again"
+  },
+  "patch_site_snapshots": [
+    {
+      "name": "p0enq",
+      "va": "0x40e82d64",
+      "bytes": 16,
+      "snapshot_file": "p0enq.bin",
+      "snapshot_hex": "fa0f1bf8f96301a9f75b02a9f55303a9",
+      "expected_stock_hex": "fa0f1bf8f96301a9f75b02a9f55303a9",
+      "match_stock": true
+    },
+    {
+      "name": "p1smp",
+      "va": "0x40e81c44",
+      "bytes": 16,
+      "snapshot_file": "p1smp.bin",
+      "snapshot_hex": "083780d21038c0794879a0f20b28c079",
+      "expected_stock_hex": "083780d21038c0794879a0f20b28c079",
+      "match_stock": true
+    },
+    {
+      "name": "p2blank",
+      "va": "0x402dcfc0",
+      "bytes": 16,
+      "snapshot_file": "p2blank.bin",
+      "snapshot_hex": "f553bea9f37b01a9145189d2145fa0f2",
+      "expected_stock_hex": "f553bea9f37b01a9145189d2145fa0f2",
+      "match_stock": true
+    },
+    {
+      "name": "p3stop",
+      "va": "0x402b2be0",
+      "bytes": 16,
+      "snapshot_file": "p3stop.bin",
+      "snapshot_hex": "c102003721031837c103203761040837",
+      "expected_stock_hex": "c102003721031837c103203761040837",
+      "match_stock": true
+    },
+    {
+      "name": "p4begin",
+      "va": "0x402b2ab0",
+      "bytes": 16,
+      "snapshot_file": "p4begin.bin",
+      "snapshot_hex": "e10200374103183701042037c1040837",
+      "expected_stock_hex": "e10200374103183701042037c1040837",
+      "match_stock": true
+    },
+    {
+      "name": "p5acca",
+      "va": "0x40e82fa0",
+      "bytes": 4,
+      "snapshot_file": "p5acca.bin",
+      "snapshot_hex": "5f0b0071",
+      "expected_stock_hex": "5f0b0071",
+      "match_stock": true
+    },
+    {
+      "name": "p6accb",
+      "va": "0x40e83000",
+      "bytes": 4,
+      "snapshot_file": "p6accb.bin",
+      "snapshot_hex": "5f0b0071",
+      "expected_stock_hex": "5f0b0071",
+      "match_stock": true
+    },
+    {
+      "name": "p7psl",
+      "va": "0x40e85aa4",
+      "bytes": 4,
+      "snapshot_file": "p7psl.bin",
+      "snapshot_hex": "21010054",
+      "expected_stock_hex": "21010054",
+      "match_stock": true
+    },
+    {
+      "name": "p8psf",
+      "va": "0x40e8733c",
+      "bytes": 4,
+      "snapshot_file": "p8psf.bin",
+      "snapshot_hex": "ea031b32",
+      "expected_stock_hex": "ea031b32",
+      "match_stock": true
+    },
+    {
+      "name": "reqfn",
+      "va": "0x40e7f8b0",
+      "bytes": 64,
+      "snapshot_file": "reqfn.bin",
+      "snapshot_hex": "e90300aae80301aa0b3e9e522a0140795f010b6bad0100540b3e9e124b010b0b7f150071280200540a408dd26a56a0f24a01c0f20a00e0f24a796bf840011fd6",
+      "expected_stock_hex": "e90300aae80301aa0b3e9e522a0140795f010b6bad0100540b3e9e124b010b0b7f150071280200540a408dd26a56a0f24a01c0f20a00e0f24a796bf840011fd6",
+      "match_stock": true
+    }
+  ],
+  "ui_strings_in_heap": {
+    "VR Guide v1.0": "0x87ae0",
+    "Zf C3.01 handheld guide": "0x87b60",
+    "Guide (box+dot+VR hold): Off": "0x87d80",
+    "Steady pixel shift: On": "0x88020",
+    "Sport exposure as Normal: On": "0x882c0",
+    "Slow drift filter: On": "0x88560",
+    "Save last burst record": "0x88800",
+    "Stabiliser not ready - try again": "0x86c30"
+  }
+}

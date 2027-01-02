@@ -1,0 +1,212 @@
+{
+  "schema": "zf-vr-guide-qemu-smoke/v1",
+  "date": "2027-01-02",
+  "wlm": {
+    "path": "card/FENESTRA/zf-vr-guide.wlm",
+    "bytes": 24196,
+    "sha256": "6914d6de2f51dbb5816d2163d426cd5357a613c7aa8a09c65fe8ffb6e1a91c3a"
+  },
+  "config": {
+    "GUIDE.CFG": "1111\r\n",
+    "note": "guide=1 auto-apply attempt at startup; ps=1 sport=1 slow=1"
+  },
+  "qemu_run": {
+    "status": "executed_not_gui_qualified",
+    "returncode": 0,
+    "wall_seconds": 90.15349977696314,
+    "camera_operations": 0,
+    "network_uploads": 0,
+    "qmp_status": {
+      "return": {
+        "status": "paused",
+        "running": false
+      }
+    }
+  },
+  "inputs": {
+    "qemu": {
+      "bytes": 120955000,
+      "sha256": "3cd52d0e2a75d357eeff9f89e0351be87b882a1a590560c0a2eed14fdc8b5d54"
+    },
+    "eg": {
+      "bytes": 79144343,
+      "sha256": "f3e4f793cc78773a612d3a097be7c3b4a2171db9418ee8464c23cb966aaf6980"
+    },
+    "loader": {
+      "bytes": 1441792,
+      "sha256": "e32200ad98236a857e69b72a62c097b3e65894f4a36801a66c843b038b13decc"
+    },
+    "snor_user": {
+      "bytes": 40370176,
+      "sha256": "b00d95552470a5130710caa70b82a3c237cee226a5cebea011d76b5a68ee4ed3"
+    },
+    "li": {
+      "bytes": 27254786,
+      "sha256": "71e098bf2decb893505fec55d97b042c0b064a31a42a270fed645ca5dd0b112e"
+    },
+    "mcu": {
+      "bytes": 524288,
+      "sha256": "3211aabab930bb63baca1faecb6a4e9ff5d569f306f064c6a9c0e4865044bb74"
+    },
+    "sd_template": {
+      "bytes": 4294967296,
+      "sha256": "5ec19486b996fc7dea1854f65b65dfa1b0858dccc2b30bcbd9b11ff8f67eb459"
+    },
+    "microsd_template": {
+      "bytes": 4294967296,
+      "sha256": "5ec19486b996fc7dea1854f65b65dfa1b0858dccc2b30bcbd9b11ff8f67eb459"
+    },
+    "qemu_img": {
+      "bytes": 10817280,
+      "sha256": "b02903a16af1cb8514d6bebe5b53b4e1fae49872a4297ab67cede0da075ecf89"
+    },
+    "candidate_receipt": {
+      "bytes": 339,
+      "sha256": "f3107835570638d6a55263fd6517df801e3a7a67646ced2f8b28ab139bb10292"
+    }
+  },
+  "card_raw_sha256": "5ec19486b996fc7dea1854f65b65dfa1b0858dccc2b30bcbd9b11ff8f67eb459",
+  "module_base_in_heap2m": "0x8c000",
+  "state": {
+    "g_active": 0,
+    "g_patches_on": 0,
+    "g_nor_ready": 1,
+    "g_scene_ready": 1,
+    "g_cfg_loaded": 1,
+    "g_have_orig": 0,
+    "g_af_applied": 0,
+    "g_slow_touched": 0,
+    "g_slow_applied": 0,
+    "g_hold_applied": 0,
+    "g_cfg_on": 0,
+    "g_cfg_ps": 1,
+    "g_cfg_sport": 1,
+    "g_cfg_slow": 1,
+    "g_nor_session": 0,
+    "g_vr_answers": 0,
+    "g_vr_code": 0,
+    "g_vr_status": 4294967295,
+    "g_ps_setting": 0,
+    "g_scene_shown": 0,
+    "g_ui_dirty": 0,
+    "g_sport_norm": 1,
+    "g_ps_on": 0,
+    "g_gain": 0,
+    "g_msg": "Stabiliser not ready - try again"
+  },
+  "patch_site_snapshots": [
+    {
+      "name": "p0enq",
+      "va": "0x40e82d64",
+      "bytes": 16,
+      "snapshot_file": "p0enq.bin",
+      "snapshot_hex": "fa0f1bf8f96301a9f75b02a9f55303a9",
+      "expected_stock_hex": "fa0f1bf8f96301a9f75b02a9f55303a9",
+      "match_stock": true
+    },
+    {
+      "name": "p1smp",
+      "va": "0x40e81c44",
+      "bytes": 16,
+      "snapshot_file": "p1smp.bin",
+      "snapshot_hex": "083780d21038c0794879a0f20b28c079",
+      "expected_stock_hex": "083780d21038c0794879a0f20b28c079",
+      "match_stock": true
+    },
+    {
+      "name": "p2blank",
+      "va": "0x402dcfc0",
+      "bytes": 16,
+      "snapshot_file": "p2blank.bin",
+      "snapshot_hex": "f553bea9f37b01a9145189d2145fa0f2",
+      "expected_stock_hex": "f553bea9f37b01a9145189d2145fa0f2",
+      "match_stock": true
+    },
+    {
+      "name": "p3stop",
+      "va": "0x402b2be0",
+      "bytes": 16,
+      "snapshot_file": "p3stop.bin",
+      "snapshot_hex": "c102003721031837c103203761040837",
+      "expected_stock_hex": "c102003721031837c103203761040837",
+      "match_stock": true
+    },
+    {
+      "name": "p4begin",
+      "va": "0x402b2ab0",
+      "bytes": 16,
+      "snapshot_file": "p4begin.bin",
+      "snapshot_hex": "e10200374103183701042037c1040837",
+      "expected_stock_hex": "e10200374103183701042037c1040837",
+      "match_stock": true
+    },
+    {
+      "name": "p5acca",
+      "va": "0x40e82fa0",
+      "bytes": 4,
+      "snapshot_file": "p5acca.bin",
+      "snapshot_hex": "5f0b0071",
+      "expected_stock_hex": "5f0b0071",
+      "match_stock": true
+    },
+    {
+      "name": "p6accb",
+      "va": "0x40e83000",
+      "bytes": 4,
+      "snapshot_file": "p6accb.bin",
+      "snapshot_hex": "5f0b0071",
+      "expected_stock_hex": "5f0b0071",
+      "match_stock": true
+    },
+    {
+      "name": "p7psl",
+      "va": "0x40e85aa4",
+      "bytes": 4,
+      "snapshot_file": "p7psl.bin",
+      "snapshot_hex": "21010054",
+      "expected_stock_hex": "21010054",
+      "match_stock": true
+    },
+    {
+      "name": "p8psf",
+      "va": "0x40e8733c",
+      "bytes": 4,
+      "snapshot_file": "p8psf.bin",
+      "snapshot_hex": "ea031b32",
+      "expected_stock_hex": "ea031b32",
+      "match_stock": true
+    },
+    {
+      "name": "reqfn",
+      "va": "0x40e7f8b0",
+      "bytes": 64,
+      "snapshot_file": "reqfn.bin",
+      "snapshot_hex": "e90300aae80301aa0b3e9e522a0140795f010b6bad0100540b3e9e124b010b0b7f150071280200540a408dd26a56a0f24a01c0f20a00e0f24a796bf840011fd6",
+      "expected_stock_hex": "e90300aae80301aa0b3e9e522a0140795f010b6bad0100540b3e9e124b010b0b7f150071280200540a408dd26a56a0f24a01c0f20a00e0f24a796bf840011fd6",
+      "match_stock": true
+    }
+  ],
+  "ui_strings_in_heap": {
+    "VR Guide v1.0": "0x87ae0",
+    "Zf C3.01 handheld guide": "0x87b60",
+    "Guide (box+dot+VR hold): Off": "0x87d80",
+    "Steady pixel shift: On": "0x88020",
+    "Sport exposure as Normal: On": "0x882c0",
+    "Slow drift filter: On": "0x88560",
+    "Save last burst record": "0x88800",
+    "Stabiliser not ready - try again": "0x86c30"
+  },
+  "observations": {
+    "patch_site_physical_snapshots_equal_stock_bytes": true,
+    "preimages_and_nor_redirect_commit_reached": true,
+    "failure_branch_ran": true,
+    "qemu_has_no_vr_task": true,
+    "restore_proven_by_return_code_chain": true
+  },
+  "limits": [
+    "QEMU has no VR task/report stream; chip request 0x40e7f8b0 returned 0 (not taken) for 1 s -> -31; chip read/write success path not exercised.",
+    "Hook handlers (enq/smp/blank/stop/begin) were not invoked (no VR reports/exposure commands/blank requests in this run).",
+    "Scene overlay draw, long-exposure blank suppression and pixel-shift monitor handling are not verified by QEMU; device verification required.",
+    "QMP pmemsave reads guest physical memory; FX_NOR_REDIRECT_CODE XIP spans are served via MMU 4 KiB shadow pages (image-in-dram=off in this run), so physical bytes staying stock does NOT by itself prove the overlay was restored. Restoration is established by the return-code path (g_msg is the -31 text, not 'Code restore failed - restart camera', and g_nor_session=0); the physical snapshot only shows the backing image was not written."
+  ]
+}

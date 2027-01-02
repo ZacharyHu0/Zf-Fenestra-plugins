@@ -1,0 +1,14 @@
+zf-vr-guide v1.0.0 (2027-01-02) [DRAFT - NOT DEVICE TESTED]
+plugin_id: zf-vr-guide
+dist_path: dist/zf-vr-guide/zf-vr-guide.wlm
+doc_path: doc/zf-vr-guide/README.md
+source_path: source/zf-vr-guide
+card_path_on_camera: A:\FENESTRA\zf-vr-guide.wlm   # exFAT required; 11-char stem > FAT32 8-char rule
+wlm_bytes: 24196
+wlm_sha256: 6914d6de2f51dbb5816d2163d426cd5357a613c7aa8a09c65fe8ffb6e1a91c3a
+page_title: VR Guide v1.0
+target: Fenestra v1.0.0-zf-c301 / Nikon Zf C3.01 (module identity 6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08)
+fenestra_ref: tag v1.0.0-zf-c301 commit be60ed0cbd80f2053021be73543f084c648e437e
+status: DRAFT / NOT DEVICE TESTED (CANDIDATE); offline verify PASS (35/35) + host tests 30/30 ALL PASS + QEMU smoke rc=0 (module load, 9-span commit reached by return-code path, VR request -31 failure branch, RESTORE OK by return-code path; physical snapshots equal stock bytes only show backing image not written under XIP shadow pages)
+source_feature: Make-Z63-Great-Again/Z-Firmware-Analysis PR #12 / z6iii-handheld-guide build 26 (Fenestra camera.stabilizer.guide)
+license: CC-BY-NC-SA-4.0 + Fenestra commercial photography exception (see source/zf-vr-guide/LICENSE, EXCEPTIONS.md)

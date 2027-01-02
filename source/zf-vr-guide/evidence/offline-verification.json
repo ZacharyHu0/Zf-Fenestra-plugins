@@ -1,0 +1,185 @@
+{
+  "schema": "zf-vr-guide-offline/v1",
+  "build": "dist/zf-vr-guide (offline build output; local host path removed)",
+  "checks": [
+    {
+      "name": "wlm_exists",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "receipt_sha_matches",
+      "ok": true,
+      "detail": "6914d6de2f51dbb5816d2163d426cd5357a613c7aa8a09c65fe8ffb6e1a91c3a"
+    },
+    {
+      "name": "module_id",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "card_filename",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "target",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "native_entry_abi",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "resident",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no_simd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "optional_zero",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x40e82d64",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x40e81c44",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x402dcfc0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x402b2be0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x402b2ab0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x40e82fa0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x40e83000",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x40e85aa4",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x40e8733c",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x40e7f8b0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x0a03ca0c70",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source_addr_0x15484000",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no_fp_simd_instructions",
+      "ok": true,
+      "detail": "matches=0"
+    },
+    {
+      "name": "symbol_vrg_gate_enq",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_gate_smp",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_gate_blank",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_gate_stop",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_gate_begin",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_stock_stop",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_h_enq",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_h_smp",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_h_blank",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_h_stop",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "symbol_vrg_h_begin",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no_simd_regs_in_handlers",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no_undefined_symbols",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": true,
+  "disassembly_bytes": 242286,
+  "wlm_sha256": "6914d6de2f51dbb5816d2163d426cd5357a613c7aa8a09c65fe8ffb6e1a91c3a",
+  "wlm_bytes": 24196
+}
