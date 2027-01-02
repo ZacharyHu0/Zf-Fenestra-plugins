@@ -12,6 +12,8 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 
 > **卡格式提示**：卡必须是 **exFAT**——QEMU 只验证过 exFAT 路径；许多插件名称超过 Fenestra v1.0 的 FAT32 ≤8 字符短名规则（如 `zf-mf-conf.wlm`、`zf-batt-num.wlm` 等，FAT32 下长名会被 SFN 改写成带 `~` 的名字并被跳过）。
 
+> **Draft PR 声明例外（待维护者定夺）**：本草稿 PR 包含 `dist/zf-mods-suite/` 下的 `.zfp`（`ZFP1`）与 `zfm_afm.bin`（`AFM2`）差分载荷（来源 `QHXWL/zf-mods`）。**不包含**任何尼康原始固件（`eg*.bin`）、Fenestra 核心运行时（`BOOT.BIN`/`BOOTPKG.BIN`/`P_6891ED.BIN`）或密钥。
+
 ## 插件列表
 
 | 插件 | 版本 | 功能 | 成品（dist） | 文档（doc） | 源码（source） | 状态 |
@@ -24,6 +26,8 @@ Nikon **Zf (C3.01)** 的 [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/
 | `zf-ai-af` | v13（2027-01-01；native v4） | AI AF Strategy v1（SubjectPolicy commit + Hook B1；`Sync AI AF to AF Box` 持久化开关默认 Off、重启保留） | [`zf-ai-af.wlm`](dist/zf-ai-af/zf-ai-af.wlm) | [README](doc/zf-ai-af/README.md) · [RUNBOOK](doc/zf-ai-af/RUNBOOK.md) · [报告](doc/zf-ai-af/01-port-report.md) | [source](source/zf-ai-af/README.md) | **2027-01-01 用户真机确认 v13** |
 | `zf-shutter-count` | v3（2027-01-01；native v4） | 机内实时快门次数显示（WonderLantern 插件页标题 `zf shutter count`：Total 总快门数 / Mechanical 机械快门数 / Electronic = Total − Mechanical；数据取相机 CaptureData 0x4805/0x4804，与照片 EXIF 0x00A7/0x0037 同源；卡文件 `zf-shutter-count.wlm`，列表条目 `zf-shutter-count`） | [`zf-shutter-count.wlm`](dist/zf-shutter-count/zf-shutter-count.wlm) | [README](doc/zf-shutter-count/README.md) · [RUNBOOK](doc/zf-shutter-count/RUNBOOK.md) · [报告](doc/zf-shutter-count/01-port-report.md) | [source](source/zf-shutter-count/README.md) | **真机实测可用（2027-01-01 用户回报）** |
 | `zf-focal-length` | v1（2027-01-01；native v4） | Live focal length 实时焦距显示（取景变焦/焦距指示位置显示当前焦距；`>=1000 mm` 取整毫米；无触点镜头显示已登记焦段；WonderLantern 插件页标题 `focal length display`，**Focal length display** 开关默认 On、State/Diag 诊断行；选择存卡上 `zf-focal-pref0/1.bin`；需 exFAT 卡） | [`zf-focal-length.wlm`](dist/zf-focal-length/zf-focal-length.wlm) | [README](doc/zf-focal-length/README.md) · [RUNBOOK](doc/zf-focal-length/RUNBOOK.md) · [报告](doc/zf-focal-length/01-port-report.md) · [设计/验证](doc/zf-focal-length/02-design-and-verification.md) | [source](source/zf-focal-length/README.md) | **已实测可用**（2027-01-01 用户回报：变焦、定焦都可用；无触点镜头显示为设定的焦段） |
+
+| `zf-mods-suite` (Draft) | v2-AFM2（2027-01-02；native v4） | `QHXWL/zf-mods` 模块化迁移套装（`zfbridge`/`zfm_ctl`/`zfm_af`/`zfm_sht`/`zfm_snd`/`zfm_vid`/`zfm_aiaf`/双引擎 `zf-ai-af`/`zfm_afm` `AFM2`）；与本仓库现有插件 0 重复 | [`dist/zf-mods-suite/`](dist/zf-mods-suite/VERSION.txt) | [README](doc/zf-mods-suite/README.md) · [RUNBOOK](doc/zf-mods-suite/RUNBOOK.md) · [报告](doc/zf-mods-suite/01-port-report.md) | [source](source/zf-mods-suite/README.md) | **Draft — QEMU 三启动全通过（0 故障，39/39 AFM2 DRAM）** |
 
 **成品文件详情**（大小、SHA-256 也记录在各 `dist/<plugin>/VERSION.txt` 与 `SHA256SUMS.txt`）：
 - `zf-focal-length`：`dist/zf-focal-length/zf-focal-length.wlm`（9,252 B，SHA-256 `c11b86bf6b68f92d6280cd1327035eab26c1063934dd009dcef1b7684bbd1c93`；native v4；3 站点经 `camera.nor.redirect/v1` 原子批改跳映射页 0x48300000；已实测可用 2027-01-01）

@@ -1,0 +1,238 @@
+{
+  "boot1": {
+    "frames_settled": 562,
+    "lv_120_elapsed_s": 7.6,
+    "ctrl": {
+      "phase": 4,
+      "gate": "0x2a",
+      "stage": 8,
+      "res": "0x0"
+    },
+    "boot_settled": 1,
+    "startup": {
+      "phase": 4,
+      "abnormal": 0,
+      "owned": 0,
+      "error": "0x0"
+    },
+    "mods_running": 14,
+    "modules_count": 15,
+    "mods_fault": 0,
+    "module_ids": [
+      "zfbridge",
+      "zfm_ctl",
+      "zfm_af",
+      "zfm_sht",
+      "zfm_snd",
+      "zfm_vid",
+      "zfm_aiaf",
+      "zf-ai-af",
+      "dxfx",
+      "zf-batt-num",
+      "zf-focal-length",
+      null,
+      "zf-shutter-count",
+      "zfm_afm",
+      "zflut"
+    ],
+    "load_timing": {
+      "mods_enum": 15,
+      "mods_acc": 15,
+      "single_open_hits": 15,
+      "early_mods": 15,
+      "deferred_mods": 0,
+      "cache_hit": 1,
+      "hw_crc32_used": 1,
+      "single_read_hits": 15,
+      "blind_opens_skipped": 1,
+      "reserved": 0
+    },
+    "load_timing_ms": {
+      "discover": 9.061,
+      "preflight": 2.406,
+      "io": 237.82,
+      "start": 4734.725,
+      "wait": 69.585,
+      "port_read": 5.479,
+      "port_install": 116.886,
+      "dir_scan": 6.973,
+      "startup_inspect": 17.982,
+      "startup_arm": 228.995,
+      "cache_load": 0.0,
+      "nvm_latch": 421.056,
+      "text_bank": 0.651,
+      "early_load": 5231.57,
+      "deferred_load": 0.0,
+      "cache_save": 0.0
+    },
+    "afm_dram": {
+      "verified": 39,
+      "total": 39,
+      "bad": []
+    },
+    "zflut": {
+      "magic": "0x5a465354",
+      "plugin_ready": 1
+    },
+    "serial_exceptions": 0,
+    "hooks_clean": 13,
+    "hooks_total": 13
+  },
+  "boot2": {
+    "frames_settled": 566,
+    "lv_120_elapsed_s": 7.56,
+    "ctrl": {
+      "phase": 4,
+      "gate": "0x2a",
+      "stage": 8,
+      "res": "0x0"
+    },
+    "boot_settled": 1,
+    "startup": {
+      "phase": 4,
+      "abnormal": 0,
+      "owned": 0,
+      "error": "0x0"
+    },
+    "mods_running": 14,
+    "modules_count": 15,
+    "mods_fault": 0,
+    "module_ids": [
+      "zfbridge",
+      "zfm_ctl",
+      "zfm_af",
+      "zfm_sht",
+      "zfm_snd",
+      "zfm_vid",
+      "zfm_aiaf",
+      "zf-ai-af",
+      "dxfx",
+      "zf-batt-num",
+      "zf-focal-length",
+      null,
+      "zf-shutter-count",
+      "zfm_afm",
+      "zflut"
+    ],
+    "load_timing": {
+      "mods_enum": 15,
+      "mods_acc": 15,
+      "single_open_hits": 15,
+      "early_mods": 15,
+      "deferred_mods": 0,
+      "cache_hit": 1,
+      "hw_crc32_used": 1,
+      "single_read_hits": 15,
+      "blind_opens_skipped": 1,
+      "reserved": 0
+    },
+    "load_timing_ms": {
+      "discover": 78.171,
+      "preflight": 2.204,
+      "io": 301.04,
+      "start": 4336.779,
+      "wait": 131.55,
+      "port_read": 5.445,
+      "port_install": 88.029,
+      "dir_scan": 119.3,
+      "startup_inspect": 31.96,
+      "startup_arm": 287.072,
+      "cache_load": 0.0,
+      "nvm_latch": 50.802,
+      "text_bank": 10.338,
+      "early_load": 4524.087,
+      "deferred_load": 0.0,
+      "cache_save": 0.0
+    },
+    "afm_dram": {
+      "verified": 39,
+      "total": 39,
+      "bad": []
+    },
+    "zflut": {
+      "magic": "0x5a465354",
+      "plugin_ready": 1
+    },
+    "serial_exceptions": 0,
+    "hooks_clean": 13,
+    "hooks_total": 13
+  },
+  "boot3": {
+    "frames_settled": 487,
+    "lv_120_elapsed_s": 7.51,
+    "ctrl": {
+      "phase": 4,
+      "gate": "0x2a",
+      "stage": 8,
+      "res": "0x0"
+    },
+    "boot_settled": 1,
+    "startup": {
+      "phase": 4,
+      "abnormal": 0,
+      "owned": 0,
+      "error": "0x0"
+    },
+    "mods_running": 13,
+    "modules_count": 14,
+    "mods_fault": 0,
+    "module_ids": [
+      "zfbridge",
+      "zfm_ctl",
+      "zfm_af",
+      "zfm_sht",
+      "zfm_snd",
+      "zfm_vid",
+      "zfm_aiaf",
+      "zf-ai-af",
+      "zf-batt-num",
+      "zf-focal-length",
+      null,
+      "zf-shutter-count",
+      "zfm_afm",
+      "zflut"
+    ],
+    "load_timing": {
+      "mods_enum": 14,
+      "mods_acc": 14,
+      "single_open_hits": 14,
+      "early_mods": 14,
+      "deferred_mods": 0,
+      "cache_hit": 1,
+      "hw_crc32_used": 1,
+      "single_read_hits": 14,
+      "blind_opens_skipped": 1,
+      "reserved": 0
+    },
+    "load_timing_ms": {
+      "discover": 4.643,
+      "preflight": 1.093,
+      "io": 235.356,
+      "start": 4265.871,
+      "wait": 42.841,
+      "port_read": 2.381,
+      "port_install": 18.37,
+      "dir_scan": 3.753,
+      "startup_inspect": 2.046,
+      "startup_arm": 242.409,
+      "cache_load": 0.0,
+      "nvm_latch": 317.517,
+      "text_bank": 0.564,
+      "early_load": 4629.674,
+      "deferred_load": 0.0,
+      "cache_save": 0.0
+    },
+    "afm_dram": {
+      "verified": 39,
+      "total": 39,
+      "bad": []
+    },
+    "zflut": {
+      "magic": "0x5a465354",
+      "plugin_ready": 1
+    },
+    "serial_exceptions": 0,
+    "hooks_clean": 13,
+    "hooks_total": 13
+  }
+}
