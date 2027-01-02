@@ -1,63 +1,77 @@
 {
   "plugin": "zf-focal-length",
   "date": "2027-01-02",
-  "wlm_bytes": 9952,
-  "wlm_sha256": "8c1c8b7edd4123fdcdfbf207710e3fc3b3348108dc7d512db27071e4f132834a",
-  "template_bytes": 992,
-  "template_sha256": "a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98",
-  "feature": "Hide on prime lens (default On) with persisted choice (pref v2)",
+  "build": {
+    "wlm_bytes": 9752,
+    "wlm_sha256": "c0152d5e6bc2fef6d7b99b31209b0485ce99d64552d5232fd43fa7b5ff552b2e",
+    "template_bytes": 992,
+    "template_sha256": "a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98",
+    "verify_checks": 37,
+    "verify_passed": true
+  },
+  "feature": "Hide on prime lens (default On) persisted in pref v2; State row Pass-through / Active / Active (hide on prime); Diag ends Lp/Lz/L-",
   "stock_evidence": {
-    "lens_name_formatter": "FUN_4103b2b4: loads field 0x1e5 then 7 ids from blob 0xa02b2b8f0 = [0x1e5,0x1fb,0x1fc,0x1e3,0x1e7,0x1e6,0x1f9,0x1ff]; compares table[field 0x1fb] vs table[field 0x1fc] to choose \"%gmm\" vs \"%g-%gmm\" (strings at 0xa02b2b3dd / 0xa02b2b3da)",
-    "field_getter": "0x41067d10(id) -> 0x410687e0: table 0xa02b2e248 + id*0x28, ids 0x1f7/0x1fb/0x1fc map to buffer 4 offsets 0x10/0x14/0x15; requires mode [0xa04706b44]==1; buffer 4 base = 0xa046fc540 + 0x3f74 + ([0xa046f8500]&1)*0x104 = 0xa047004b4 + flag*0x104",
-    "direct_read_used_in_cave": "8-bit loads at buf[0x14] (min) and buf[0x15] (max); class 0 unknown (mode!=1 or either byte 0), 1 zoom (min!=max), 2 prime (min==max!=0); hide when class==2 and State.hide_prime!=0 (stage 7)"
+    "lens_name_formatter": "FUN_4103b2b4: loads field 0x1e5 then 7 ids from blob 0xa02b2b8f0 = [0x1e5,0x1fb,0x1fc,0x1e3,0x1e7,0x1e6,0x1f9,0x1ff]; compares table[0x1fb] vs table[0x1fc] to choose %gmm (0xa02b2b3dd) vs %g-%gmm (0xa02b2b3da)",
+    "field_getter": "0x41067d10(id) -> 0x410687e0: table 0xa02b2e248 + id*0x28; ids 0x1f7/0x1fb/0x1fc -> buffer 4 offsets 0x10/0x14/0x15 (fn 0x410689ec arg 0x27 = single byte); requires mode [0xa04706b44]==1; buffer 4 base = 0xa046fc540+0x3f74+([0xa046f8500]&1)*0x104 = 0xa047004b4 + flag*0x104",
+    "cave_direct_read": "mode==1 -> min=buf[0x14], max=buf[0x15]; class 0 unknown (mode!=1 or byte 0), 1 zoom (min!=max), 2 prime (min==max!=0); hide when class==2 && hide_prime!=0 -> helper returns 0, stage 7"
   },
   "qemu_model_limitation": {
-    "source": "zf-qemu hw/arm/nikon-z63.c nikon-zf machine init forces lens.zf_profile={true,50,100}; hw/arm/nikon-zf-lens-profile.h zf_lens_profile_reply writes payload[20]=payload[24]=payload[25]=code(focal)",
-    "consequence": "every 0x2870 reply has equal shortest/longest codes (80/80 = 50mm), so the natural synthetic lens is classified prime; periodic 0x2870 polls (e.g. run-hp5-zoompatch/qemu.log #192/#197) rewrite the parsed buffer within <1s, so direct memory patches in run-hp4/hp5 were overwritten (negative results kept)",
-    "zoom_branch_method": "run-hp6-zoombp: GDB breakpoint at cave 0x48300318 (min/max byte loads); on each of 4 hits set w11=24, w12=183 (QEMU default zoom codes 10-1000mm) and skip both loads (PC=0x48300320); previous 3 calls then classified lens as zoom (class 1, min 24, max 183)"
+    "source": "zf-qemu hw/arm/nikon-z63.c nikon-zf init forces lens.zf_profile={true,50,100}; hw/arm/nikon-zf-lens-profile.h zf_lens_profile_reply writes payload[20]=payload[24]=payload[25]=code(focal)",
+    "consequence": "every 0x2870 reply has equal shortest/longest codes (80/80=50mm) -> natural synthetic lens is always classified prime; periodic 0x2870 polls rewrite the parsed buffer within <1s, so direct memory patches (run-hp4 single-slot, run-hp5 both-slots) were overwritten (negative results kept)",
+    "zoom_branch_method": "run-hp18-final-reboot-on-zoom: GDB breakpoint at cave 0x48300318 (min/max byte loads); on each of 4 hits set w11=24, w12=183 (model default zoom codes 10-1000mm) and set PC=0x48300320 to skip both loads; previous 3 calls classify as zoom (class 1, min 24, max 183) and display 50mm while hide_prime=1"
   },
-  "runs": {
-    "run-hp2-zoom": {
-      "note": "getter-based build (d8c11df8) with --no-lens-settings: getter returned 80/80; explained by forced zf_profile above",
+  "final_build_runs": {
+    "run-hp16-final-default": {
+      "note": "fresh card (no pref). page_default: both switches On, State \"Active (hide on prime)\", Diag P0 Lp. Focal length picker opens On; direct OK keeps On. Hide picker opens On; direct OK keeps On (State unchanged, P0, no pref written). up+OK -> Off: State \"Active\", Diag P1 Lp; 2x MENU -> live view 50mm",
       "state": {
         "magic": "0x464c5a46",
         "enabled": 1,
-        "last_signed": 0,
-        "a_calls": 0,
+        "last_signed": 500,
+        "a_calls": 1,
         "b_calls": 58,
-        "c_calls": 1,
-        "b_changes": 0,
-        "stage": 7,
-        "h_calls": 58,
+        "c_calls": 2,
+        "b_changes": 1,
+        "stage": 6,
+        "h_calls": 59,
         "err_stage": 0,
         "err_rc": 0,
         "progress": 18,
         "diag_attrs": "0xc",
         "diag_pa_lo": "0x17297000",
         "diag_pa_hi": "0xa",
-        "hide_prime": 1,
+        "hide_prime": 0,
         "lens_class": 2,
         "min_code": 80,
         "max_code": 80
-      }
+      },
+      "screens": [
+        "page_default.png",
+        "enabled_open.png",
+        "enabled_after.png",
+        "hide_open.png",
+        "hide_after_ok.png",
+        "hide_reopen.png",
+        "page_hide_off.png",
+        "lv_off.png"
+      ]
     },
-    "run-hp3-direct": {
-      "note": "direct-read build 8c1c8b7e, fresh card default (no prefs): prime 80/80, hide_prime default 1 -> hidden",
+    "run-hp17-final-reboot-off": {
+      "note": "reboot same card (FLG cleared): pref0 seq1 flags=1 restored hide_prime=0; page State \"Active\", Diag P1 Lp; toggle Hide back On (picker Off highlighted then down->On) -> P2; exit 2x MENU -> live view hidden; final hide_prime=1 stage7 last0",
       "state": {
         "magic": "0x464c5a46",
         "enabled": 1,
         "last_signed": 0,
-        "a_calls": 0,
-        "b_calls": 62,
-        "c_calls": 1,
-        "b_changes": 0,
+        "a_calls": 1,
+        "b_calls": 67,
+        "c_calls": 2,
+        "b_changes": 2,
         "stage": 7,
-        "h_calls": 62,
+        "h_calls": 68,
         "err_stage": 0,
         "err_rc": 0,
         "progress": 18,
         "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17297000",
+        "diag_pa_lo": "0x17252000",
         "diag_pa_hi": "0xa",
         "hide_prime": 1,
         "lens_class": 2,
@@ -65,88 +79,15 @@
         "max_code": 80
       },
       "screens": [
-        "screen.png"
+        "page_off.png",
+        "pick_open.png",
+        "pick_on.png",
+        "page_on.png",
+        "lv_on.png"
       ]
     },
-    "run-hp4-zoompatch": {
-      "note": "negative: direct buffer patch overwritten by periodic 0x2870 poll",
-      "zoom_patch": {
-        "thread": "p01.01",
-        "flag": 0,
-        "base": "0xa047004b4",
-        "before": "0000000000000000000000000000000050000000505000000000000000000000",
-        "ack": "OK",
-        "after": "000000000000000000000000000000005000000018b700000000000000000000",
-        "changed": true
-      },
-      "state": {
-        "magic": "0x464c5a46",
-        "enabled": 1,
-        "last_signed": 0,
-        "a_calls": 0,
-        "b_calls": 85,
-        "c_calls": 1,
-        "b_changes": 0,
-        "stage": 7,
-        "h_calls": 85,
-        "err_stage": 0,
-        "err_rc": 0,
-        "progress": 18,
-        "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17297000",
-        "diag_pa_hi": "0xa",
-        "hide_prime": 1,
-        "lens_class": 2,
-        "min_code": 80,
-        "max_code": 80
-      }
-    },
-    "run-hp5-zoompatch": {
-      "note": "negative: patching both ping-pong slots also overwritten within <1s",
-      "zoom_patch": {
-        "thread": "p01.01",
-        "flag": 1,
-        "slots": {
-          "0": {
-            "base": "0xa047004b4",
-            "ack": "OK",
-            "before": "0000000000000000000000000000000050000000505000000000000000000000",
-            "after": "000000000000000000000000000000005000000018b700000000000000000000",
-            "changed": true
-          },
-          "1": {
-            "base": "0xa047005b8",
-            "ack": "OK",
-            "before": "0000000000000000000000000000000050000000505000000000000000000000",
-            "after": "000000000000000000000000000000005000000018b700000000000000000000",
-            "changed": true
-          }
-        }
-      },
-      "state": {
-        "magic": "0x464c5a46",
-        "enabled": 1,
-        "last_signed": 0,
-        "a_calls": 0,
-        "b_calls": 62,
-        "c_calls": 1,
-        "b_changes": 0,
-        "stage": 7,
-        "h_calls": 62,
-        "err_stage": 0,
-        "err_rc": 0,
-        "progress": 18,
-        "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17297000",
-        "diag_pa_hi": "0xa",
-        "hide_prime": 1,
-        "lens_class": 2,
-        "min_code": 80,
-        "max_code": 80
-      }
-    },
-    "run-hp6-zoombp": {
-      "note": "breakpoint-injected zoom codes: class 1 min 24 max 183 -> displays 50mm even with hide_prime=1",
+    "run-hp18-final-reboot-on-zoom": {
+      "note": "reboot same card (FLG cleared): pref1 seq2 flags=3 restored hide_prime=1; page State \"Active (hide on prime)\", Diag P2 Lp; live view hidden; GDB breakpoint zoom injection -> class 1 min 24 max 183 stage 6 last 500 hide_prime=1, live view shows 50mm (final state class=1)",
       "zoom_bp": {
         "hits": [
           {
@@ -172,7 +113,7 @@
           "enabled": 1,
           "last_signed": 500,
           "a_calls": 1,
-          "b_calls": 62,
+          "b_calls": 60,
           "stage": 6,
           "hide_prime": 1,
           "lens_class": 1,
@@ -186,16 +127,16 @@
         "enabled": 1,
         "last_signed": 500,
         "a_calls": 1,
-        "b_calls": 62,
-        "c_calls": 2,
+        "b_calls": 60,
+        "c_calls": 3,
         "b_changes": 1,
         "stage": 6,
-        "h_calls": 63,
+        "h_calls": 61,
         "err_stage": 0,
         "err_rc": 0,
         "progress": 18,
         "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17297000",
+        "diag_pa_lo": "0x17252000",
         "diag_pa_hi": "0xa",
         "hide_prime": 1,
         "lens_class": 1,
@@ -203,153 +144,20 @@
         "max_code": 183
       },
       "screens": [
-        "zoombp.png",
-        "screen.png"
-      ]
-    },
-    "run-hp7-nav": {
-      "note": "plugin page default: both switches On, State On prime hidden",
-      "state": {
-        "magic": "0x464c5a46",
-        "enabled": 1,
-        "last_signed": 0,
-        "a_calls": 0,
-        "b_calls": 59,
-        "c_calls": 1,
-        "b_changes": 0,
-        "stage": 7,
-        "h_calls": 59,
-        "err_stage": 0,
-        "err_rc": 0,
-        "progress": 18,
-        "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17297000",
-        "diag_pa_hi": "0xa",
-        "hide_prime": 1,
-        "lens_class": 2,
-        "min_code": 80,
-        "max_code": 80
-      },
-      "screens": [
-        "page.png",
-        "list.png",
-        "m1.png"
-      ]
-    },
-    "run-hp9-hideoff": {
-      "note": "toggle Hide on prime lens On->Off: state hide_prime=0, stage 6, last 500; pref0 seq1 flags 1; exit 2 MENU -> live view shows 50mm",
-      "state": {
-        "magic": "0x464c5a46",
-        "enabled": 1,
-        "last_signed": 500,
-        "a_calls": 2,
-        "b_calls": 25,
-        "c_calls": 2,
-        "b_changes": 1,
-        "stage": 6,
-        "h_calls": 27,
-        "err_stage": 0,
-        "err_rc": 0,
-        "progress": 18,
-        "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17252000",
-        "diag_pa_hi": "0xa",
-        "hide_prime": 0,
-        "lens_class": 2,
-        "min_code": 80,
-        "max_code": 80
-      },
-      "screens": [
-        "hide_picker.png",
-        "hide_off_page.png",
-        "ex2.png",
-        "lv_off.png"
-      ]
-    },
-    "run-hp10-reboot-off": {
-      "note": "reboot same card (FLG cleared): hide_prime=0 restored from pref0; 50mm shown",
-      "state": {
-        "magic": "0x464c5a46",
-        "enabled": 1,
-        "last_signed": 500,
-        "a_calls": 1,
-        "b_calls": 47,
-        "c_calls": 1,
-        "b_changes": 1,
-        "stage": 6,
-        "h_calls": 48,
-        "err_stage": 0,
-        "err_rc": 0,
-        "progress": 18,
-        "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17252000",
-        "diag_pa_hi": "0xa",
-        "hide_prime": 0,
-        "lens_class": 2,
-        "min_code": 80,
-        "max_code": 80
-      },
-      "screens": [
-        "screen.png"
-      ]
-    },
-    "run-hp11-hideon": {
-      "note": "toggle Hide Off->On: state hide_prime=1 stage7 last0; pref1 seq2 flags 3; live view hides 50mm",
-      "state": {
-        "magic": "0x464c5a46",
-        "enabled": 1,
-        "last_signed": 0,
-        "a_calls": 1,
-        "b_calls": 59,
-        "c_calls": 2,
-        "b_changes": 2,
-        "stage": 7,
-        "h_calls": 60,
-        "err_stage": 0,
-        "err_rc": 0,
-        "progress": 18,
-        "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17252000",
-        "diag_pa_hi": "0xa",
-        "hide_prime": 1,
-        "lens_class": 2,
-        "min_code": 80,
-        "max_code": 80
-      },
-      "screens": [
-        "pick_open.png",
-        "pick_down.png",
-        "page_on.png",
-        "lv_on.png"
-      ]
-    },
-    "run-hp12-reboot-on": {
-      "note": "reboot same card (FLG cleared): hide_prime=1 restored from pref1; hidden",
-      "state": {
-        "magic": "0x464c5a46",
-        "enabled": 1,
-        "last_signed": 0,
-        "a_calls": 0,
-        "b_calls": 51,
-        "c_calls": 1,
-        "b_changes": 0,
-        "stage": 7,
-        "h_calls": 51,
-        "err_stage": 0,
-        "err_rc": 0,
-        "progress": 18,
-        "diag_attrs": "0xc",
-        "diag_pa_lo": "0x17252000",
-        "diag_pa_hi": "0xa",
-        "hide_prime": 1,
-        "lens_class": 2,
-        "min_code": 80,
-        "max_code": 80
-      },
-      "screens": [
-        "screen.png"
+        "page_on_reboot.png",
+        "lv_hidden.png",
+        "zoombp.png"
       ]
     }
+  },
+  "picker_default_check": {
+    "conclusion": "Switch picker opens with the current value highlighted; pressing OK without moving confirms the current value and does not flip it or write prefs",
+    "evidence": [
+      "run-hp16-final-default: enabled_open/enabled_after, hide_open/hide_after_ok (P0, state enabled=1 hide_prime=1 until explicit up+OK)",
+      "run-hp13-pickdefault (earlier v2 build): direct OK on both pickers kept enabled=1 hide_prime=1, no pref files",
+      "run-hp14-pickerdirect (earlier v2 build): fresh page down->OK opens Hide picker with On highlighted",
+      "note: run-hp9-hideoff/hide_picker.png showed Off highlighted in one older-build capture; not reproduced in hp13/hp14/hp16/hp17 paths; treated as non-representative"
+    ]
   },
   "pref_records_after_final_run": {
     "ZF-FOCAL-PREF0.BIN": "464c5046020000000100000001000000b3fa4541",
@@ -372,5 +180,10 @@
         "hide_prime": 1
       }
     }
+  },
+  "earlier_v2_builds_superseded": {
+    "d8c11df8": "first hide-prime build using BL 0x41067d10 (superseded by direct buffer read)",
+    "8c1c8b7e": "direct buffer read build with old State/Diag text (runs hp3..hp12; superseded by final text build c0152d5e)",
+    "e4ab345f": "State text first attempt with \"Active (hide on prime lens)\" truncated in UI (run hp15; superseded by \"Active (hide on prime)\")"
   }
 }

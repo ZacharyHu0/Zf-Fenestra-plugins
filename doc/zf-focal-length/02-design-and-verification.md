@@ -1,11 +1,11 @@
 # zf-focal-length 设计、Fenestra v1.0 特性利用与验证
 
 > 日期：2027-01-01（v1）；2027-01-02 追加 v2（§9）。与 [01-port-analysis.md](01-port-analysis.md) 配套：01 讲上游补丁是什么，本篇讲本插件怎么实现、为什么这样实现、验证到什么程度。
-> **版本状态**：v1（9,252 B，sha256 `c11b86bf…`）真机已确认基础显示；**v2（9,952 B，sha256 `8c1c8b7e…`）** 新增定焦默认隐藏开关与记忆，离线+QEMU 通过、真机待确认。
+> **版本状态**：v1（9,252 B，sha256 `c11b86bf…`）真机已确认基础显示；**v2（9,752 B，sha256 `c0152d5e…`）** 新增定焦默认隐藏开关与记忆，离线 37/37 + QEMU 通过、真机待确认。
 
 ## 1. 交付形态（一句话）
 
-单文件 **native v4 WLM** `A:\FENESTRA\zf-focal-length.wlm`（v1 9,252 B `c11b86bf…`；**v2 9,952 B `8c1c8b7e…`**），
+单文件 **native v4 WLM** `A:\FENESTRA\zf-focal-length.wlm`（v1 9,252 B `c11b86bf…`；**v2 9,752 B `c0152d5e…`**），
 Fenestra v1.0 Zf C3.01 原生 EL1 常驻模块；在 `Setup → WonderLantern → zf-focal-length` 页提供
 **Focal length display** 开关（默认 On）、**Hide on prime lens** 开关（v2，定焦隐藏，默认 On）、`State`、`Diag` 四行（+ Back）。不写固件、不写 Nikon NVM、不依赖外部 `.nor` 文件。
 
@@ -149,8 +149,8 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 
 ## 9. v2（2027-01-02）：定焦镜头默认隐藏开关 + 记忆
 
-> v2 构建：WLM 9,952 B，sha256 `8c1c8b7edd4123fdcdfbf207710e3fc3b3348108dc7d512db27071e4f132834a`；
-> 模板 992 B（0x3e0）sha256 `a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98`；
+> v2 最终构建：WLM **9,752 B**，sha256 `c0152d5e6bc2fef6d7b99b31209b0485ce99d64552d5232fd43fa7b5ff552b2e`；
+> 模板 992 B（0x3e0）sha256 `a9fe9451561bc6a5c73a199add5a8b00139ba60526f4649f4d56153578fe3e98`；离线校验 37/37 PASS；
 > 交付 `deliverables/zf-focal-length-c301-v2-20270102/`（及同名 zip）。v1 交付件保留不动。
 
 ### 9.1 需求与行为
@@ -158,13 +158,15 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 - 用户 2027-01-02：「加一个开关，在定焦镜头上关闭焦距显示功能」「在定焦镜头上默认关闭焦距显示功能。这个选择带记忆，冷热重启不丢失」。
 - 新开关 `Hide on prime lens`（FX_UI_SWITCH，id=3，默认 On = `FL_DEFAULT_HIDE_PRIME 1`）。页面五行：
   `Focal length display`(On) / `Hide on prime lens`(On) / `State` / `Diag` / `Back`。
-- State 文本：`On prime hidden`（stage 7 且 hide_prime=1）、`On <焦距> st6`、`On non-CPU`、`On -`、`Off`、`E<步>:<码>`。
+- State 文本：`Pass-through`（enabled=0，或 helper 未取得焦距：stage 0/1/2/3/5，或非 CPU stage 4 交回 stock 路径）、`Active`（stage 6，插件正在控制显示）、`Active (hide on prime)`（stage 7 且 hide_prime=1，正在隐藏定焦）；初始化失败仍显示 `E<步>:<码>`。
+  （完整 "Active (hide on prime lens)" 28 字符超出该 UI 文本宽度会截断为 "Active (hide on prime ..."，故后缀采用 22 字符的 "Active (hide on prime)"，开关行本身仍写 "Hide on prime lens"。）
 - helper（`cave.S` `fl_helper`，`HL_value` 段）：focal 读取与边界检查之后，直接读原厂已解析 0x2870 镜头缓冲区的
   最短/最长焦代码，写 State `lens_class`(0x40)/`min_code`(0x44)/`max_code`(0x48)：
   0=未知、1=变焦（min!=max）、2=定焦（min==max!=0 且 mode==1）。
   `class==2 && hide_prime!=0` → 返回 w10=0（不显示，stage=7）；否则返回焦距（stage=6）。
 - 不 BL 原厂 getter、不压栈：v2 中间版曾用两次 `BL 0x41067d10` + 64 B 栈帧；因 OSD 刷新路径上无必要调用原厂函数且要避开
   ABI/重入风险，最终版改为纯全局读（模板 992 B，< State 偏移 0x800；`verify.py` 检查 `no_bl_in_cave` 与 `prime_class_direct_buffer`）。
+- Diag 末尾为镜头类别 `Lp`（定焦）/ `Lz`（变焦）/ `L-`（未知）；不再显示 min/max 代码（原 32 字符超宽被截断），min/max 仍写入 State（0x44/0x48）供证据读取。
 - 不写 stock 全局；只写自己的 State。无法判定时（mode!=1、字段为 0、非 CPU 镜头）保持原显示行为，不会误隐藏。
 
 ### 9.2 原厂依据（静态反汇编，stock EG sha `6891edd2…`）
@@ -188,18 +190,18 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
 - 写：切换任一开关时写另一槽（seq+1），关闭后立即回读比对 sequence/flags；Diag 显示 `P<seq>`，失败 `PE<step>:<rc>`。
 - 记录在卡上（`A:\FENESTRA\zf-focal-pref0.bin` / `zf-focal-pref1.bin`），不依赖 Nikon NVM；正常关机/重启后从卡恢复。
 
-### 9.4 QEMU 验证（v2；收据 `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`）
+### 9.4 QEMU 验证（v2 最终构建 `c0152d5e`；收据 `evidence/qemu/hide-prime-verification.json`、`persist_card_receipt_v2.json`）
 
 | 运行 | 目的 | 结果 |
 | --- | --- | --- |
-| run-hp3-direct | 默认定焦（新卡无 pref） | `lens_mode=1`、buf +0x14/+0x15=0x50/0x50（80/80）；class=2、hide_prime=1、stage=7、last=0；截图无数字 |
+| run-hp16-final-default | 全新卡（无 pref）默认界面 + 选择器 + 切 Off | 页面两开关 On、`State Active (hide on prime)`（完整显示）、`Diag … P0 Lp`；两个选择器打开都高亮当前值 `On`，直接按 OK 不翻转（无 pref 写出）；`up+OK` 选 Off → `State Active`、`Diag … P1 Lp`；2 次 MENU → 取景显示 50mm；state: hide_prime=0 enabled=1 class=2 stage=6 last=500 |
+| run-hp17-final-reboot-off | 同卡重启（清 FLG 模拟正常关机）→ 切回 On | 重启后 pref0 seq1 flags=1 恢复 hide_prime=0：页面 `Hide Off`、`State Active`、`Diag P1 Lp`；选择器切回 On → `Diag P2`；2 次 MENU → 取景隐藏；state: hide_prime=1 stage=7 last=0 |
+| run-hp18-final-reboot-on-zoom | 同卡重启（On 持久化）+ 变焦分支 | 重启后 pref1 seq2 flags=3 恢复 hide_prime=1：页面 `Hide On`、`State Active (hide on prime)`、`Diag P2 Lp`；取景隐藏；GDB 断点注入 24/183 → class=1 stage=6 last=500 min=24 max=183，取景显示 **50mm**（hide_prime=1） |
 | run-hp4/hp5-zoompatch | 直接内存补丁制造变焦（负结果） | 写入成功但 <1 s 被原厂周期性 0x2870 轮询写回 80/80；见 §9.4.1 |
-| run-hp6-zoombp | GDB 断点注入变焦代码 24/183 | class=1、min=24、max=183、stage=6、last=500、hide_prime=1 仍显示 **50mm** |
-| run-hp7-nav | 插件页默认态 | 页面 5 行，两开关默认 On，State=`On prime hidden` |
-| run-hp9-hideoff | Hide 切 Off | pref0 seq1 flags=1；State=`On 50.0mm st6`；2 次 MENU 退到取景显示 50mm |
-| run-hp10-reboot-off | 同卡重启（清 FLG 模拟正常关机） | hide_prime=0 从卡恢复；stage=6、last=500；显示 50mm；pref 不变 |
-| run-hp11-hideon | Hide 切回 On | pref1 seq2 flags=3；State=prime hidden（stage=7、last=0）；取景隐藏 |
-| run-hp12-reboot-on | 同卡重启 | hide_prime=1 恢复；stage=7、last=0；取景隐藏；pref 不变 |
+| （历史，已被最终构建取代）run-hp3..hp12 / hp13..hp15 | 旧构建 `8c1c8b7e` / `e4ab345f` | 行为一致；`e4ab345f` 的 28 字符 State 后缀超宽被截断，故缩短为 `Active (hide on prime)` |
+
+- **选择器初始高亮**：run-hp16 在最终构建上验证两个选择器打开时高亮当前值（On）；直接按 OK 确认当前值、不翻转、不写 pref。run-hp13/hp14（较早构建）在全新卡上同样观察到 On 高亮且直接 OK 不翻转；旧 run-hp9 的单张 hide_picker 截图显示 Off 高亮未能复现（按非代表性截图处理，文档/交付包均不以它为准）。
+- 偏好卡记录（最终）：`PREF0 = 464c5046 02000000 01000000 01000000 b3fa4541`（seq1 flags1），`PREF1 = 464c5046 02000000 02000000 03000000 929be4e3`（seq2 flags3）。
 
 #### 9.4.1 QEMU 模型限制与变焦分支注入方法（事实）
 
@@ -208,15 +210,36 @@ checksum = 前 16 字节 FNV-1a。切换时写另一槽（seq+1）、写后立�
   `payload[20]=payload[24]=payload[25]=code(focal)` → **每次 0x2870 回复的最短/最长焦必然相等（80/80）**。
 - `run-hp5-zoompatch/qemu.log` 可见原厂周期性轮询 0x2870（如 #192、#197…），解析缓冲区在 <1 s 内被重写，故直接内存补丁
   （hp4 单槽 / hp5 双槽）均失败（负结果留档）。
-- run-hp6-zoombp 用 GDB 软件断点：在 cave `0x48300318`（两条 `ldrb` 前）命中 4 次，每次置 `w11=24, w12=183`
+- run-hp18-final-reboot-on-zoom 用 GDB 软件断点：在 cave `0x48300318`（两条 `ldrb` 前）命中 4 次，每次置 `w11=24, w12=183`
   （QEMU 模型声明的 10–1000 mm 默认变焦代码）并把 PC 设为 `0x48300320` 跳过两条读指令；第 3 次返回后
   `state_at_hit={last:500, stage:6, lens_class:1, min:24, max:183, hide_prime:1, a_calls:1}`，截图显示 50mm。
   **性质说明：这是 harness 注入的镜头代码，不是模型自然回复**；它验证了 cave 在 min!=max 时的分支，真机变焦镜头行为仍待实测。
+- 直读缓冲区（`mode [0xa04706b44]` / `buf4[0x14,0x15]`）只在 QEMU 的 80/80 上与旧 getter 版（`0x41067d10(0x1fb/0x1fc)`）结果对照一致（run-hp2 vs run-hp3）；不等值（24/183）路径由上述断点注入验证 cave 分支，未由原厂解析器自然产生。
+
+#### 9.4.2 界面截图（证据原图在 `evidence/qemu/run-hp16/17/18...`）
+
+![v2 插件页默认：两开关 On、State Active (hide on prime)](images/ui-page-v2-default-on.png)
+
+![Hide on prime lens 选择器：打开时高亮当前值 On](images/ui-hide-picker.png)
+
+![Hide 切 Off：State Active、Diag P1 Lp](images/ui-page-hide-off-50mm.png)
+
+![重启后保持 Off：State Active、Diag P1 Lp](images/ui-page-reboot-off.png)
+
+![重启后保持 On：State Active (hide on prime)、Diag P2 Lp](images/ui-page-reboot-on.png)
+
+![取景：默认定焦隐藏（仅手掌图标）](images/liveview-prime-hidden.png)
+
+![取景：Hide 切 Off 后定焦显示 50mm](images/liveview-hide-off-prime-50mm.png)
+
+![取景：变焦分支（断点注入 24/183）显示 50mm](images/liveview-zoom-class-show-50mm.png)
+
+![取景：重启后 Off 持久化显示 50mm（v2 先前构建，行为同）](images/liveview-reboot-off-50mm.png)
 
 ### 9.5 边界（v2 仍依赖真机确认）
 
 - 真机定焦/变焦镜头在 0x2870 中上报的最短/最长焦代码是否如预期（定焦 min==max，变焦 min!=max）；若某变焦镜头两代码相等会被判为定焦。
-- 真机 `card.files` 写卡在正常关机/冷热重启后的落盘行为（QEMU 已模拟；写后 close + 回读校验，无单独 flush 子操作）。
-- 非 CPU 镜头保持原行为（helper 在非 CPU 分支返回 -1，不进入镜头分类）。
-- Diag 行加入 `Lp/Lz/L- min/max` 后超出 UI 文本宽度，末尾显示省略号（仅诊断行外观，不影响功能）。
+- 真机 `card.files` 写卡在正常关机/冷热重启后的落盘行为（QEMU 只做了整机重启循环验证，没有真机冷/热重启之分；写后 close + 回读校验，无单独 flush 子操作）。
+- 非 CPU 镜头保持原行为（helper 在非 CPU 分支返回 -1，不进入镜头分类，State 显示 `Pass-through`）。
+- Diag 不再显示 min/max 代码（避免 UI 截断）；min/max 仍在 State 0x44/0x48（证据 json 记录）。
 

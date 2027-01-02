@@ -98,6 +98,8 @@ def main() -> int:
     checks["ui_labels_present"] = (b"focal length display" in data and b"Focal length display" in data
                                    and b"Hide on prime lens" in data
                                    and b"State" in data and b"Diag" in data)
+    checks["state_labels_present"] = (b"Pass-through" in data and b"Active (hide on prime)" in data
+                                      and b"Active" in data and b" Lp" in data and b" Lz" in data)
     checks["no_other_plugin_ids"] = all(x not in data for x in (b"zf-mf-conf", b"zfvpmods", b"zf-batt-num", b"zf-shutter"))
 
     eg = a.stock_eg.read_bytes()[:79144341]

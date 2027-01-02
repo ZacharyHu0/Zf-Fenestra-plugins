@@ -18,7 +18,11 @@
  *     when the lens reports shortest == longest focal code (prime lens;
  *     helper reads the stock parsed 0x2870 lens buffer directly, the same
  *     bytes the stock field getter 0x41067d10 returns for fields 0x1fb /
- *     0x1fc). The choices
+ *     0x1fc). State row text: "Pass-through" (stock behaviour / no focal
+ *     computed / non-CPU stock path) or "Active" (display controlled by the
+ *     plugin), with " (hide on prime)" appended while a prime lens is
+ *     actively hidden (full "hide on prime lens" does not fit the row);
+ *     Diag ends with lens class Lp / Lz / L-. The choices
  *     are persisted in two card records under A:\\FENESTRA\\ (card.files),
  *     never in Nikon NVM.
  *
@@ -498,25 +502,20 @@ static void state_text(char *out) {
         (void)txt_u32(out, n, 127u, g.err_rc);
         return;
     }
-    uint32_t n = txt_put(out, 0u, 127u, g.enabled ? "On" : "Off");
-    if (g.enabled && g.state) {
-        uint32_t last = g.state->last;
-        if (g.state->stage == 7u && g.hide_prime) {
-            n = txt_put(out, n, 127u, " prime hidden");
-            return;
-        }
-        n = txt_put(out, n, 127u, " ");
-        if (last == 0xffffffffu) n = txt_put(out, n, 127u, "non-CPU");
-        else if (last == 0u) n = txt_put(out, n, 127u, "-");
-        else {
-            n = txt_u32(out, n, 127u, last / 10u);
-            n = txt_put(out, n, 127u, ".");
-            n = txt_u32(out, n, 127u, last % 10u);
-            n = txt_put(out, n, 127u, "mm");
-        }
-        n = txt_put(out, n, 127u, " st");
-        (void)txt_u32(out, n, 127u, g.state->stage);
+    if (!g.enabled || !g.state) {
+        (void)txt_put(out, 0u, 127u, "Pass-through");
+        return;
     }
+    uint32_t stage = g.state->stage;
+    if (stage == 7u && g.hide_prime) {
+        (void)txt_put(out, 0u, 127u, "Active (hide on prime)");
+        return;
+    }
+    if (stage == 6u || stage == 7u) {
+        (void)txt_put(out, 0u, 127u, "Active");
+        return;
+    }
+    (void)txt_put(out, 0u, 127u, "Pass-through");
 }
 static void diag_text(char *out) {
     uint32_t n = txt_put(out, 0u, 127u, "A");
@@ -539,13 +538,7 @@ static void diag_text(char *out) {
         n = txt_u32(out, n, 127u, g.pref_seq);
     }
     uint32_t cls = g.state ? g.state->lens_class : 0u;
-    n = txt_put(out, n, 127u, cls == 2u ? " Lprime" : (cls == 1u ? " Lzoom" : " L-"));
-    if (cls == 1u || cls == 2u) {
-        n = txt_put(out, n, 127u, " ");
-        n = txt_u32(out, n, 127u, g.state->min_code);
-        n = txt_put(out, n, 127u, "/");
-        (void)txt_u32(out, n, 127u, g.state->max_code);
-    }
+    (void)txt_put(out, n, 127u, cls == 2u ? " Lp" : (cls == 1u ? " Lz" : " L-"));
 }
 static FxResult put_control(uint32_t bit) {
     FxUiControl *c = &g_ctrl;
